@@ -1,55 +1,89 @@
 ---
-title: History of R Language
-categories:
-- History
-- Science
-- Technology
+title: "The History of the R Language: From S to the Pharma Industry"
+description: "How R grew from a university teaching project into one of the main languages for statistics and data science, and why the pharma industry is now adopting it."
+author: "Arun Kumar Mahesh"
+date: last-modified
+categories: [History, R Basics, Pharma]
 image: R.jpeg
+toc: true
 ---
 
-## History of R Programming Language
+R is a free programming language and environment for **statistical computing and graphics**. Today it is used across universities, healthcare, finance, government and, increasingly, the pharmaceutical industry. Here is how it got there.
 
-R is a programming language and environment specifically designed for statistical computing and graphics. It has grown to become one of the most popular tools for data analysis, statistical modeling, and visualization across various fields, including academia, finance, healthcare, and technology. Here’s a brief history of the R programming language:
+## At a glance
 
-### **Origin and Inspiration (1970s-1990s)**:
-   - **S Language**: R's roots trace back to the 1970s with the development of the **S language** at **Bell Labs** by **John Chambers** and colleagues. S was designed to help statisticians interact with and manipulate data more efficiently.
-   - **S-Plus**: During the 1980s and 1990s, a commercial version of S, called **S-Plus**, became popular for statistical analysis in various industries.
+| Year | Milestone |
+|---|---|
+| 1976 | Work on the **S language** begins at Bell Labs |
+| 1993 | Ross Ihaka and Robert Gentleman announce **R** |
+| 1995 | R's source code is released under the **GNU GPL** licence |
+| 1997 | The **R Core Team** is formed and **CRAN** is set up |
+| 2000 | **R 1.0.0**, the first stable release |
+| 2007 | **ggplot2** is released on CRAN |
+| 2011 | The **RStudio** editor is released |
+| 2012 | **Shiny** is released |
+| 2016 | The **tidyverse** brings together a set of packages for data work |
+| 2021 | An R-based **test submission** is sent to the US FDA by an industry working group |
+| 2022 | RStudio the company renames itself **Posit** |
 
-### **Birth of R (1993)**:
-   - **Ross Ihaka** and **Robert Gentleman**, two statisticians from the University of Auckland, New Zealand, developed **R** in the early 1990s. They wanted to create an open-source alternative to S with a more user-friendly interface.
-   - **1993**: The first version of R was released. It was intended to be a free software environment where users could write and share code, and the source code was released under the GNU General Public License (GPL), ensuring it would remain open-source.
+## 1. Where R came from: the S language (1970s–1990s)
 
-### **Growth and Popularity (1997-2000s)**:
-   - **1997**: The **R Core Team** was formed, composed of statisticians from around the world who contributed to the further development of the language.
-   - **CRAN (Comprehensive R Archive Network)**: Around this time, the creation of **CRAN** provided a centralized repository for users to download R packages and share their own code. This allowed R’s capabilities to grow rapidly through user contributions.
-   - The introduction of **packages** significantly expanded R’s functionality, enabling users to develop tools for specialized tasks such as machine learning, time series analysis, and data visualization.
+R's roots go back to **S**, a language developed at **Bell Labs** from 1976 by **John Chambers** and colleagues. S was designed so that statisticians could explore and analyse data interactively, rather than writing long programs in general-purpose languages.
 
-### **Key Milestones**:
-   - **2000s**: R gained traction among academics and researchers because of its robust statistical features and flexibility. Many statisticians preferred it to expensive commercial software such as SAS and SPSS.
-   - **2004**: The book **"R Programming"** by **Brian Ripley** and others played a key role in introducing R to a broader audience and solidifying its place in data science.
+A commercial version, **S-PLUS**, became widely used in the late 1980s and 1990s. It was powerful but expensive.
 
-### **The Rise of Data Science and Machine Learning (2010s)**:
-   - As data science and machine learning became increasingly important across industries, R evolved as a major tool for both academic and commercial data scientists.
-   - Packages like **ggplot2** (for advanced data visualization), **dplyr** (for data manipulation), and **caret** (for machine learning) became essential in the data scientist’s toolkit.
-   - R’s flexibility, paired with its robust ecosystem of packages, made it a favorite for statisticians, biostatisticians, and data scientists working on everything from genomics to social media analytics.
+## 2. The birth of R (1993–1995)
 
-### **Tidyverse and Modern Advancements**:
-   - **Hadley Wickham**, a key contributor to the R community, introduced the **Tidyverse** in the mid-2010s, which provided a collection of packages designed for clean and easy data manipulation and visualization (e.g., `dplyr`, `tidyr`, `ggplot2`).
-   - **RStudio**, an integrated development environment (IDE) for R, became extremely popular, making R more accessible and user-friendly.
+At the **University of Auckland** in New Zealand, statisticians **Ross Ihaka** and **Robert Gentleman** started building a language similar to S that they could use for **teaching**. They named it **R**, partly after their own first names and partly as a nod to S.
 
-### **R Shiny (2012-Present)**:
-   - **Introduction of Shiny**: In 2012, **RStudio** introduced **Shiny**, a package that allows R users to build **interactive web applications** directly from R code. This was a major breakthrough for those working with R, as it enabled the easy deployment of data-driven apps without the need for extensive web development skills.
-   - **Key Features**:
-     1. **No Need for HTML/CSS/JavaScript**: Shiny allows users to create web applications using only R, making it highly accessible for data scientists and statisticians.
-     2. **Interactive Visualizations**: With Shiny, users can build interactive dashboards, allowing real-time data updates, filtering, and customization using R’s visualization tools like `ggplot2`.
-     3. **Customization**: Shiny apps can be highly customized, giving developers control over the layout, design, and features of their apps.
-     4. **Dynamic Applications**: Shiny apps are reactive, meaning they respond to user inputs instantly, which is critical for creating dynamic data visualizations and interactive reports.
-     5. **Deployment**: Shiny applications can be easily hosted on platforms like **Shiny Server** or **shinyapps.io**, making it easy to share apps with users.
-     6. **Growing Ecosystem**: Since its introduction, Shiny has gained a large community and ecosystem of related packages, enhancing its functionality with tools for real-time collaboration, integration with databases, and advanced UI design.
-     7. **Applications in Industry**: Shiny is widely used in industries such as healthcare, finance, and government for building dashboards, creating reporting tools, and deploying interactive data solutions.
-     8. **Integration with Other R Packages**: Shiny seamlessly integrates with the **Tidyverse**, **Plotly**, and other R packages, making it a powerful tool for building advanced applications with data analysis and visualization.
-   
-### **R in the Present (2020s and Beyond)**:
-   - **Data Science Dominance**: R is now one of the top languages used in data science, analytics, and research. It has a large and vibrant community, with thousands of packages available on CRAN for every imaginable data-related task.
-   - **Machine Learning and AI**: R continues to be a major player in machine learning, with packages like **xgboost** and **caret** being widely used. Integration with big data tools like **Apache Spark** and support for AI tools has expanded its capabilities.
-   - **Interoperability**: In recent years, R has improved its ability to integrate with other programming languages such as Python, SQL, and C++, further broadening its application.
+- **1993:** R was first announced publicly.
+- **1995:** the source code was released under the **GNU General Public License (GPL)**, making R free and open source. Anyone could use, change and share it.
+- **1996:** Ihaka and Gentleman described R in the paper *"R: A Language for Data Analysis and Graphics"* (*Journal of Computational and Graphical Statistics*).
+
+## 3. Growing a community (1997–2000s)
+
+- **1997:** the **R Core Team** was formed, a group of developers from around the world with permission to change R's source code.
+- **1997:** **CRAN** (the Comprehensive R Archive Network) was set up as a central place to download R and share add-on **packages**.
+- **2000:** **R 1.0.0** was released, the first version considered stable enough for production use.
+
+Packages are what made R grow so quickly. Instead of waiting for the core team, anyone could publish a package for a specialist method, from survival analysis to genomics. Today CRAN hosts **more than 20,000 packages**.
+
+During the 2000s, R became the standard tool in many university statistics departments, helped by its zero cost and the speed at which new methods appeared as packages. Books such as *Modern Applied Statistics with S* by W. N. Venables and B. D. Ripley, whose `MASS` package still ships with R, helped many statisticians learn the S and R way of working.
+
+## 4. Easier to use: ggplot2, RStudio and Shiny (2007–2012)
+
+- **ggplot2 (2007):** Hadley Wickham's package for building charts in layers became one of the most popular ways to visualise data in any language.
+- **RStudio (2011):** a free editor that put scripts, the console, data and plots in one window. It made R far easier for beginners.
+- **Shiny (2012):** a package for building **interactive web apps and dashboards using only R code**, without needing to write HTML or JavaScript.
+
+## 5. The tidyverse (2014–2016)
+
+Packages such as **dplyr** (2014) and **tidyr** introduced a consistent, readable way to clean and reshape data. In **2016** they were brought together, with ggplot2 and others, as the **tidyverse**. Most modern R tutorials now teach this style.
+
+## 6. R in the pharma industry
+
+For decades, **SAS** has been the standard for clinical trial analysis and regulatory submissions. Since the late 2010s, the industry has been adopting R alongside it:
+
+- **Industry collaboration:** pharma companies now build open-source R packages together. The **pharmaverse** brings together packages for clinical reporting, such as `admiral` (creating ADaM datasets), `metacore`/`metatools` (working with dataset specifications) and `rtables`/`tern` (building tables).
+- **Regulatory submissions:** the **R Consortium R Submissions Working Group** has sent the US FDA test submissions built using R, starting with a pilot in **2021**, to show that R-based work can go through the regulatory review process.
+- **Validation:** groups such as the **R Validation Hub** publish guidance on how companies can show that R packages are reliable enough for regulated work.
+
+For statistical programmers, this means R is becoming a core skill alongside SAS.
+
+## 7. R today
+
+- **Posit:** in **2022**, RStudio the company renamed itself **Posit** to reflect its support for Python as well as R. The RStudio editor keeps its name.
+- **Modelling and machine learning:** the **tidymodels** packages are the modern way to build models in R, replacing the older `caret` package.
+- **Working with other languages:** R works with **Python** (through `reticulate`), **SQL** databases and **C++** (through `Rcpp`), and **Quarto** creates reports, websites and books from R code. This website is built with Quarto.
+
+## Conclusion
+
+R started as a teaching project in New Zealand and became one of the most widely used languages for statistics and data science. Its free licence, huge package library and active community made it popular in universities. Industry collaboration and regulatory pilots are now making it a mainstream tool in pharma.
+
+## References
+
+- R Project: *What is R?* <https://www.r-project.org/about.html>
+- Ihaka R., Gentleman R. (1996). R: A Language for Data Analysis and Graphics. *Journal of Computational and Graphical Statistics*, 5(3), 299–314.
+- CRAN: <https://cran.r-project.org>
+- pharmaverse: <https://pharmaverse.org>
+- R Consortium R Submissions Working Group: <https://rconsortium.github.io/submissions-wg/>
