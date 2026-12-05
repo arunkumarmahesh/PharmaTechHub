@@ -1,101 +1,135 @@
 ---
-title: Download and Install [R & Rstudio] in Windows and Mac
-categories:
-- Install
-- Software
-- OS
+title: "How to Install R and RStudio on Windows and Mac"
+description: "A step-by-step guide to installing R and RStudio on Windows and macOS, checking the installation works, and the extra tools some packages need."
+author: "Arun Kumar Mahesh"
+date: last-modified
+categories: [Setup, R Basics]
 image: exe.jpeg
+toc: true
 ---
 
-# Windows
+## Before you start
 
-This blog helps you to download R and RStudio in Windows or Mac
+R and RStudio are **two separate programs**, and you need both:
 
-## R
+- **R** is the language itself. It does all the calculations.
+- **RStudio** is the editor you write R code in. It gives you a script window, a console, a list of your data objects and a plot window in one place.
 
-### Download R 
+RStudio does not include R, so always **install R first, then RStudio**. Both are free.
 
-::: callout-note
--   Go to the [CRAN](https://cran.r-project.org/) website. 
--   Choose a CRAN mirror and click on Download R for Windows.
--   Click on base and then on Download `R x.x.x` for Windows (the latest version will be shown).
+::: {.callout-note}
+RStudio is made by **Posit** (the company changed its name from RStudio to Posit in 2022). The software is still called RStudio, but you download it from posit.co.
 :::
 
-### Install R
-
-::: callout-note
--   Open the downloaded `.exe` file and follow the installation process.
--   Choose the installation language and follow the set-up process.
--   Choose the default options, unless if `user` has any specific requirements and after installation     click `finish`.
+::: {.callout-tip}
+## Can't install software on your work laptop?
+**Posit Cloud** (posit.cloud) runs RStudio in your web browser with nothing to install. The free plan is enough for working through tutorials.
 :::
 
-## RStudio
+## Windows
 
-### Download RStudio
+### Step 1: Download R
 
-::: callout-note
--   Go to [RStudio](https://posit.co/download/rstudio-desktop/) website.
--   Choose the `RStudio Desktop` **(Open Source License)** for Windows.
+1. Go to the CRAN website: <https://cran.r-project.org>
+2. Click **Download R for Windows**.
+3. Click **base** (CRAN describes this as the option to use if you are installing R for the first time).
+4. Click **Download R x.y.z for Windows**. The page always shows the latest version.
+
+### Step 2: Install R
+
+1. Open the downloaded `.exe` file.
+2. Choose your installation language.
+3. Keep the default options unless you have a specific reason to change them, then click **Finish**.
+
+::: {.callout-note}
+You don't need administrator rights. Without them, R installs into your own user folder.
 :::
 
-### Install Rstudio
+### Step 3 (optional): Install Rtools
 
-::: callout-note
--   Open the downloaded `.exe` file and follow the installation process.
--   Choose the installation language and follow the set-up process.
--   Choose the default options, unless if `user` has any specific requirements and after installation     click `finish`.
+Most packages install from ready-made Windows versions and don't need this step. A few packages, and packages installed from GitHub, need to be **built from source code**, and that needs **Rtools**.
+
+1. Go to <https://cran.r-project.org/bin/windows/Rtools/>
+2. Download the Rtools version that **matches your R version** (for example, Rtools 4.5 for R 4.5.x).
+3. Run the installer with the default options.
+
+### Step 4: Download and install RStudio
+
+1. Go to <https://posit.co/download/rstudio-desktop/>
+2. Download **RStudio Desktop** for Windows. Check that your version of Windows is supported on that page.
+3. Open the downloaded `.exe` file and keep the default options.
+
+## macOS
+
+### Step 1: Check which type of Mac you have
+
+Click the **Apple menu → About This Mac**:
+
+- **Chip: Apple M1, M2, M3…** means you have an **Apple silicon** Mac. You need the **arm64** installer.
+- **Processor: Intel…** means you have an **Intel** Mac. You need the **x86_64** installer.
+
+### Step 2: Download and install R
+
+1. Go to <https://cran.r-project.org> and click **Download R for macOS**.
+2. Download the `.pkg` file that matches your Mac: `R-x.y.z-arm64.pkg` (Apple silicon) or `R-x.y.z-x86_64.pkg` (Intel).
+3. Open the `.pkg` file and follow the prompts. Click **Continue**, then **Install**, and enter your Mac password when asked.
+
+### Step 3 (optional): Install developer tools
+
+Like Rtools on Windows, this is **only needed for packages that must be built from source code**. Most users can skip it.
+
+Open **Terminal** and run:
+
+```bash
+xcode-select --install
+```
+
+Follow the on-screen instructions. Some packages also need **XQuartz** (graphics) or **GNU Fortran**. The CRAN macOS page links to both if you need them.
+
+### Step 4: Download and install RStudio
+
+1. Go to <https://posit.co/download/rstudio-desktop/> and download **RStudio Desktop** for macOS (`.dmg` file). Check that your macOS version is supported on that page.
+2. Open the `.dmg` file and drag the **RStudio** icon into the **Applications** folder.
+3. Open RStudio from **Applications**. The first time, macOS may ask you to confirm that you want to open an app downloaded from the internet.
+
+## Linux (quick note)
+
+On Ubuntu, R is installed from the CRAN software repository using `apt`. Follow the copy-and-paste commands on <https://cran.r-project.org/bin/linux/ubuntu/>, then download the RStudio `.deb` file from the Posit download page.
+
+## Check that everything works
+
+Open **RStudio** (not R). Click in the **Console** pane, type the following and press **Enter**:
+
+```r
+2 + 2
+R.version.string
+```
+
+You should see:
+
+```
+[1] 4
+[1] "R version x.y.z (...)"
+```
+
+If you see this, R and RStudio are installed and working together.
+
+::: {.callout-warning}
+## "R not found" message?
+If RStudio says it can't find R, R either didn't install or was installed after RStudio was opened. Reinstall R, then restart RStudio.
 :::
 
-# MacOS
+## Tips
 
-## R
+- **Keep your computer's operating system up to date** to avoid compatibility problems.
+- **Update R about once a year.** A new R version (x.y.0) comes out each spring. After moving to a new x.y version, you need to reinstall your packages.
+- **Package dependencies:** some packages need extra system libraries. R normally tells you what's missing when you install the package.
 
-### Download R 
-
-::: callout-note
--   Go to the [CRAN](https://cran.r-project.org/) website. 
--   Click on Download R for `macOS`.
--   Download the latest `.pkg` version for macOS.
+::: {.callout-important}
+## Working in pharma? Don't always upgrade to the latest version
+In regulated work (for example, clinical trial analysis), teams usually work in a **validated environment** with **fixed versions** of R and its packages, so results can be reproduced exactly. Don't upgrade R or packages on a project without checking your company's process. For your own projects, the `renv` package records the exact package versions a project uses so you can rebuild the same setup later.
 :::
 
-### Install R
+## Next steps
 
-::: callout-note
--   Open the `.pkg` file once downloaded.
--   Follow the installation prompts and enter your password when prompted.
--   Click Continue and then Install.
-:::
-
-### Install Xcode (for dependencies)
-
-::: callout-tip
--   Open Terminal and run the following command to install Xcode tools:
--   `xcode-select --install`
--   Please follow the instructions on the screen and install.
-:::
-
-## RStudio
-
-### Download RStudio
-
-::: callout-note
--   Go to [RStudio](https://posit.co/download/rstudio-desktop/) website.
--   Choose the `RStudio Desktop` **(Open Source License)** for `macOS`.
-:::
-
-### Install Rstudio
-
-::: callout-note
--   Open the downloaded `.dmg` file.
--   Drag and drop the `RStudio icon` to the Applications folder.
--   Click and open RStudio from the Applications folder.
-:::
-
-
-#### Notes
-
-::: callout-important
--   `System Requirements:` Both Windows and macOS should be up-to-date to avoid compatibility or any     other issues.
--   `R and RStudio Versions:` Always ensure that you are using the **latest versions** of both R and     RStudio for compatibility with packages.
--   `Package Dependencies:` Some packages might require additional **system libraries**, which the        package installer will prompt you to install if needed.
-:::
+Now that R and RStudio are installed, read **Getting Started with R Programming** to write your first R code.

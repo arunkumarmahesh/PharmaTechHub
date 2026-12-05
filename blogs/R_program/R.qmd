@@ -1,102 +1,124 @@
 ---
-title: R Programming
-categories:
-- Coding
-- Software
-- GUI
+title: "Getting Started with RGui: R's Built-in Console"
+description: "A guided tour of RGui, the simple window that comes with R on Windows: how to open it, what each menu does and what the toolbar buttons are for."
+author: "Arun Kumar Mahesh"
+date: last-modified
+categories: [R Basics, Software]
 image: R.png
+toc: true
 ---
 
-# R Program 
+R is one of the most widely used languages for data science, analytics and research. If you're new to R, the simplest place to start is **RGui**, the basic window that is installed automatically with R on Windows. This post shows you how to open it, what each menu and button does, and how to run your first code.
 
-`R` is now one of the top languages used in `Data Science`, `Analytics`, and `Research`. For a `newbie` who is new to `R Programming language` this blog will help them to understand how to use this tool for their day to day activities.
+::: {.callout-note}
+## RGui or RStudio?
+**RGui** comes with R and is fine for quick calculations and learning the basics. Most R programmers use **RStudio** day to day, because it adds a script editor, a data viewer and plot window in one place. Learning RGui first helps you understand what R itself does. See **How to Install R and RStudio on Windows and Mac** to set up both.
 
-## RGUI
-
-To open RGUI click start button and go-to letter R and click on `R folder` and select the latest version of R [In this session will select version `4.3.1`]
-
-![](1.PNG){width=20%}
-
-- Opens a new `RGui`session window, where users could start writing `code`in **R Console**
-
-![](2.png){width=40%}
-
-::: callout-note
-Tool tab contains:
-
-- File   
-- Edit  
-- View
-- Misc
-- Packages
-- Windows
-- Help
-- Add-on toolbar
+On a Mac, the equivalent of RGui is the **R app** in your Applications folder. It looks different, but works the same way.
 :::
+
+## Opening RGui
+
+1. Click the Windows **Start** button.
+2. Scroll to the letter **R** and open the **R** folder.
+3. Select the latest version of R. The screenshots in this post use **R 4.3.1**.
+
+![Opening R from the Start menu](1.PNG){width=20%}
+
+RGui opens with the **R Console** window. This is where you type R code and see the results.
+
+![The RGui window with the R Console](2.png){width=40%}
+
+## Your first code
+
+Click in the R Console after the `>` prompt, type the following and press **Enter** after each line:
+
+```r
+2 + 2
+x <- c(10, 20, 30)
+mean(x)
+```
+
+You should see `[1] 4` and then `[1] 20`. The `<-` arrow stores values in an object named `x`, and `mean()` calculates their average.
+
+::: {.callout-tip}
+Press the **Up arrow** key in the console to bring back code you've already run, so you don't have to retype it.
+:::
+
+## The menu bar
+
+RGui has seven menus along the top:
+
+| Menu | What it's for |
+|---|---|
+| **File** | Open and save scripts, load and save your workspace, change the working folder, and exit |
+| **Edit** | Copy, paste, select all, clear the console and open the data editor |
+| **View** | Show or hide the toolbar and status bar |
+| **Misc** | Stop a running calculation, list or remove objects, and other options |
+| **Packages** | Load, install and update packages |
+| **Windows** | Arrange open windows (console, scripts, plots) |
+| **Help** | R's built-in help pages, manuals and FAQs |
 
 ### File
 
-![](3.PNG){width=20%}
+Use **File → New script** to open a script window where you can write and save several lines of code, then run them with **Ctrl + R**.
+
+![The File menu](3.PNG){width=20%}
 
 ### Edit
 
-![](4.PNG){width=20%}
+![The Edit menu](4.PNG){width=20%}
 
 ### View
 
-![](5.PNG){width=20%}
+![The View menu](5.PNG){width=20%}
 
 ### Misc
 
-![](6.PNG){width=20%}
+![The Misc menu](6.PNG){width=20%}
 
 ### Packages
 
-![](7.PNG){width=20%}
+Use **Packages → Install package(s)…** to download a package from CRAN. You only need to install a package once. After that, load it in each session with `library()`, for example `library(dplyr)`.
+
+![The Packages menu](7.PNG){width=20%}
 
 ### Windows
 
-![](8.PNG){width=20%}
+![The Windows menu](8.PNG){width=20%}
 
 ### Help
 
-![](9.PNG){width=20%}
+You can also get help on any function by typing `?` before its name in the console, for example `?mean`.
 
-### Add-on toolbar
+![The Help menu](9.PNG){width=20%}
 
-![](18.PNG){width=40%}
+## The toolbar
 
-#### Open Script
+Below the menus is a row of buttons for the most common tasks:
 
-- Open Script ![](10.PNG){width=5%} is used to open the a workspace just select and start developing your code
+![The RGui toolbar](18.PNG){width=40%}
 
-#### Load Workspace
+| Button | Name | What it does |
+|---|---|---|
+| ![](10.PNG){width=30px} | **Open script** | Opens a saved R script (`.R` file) so you can edit and run it |
+| ![](11.PNG){width=30px} | **Load workspace** | Loads a saved workspace (`.RData` file) so you can carry on where you left off |
+| ![](12.PNG){width=30px} | **Save workspace** | Saves all the objects you've created in this session to a workspace file |
+| ![](13.PNG){width=30px} | **Copy** | Copies the selected text |
+| ![](14.PNG){width=30px} | **Paste** | Pastes copied text into the console |
+| ![](15.PNG){width=30px} | **Copy and paste** | Copies the selected code and pastes it into the console in one step, ready to run |
+| ![](16.PNG){width=30px} | **Stop current computation** | Stops code that is still running, for example a long loop. Pressing **Esc** does the same. |
+| ![](17.PNG){width=30px} | **Print** | Prints the contents of the console window |
 
-- Opens a new tab when selected this functionality ![](11.PNG){width=5%}, need to select any pre-loaded or saved workspace to start working on previous projects 
+::: {.callout-warning}
+## A note on workspaces
+Saving the workspace keeps your objects, but not the steps you used to create them. It's better practice to **save your code in a script** and rerun it, so your work can always be reproduced. This matters especially in regulated pharma work.
+:::
 
-#### Save workspace
+## Summary
 
-- Select to save the current work space using this functionality ![](12.PNG){width=5%} 
-
-#### Copy
-
-- User need to select and select the button to ![](13.PNG){width=5%} copy the code
-
-#### Paste
-
-- Once user select and copy the code need to select this button ![](14.PNG){width=5%} to paste the code in the session
-
-#### Copy and paste
-
-- User ![](15.PNG){width=5%} could able to select the code and press button to copy and paste the code
-
-
-#### Stop current computation
-
-- This ![](16.PNG){width=5%} button helps to stop current running session
-
-#### Print
-
-- Print ![](17.PNG){width=5%} button helps to print the session window
-
-
+- RGui is installed with R on Windows and opens from the **Start** menu.
+- Type code at the `>` prompt in the **R Console** and press **Enter** to run it.
+- Use **File → New script** to write and save longer pieces of code.
+- Install packages from the **Packages** menu, then load them with `library()`.
+- When you're comfortable with the basics, move on to **RStudio** for everyday work.
