@@ -1,23 +1,34 @@
 ---
 title: "Getting Started with RGui: R's Built-in Console"
-description: "A guided tour of RGui, the simple window that comes with R on Windows: how to open it, what each menu does and what the toolbar buttons are for."
+description: "A complete beginner's tour of RGui, the window that comes with R on Windows: opening it, running code, writing scripts, every menu and toolbar button, packages, data, plots, help and shortcuts."
 author: "Arun Kumar Mahesh"
 date: last-modified
 categories: [R Basics, Software]
 image: R.png
 toc: true
+toc-depth: 3
 ---
 
-R is one of the most widely used languages for data science, analytics and research. If you're new to R, the simplest place to start is **RGui**, the basic window that is installed automatically with R on Windows. This post shows you how to open it, what each menu and button does, and how to run your first code.
+R is one of the most widely used languages for data science, analytics and research. If you're new to R, the simplest place to start is **RGui**, the basic window that is installed automatically with R on Windows.
+
+By the end of this post you'll be able to:
+
+- open RGui and run code in the console
+- write, save and run a script
+- set your working folder
+- install and load packages
+- look at data, draw a plot and get help
+- use every menu and toolbar button
+- close R safely
 
 ::: {.callout-note}
 ## RGui or RStudio?
-**RGui** comes with R and is fine for quick calculations and learning the basics. Most R programmers use **RStudio** day to day, because it adds a script editor, a data viewer and plot window in one place. Learning RGui first helps you understand what R itself does. See **How to Install R and RStudio on Windows and Mac** to set up both.
+**RGui** comes with R and is fine for quick calculations and learning the basics. Most R programmers use **RStudio** day to day, because it shows your script, console, data and plots in one window. Learning RGui first helps you understand what R itself does. See **How to Install R and RStudio on Windows and Mac** to set up both.
 
 On a Mac, the equivalent of RGui is the **R app** in your Applications folder. It looks different, but works the same way.
 :::
 
-## Opening RGui
+## 1. Opening RGui
 
 1. Click the Windows **Start** button.
 2. Scroll to the letter **R** and open the **R** folder.
@@ -29,9 +40,11 @@ RGui opens with the **R Console** window. This is where you type R code and see 
 
 ![The RGui window with the R Console](2.png){width=40%}
 
-## Your first code
+The first lines in the console show your R version and some licence information. The `>` symbol at the bottom is the **prompt**: R is ready for your next command.
 
-Click in the R Console after the `>` prompt, type the following and press **Enter** after each line:
+## 2. Running code in the console
+
+Click after the `>` prompt, type the following and press **Enter** after each line:
 
 ```r
 2 + 2
@@ -39,61 +52,211 @@ x <- c(10, 20, 30)
 mean(x)
 ```
 
-You should see `[1] 4` and then `[1] 20`. The `<-` arrow stores values in an object named `x`, and `mean()` calculates their average.
+You should see:
+
+```
+[1] 4
+[1] 20
+```
+
+- `<-` stores values in an object, here named `x`.
+- `c()` combines values into a vector.
+- `mean()` calculates their average.
+- `[1]` means "this is the first value of the result".
 
 ::: {.callout-tip}
-Press the **Up arrow** key in the console to bring back code you've already run, so you don't have to retype it.
+## Console tips
+- Press the **Up arrow** to bring back code you've already run.
+- Press **Tab** while typing a name to complete it automatically.
+- If you see a `+` instead of `>`, R is waiting for you to finish the command (often a missing `)` or `"`). Finish it, or press **Esc** to cancel.
+- Press **Ctrl + L** to clear the console.
 :::
 
-## The menu bar
+## 3. Writing and running a script
 
-RGui has seven menus along the top:
+Code typed in the console is lost when you close R. For anything you want to keep, write it in a **script**, a plain text file ending in `.R`.
 
-| Menu | What it's for |
-|---|---|
-| **File** | Open and save scripts, load and save your workspace, change the working folder, and exit |
-| **Edit** | Copy, paste, select all, clear the console and open the data editor |
-| **View** | Show or hide the toolbar and status bar |
-| **Misc** | Stop a running calculation, list or remove objects, and other options |
-| **Packages** | Load, install and update packages |
-| **Windows** | Arrange open windows (console, scripts, plots) |
-| **Help** | R's built-in help pages, manuals and FAQs |
+1. Go to **File → New script**. A script editor window opens.
+2. Type your code, for example:
+
+```r
+# My first R script
+ages <- c(45, 62, 38, 51, 70)
+mean(ages)
+summary(ages)
+```
+
+3. Run it:
+   - **Ctrl + R** runs the current line, or the lines you've selected.
+   - Select all the code with **Ctrl + A**, then press **Ctrl + R** to run the whole script.
+   - Or right-click in the script and choose **Run line or selection**.
+4. Save it with **File → Save** (while the script window is selected), for example as `first_script.R`.
+
+To reopen a saved script, use **File → Open script…** or the **Open script** toolbar button. To run a whole saved script without opening it, use **File → Source R code…**.
+
+::: {.callout-tip}
+Lines starting with `#` are **comments**. R ignores them. Use them to explain what your code does.
+:::
+
+## 4. Setting your working folder
+
+R reads and saves files in its **working directory**. Check where it is:
+
+```r
+getwd()
+```
+
+Change it with **File → Change dir…**, or in code:
+
+```r
+setwd("C:/Users/yourname/Documents/R_projects")
+```
+
+::: {.callout-warning}
+In R file paths, use forward slashes `/` or double backslashes `\\`. A single backslash, as in `C:\Users`, gives an error.
+:::
+
+## 5. Installing and loading packages
+
+Packages add extra functions to R. To install one from the menu:
+
+1. Go to **Packages → Install package(s)…**
+2. The first time, choose a **CRAN mirror** (a download server). Any mirror close to you is fine, or choose **0-Cloud**.
+3. Select the package, for example **dplyr**, and click **OK**.
+
+Or install it with code:
+
+```r
+install.packages("dplyr")
+```
+
+You only install a package **once**. In each new R session, **load** it before using it:
+
+```r
+library(dplyr)
+```
+
+**Packages → Load package…** does the same as `library()`. Use **Packages → Update packages…** to update installed packages.
+
+## 6. Working with data
+
+R comes with small example datasets. Create your own data frame (a table) and explore it:
+
+```r
+adsl <- data.frame(
+  USUBJID = c("01-001", "01-002", "01-003", "01-004"),
+  TRT01A  = c("Placebo", "Drug A", "Placebo", "Drug A"),
+  AGE     = c(45, 62, 38, 51)
+)
+
+adsl            # print the table
+str(adsl)       # column names and types
+summary(adsl)   # summary of each column
+View(adsl)      # open it in a spreadsheet-style viewer
+```
+
+To read your own CSV file from the working folder:
+
+```r
+my_data <- read.csv("my_file.csv")
+```
+
+## 7. Drawing a plot
+
+```r
+hist(adsl$AGE, main = "Age distribution", xlab = "Age (years)")
+```
+
+The chart opens in a separate **R Graphics** window. To save it, select that window, then use **File → Save as** and choose a format such as PNG or PDF.
+
+## 8. The menu bar
+
+RGui has seven menus along the top. The menus change slightly depending on which window is selected. This section describes them when the **R Console** is selected.
 
 ### File
 
-Use **File → New script** to open a script window where you can write and save several lines of code, then run them with **Ctrl + R**.
-
 ![The File menu](3.PNG){width=20%}
+
+| Option | What it does |
+|---|---|
+| **Source R code…** | Runs every line of a saved `.R` script |
+| **New script** / **Open script…** | Opens a new or saved script in the script editor |
+| **Display file(s)…** | Opens a file to read only |
+| **Load Workspace…** / **Save Workspace…** | Loads or saves all your objects (`.RData` file) |
+| **Load History…** / **Save History…** | Loads or saves the list of commands you've run |
+| **Change dir…** | Changes the working directory |
+| **Print…** / **Save to File…** | Prints the console, or saves its contents to a text file |
+| **Exit** | Closes R |
 
 ### Edit
 
 ![The Edit menu](4.PNG){width=20%}
 
+| Option | What it does |
+|---|---|
+| **Copy** / **Paste** | Copy and paste text |
+| **Paste commands only** | Pastes only lines that start with the `>` prompt, without the output |
+| **Copy and Paste** | Copies the selected code and runs it in the console in one step |
+| **Select all** | Selects everything in the console |
+| **Clear console** | Clears the console screen (same as **Ctrl + L**). Your objects are not deleted. |
+| **Data editor…** | Opens a data frame in a simple editable grid |
+| **GUI preferences…** | Changes the font, font size, colours and window layout |
+
 ### View
 
 ![The View menu](5.PNG){width=20%}
+
+Shows or hides the **Toolbar** and **Statusbar**.
 
 ### Misc
 
 ![The Misc menu](6.PNG){width=20%}
 
+| Option | What it does |
+|---|---|
+| **Stop current computation** | Stops the code that is running (same as **Esc**) |
+| **Stop all computations** | Stops everything that is queued to run |
+| **Buffered output** | Controls whether output appears all at once or line by line |
+| **Word completion** / **Filename completion** | Turns **Tab** completion on or off |
+| **List objects** | Lists all the objects you've created (same as `ls()`) |
+| **Remove all objects** | Deletes all objects from your session. Use with care. |
+| **List search path** | Shows which packages are loaded (same as `search()`) |
+
 ### Packages
 
-Use **Packages → Install package(s)…** to download a package from CRAN. You only need to install a package once. After that, load it in each session with `library()`, for example `library(dplyr)`.
-
 ![The Packages menu](7.PNG){width=20%}
+
+| Option | What it does |
+|---|---|
+| **Load package…** | Loads an installed package (same as `library()`) |
+| **Set CRAN mirror…** | Chooses the server packages download from |
+| **Select repositories…** | Chooses which package repositories to use |
+| **Install package(s)…** | Downloads and installs packages from CRAN |
+| **Update packages…** | Updates installed packages to their latest versions |
+| **Install package(s) from local files…** | Installs a package from a file on your computer |
 
 ### Windows
 
 ![The Windows menu](8.PNG){width=20%}
 
-### Help
+Arranges the open windows (console, scripts and plots): **Cascade**, **Tile Horizontally** or **Tile Vertically**. The bottom of the menu lists every open window so you can switch between them. Tiling is useful to see your script and the console side by side.
 
-You can also get help on any function by typing `?` before its name in the console, for example `?mean`.
+### Help
 
 ![The Help menu](9.PNG){width=20%}
 
-## The toolbar
+| Option | What it does |
+|---|---|
+| **Console** | Lists the console's keyboard shortcuts |
+| **FAQ on R** / **FAQ on R for Windows** | Answers to common questions |
+| **Manuals (in PDF)** | The official R manuals, including *An Introduction to R* |
+| **R functions (text)…** | Help for one function (same as `?function_name`) |
+| **Html help** | Opens R's help pages in your web browser |
+| **Search help…** | Searches all help pages for a word |
+| **Apropos…** | Finds functions whose names contain a word |
+| **About** | Shows your R version |
+
+## 9. The toolbar
 
 Below the menus is a row of buttons for the most common tasks:
 
@@ -110,15 +273,76 @@ Below the menus is a row of buttons for the most common tasks:
 | ![](16.PNG){width=30px} | **Stop current computation** | Stops code that is still running, for example a long loop. Pressing **Esc** does the same. |
 | ![](17.PNG){width=30px} | **Print** | Prints the contents of the console window |
 
+## 10. Getting help
+
+| To… | Type |
+|---|---|
+| Open the help page for a function | `?mean` or `help(mean)` |
+| Search all help pages for a word | `??regression` |
+| See examples for a function | `example(mean)` |
+| Find functions with a word in their name | `apropos("mean")` |
+
+Every help page has the same sections: **Description**, **Usage**, **Arguments**, **Value** and **Examples**. The examples at the bottom are usually the quickest way to learn a function.
+
+## 11. Closing R
+
+Close R with **File → Exit**, the window's close button, or by typing:
+
+```r
+q()
+```
+
+R asks **"Save workspace image?"**
+
+- **No** is usually the best choice. Your scripts already hold your work, and rerunning them recreates your objects exactly.
+- **Yes** saves all your objects to a file named `.RData` in the working folder, which loads automatically next time you start R from that folder.
+
 ::: {.callout-warning}
-## A note on workspaces
-Saving the workspace keeps your objects, but not the steps you used to create them. It's better practice to **save your code in a script** and rerun it, so your work can always be reproduced. This matters especially in regulated pharma work.
+## Why save scripts, not workspaces?
+A saved workspace keeps your results, but not the steps used to create them. Over time it fills up with old objects, and you can't tell how they were made. Saving your code in scripts means anyone can rerun your work and get the same results. In regulated pharma work, this reproducibility is essential.
 :::
+
+## 12. Keyboard shortcuts
+
+| Shortcut | Where | What it does |
+|---|---|---|
+| **Enter** | Console | Runs the command |
+| **Up / Down arrow** | Console | Steps through previous commands |
+| **Tab** | Console | Completes names |
+| **Esc** | Console | Stops running code, or cancels an unfinished command |
+| **Ctrl + L** | Console | Clears the console |
+| **Ctrl + R** | Script editor | Runs the current line or selection |
+| **Ctrl + A** | Script editor | Selects all the code |
+| **Ctrl + S** | Script editor | Saves the script |
+
+## 13. Common beginner errors
+
+| Error message | Usual cause | Fix |
+|---|---|---|
+| `Error: object 'x' not found` | Misspelled name, wrong capitals, or the line creating it wasn't run | Check the spelling (R is case-sensitive) and run the line that creates it |
+| `Error: could not find function "..."` | The package isn't loaded, or the name is misspelled | Run `library(packagename)` first |
+| `there is no package called '...'` | The package isn't installed | Run `install.packages("packagename")` |
+| `cannot open file '...': No such file or directory` | The file isn't in the working folder | Check `getwd()` or give the full path |
+| `Error: unexpected symbol` | Missing comma, bracket or quote | Check the line carefully |
+| A `+` prompt that won't go away | Unfinished command | Finish it, or press **Esc** |
+
+## 14. Try it yourself
+
+Open a new script, then:
+
+1. Create a vector of five weights in kg, for example `c(68, 75, 82, 59, 90)`.
+2. Calculate their mean and maximum with `mean()` and `max()`.
+3. Draw a histogram with `hist()`.
+4. Save the script as `practice.R`, close R without saving the workspace, then reopen the script and run it again.
 
 ## Summary
 
 - RGui is installed with R on Windows and opens from the **Start** menu.
-- Type code at the `>` prompt in the **R Console** and press **Enter** to run it.
-- Use **File → New script** to write and save longer pieces of code.
-- Install packages from the **Packages** menu, then load them with `library()`.
-- When you're comfortable with the basics, move on to **RStudio** for everyday work.
+- Type code at the `>` prompt and press **Enter**, or write it in a **script** and run it with **Ctrl + R**.
+- Set your working folder with **File → Change dir…** or `setwd()`.
+- Install packages once with **Packages → Install package(s)…**, then load them with `library()` each session.
+- Use `?` for help, and save your **scripts** rather than your workspace.
+
+## Next steps
+
+When you're comfortable with RGui, move on to **RStudio**, which puts your script, console, data and plots in one window and adds many time-saving features. Everything you learned here works the same way in RStudio.
