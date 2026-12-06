@@ -4,6 +4,7 @@ description: "A beginner's tour of RStudio: the four panes, projects, writing an
 author: "Arun Kumar Mahesh"
 date: 2026-12-06
 categories: [R Basics, Software, Setup]
+image: rstudio-cover.jpg
 toc: true
 toc-depth: 3
 ---
@@ -37,6 +38,8 @@ RStudio's window is split into four areas, called **panes**:
 |---|---|---|
 | **Top** | **Source**: your scripts and documents | **Environment**: your data and objects |
 | **Bottom** | **Console**: where R runs code | **Files / Plots / Packages / Help / Viewer** |
+
+![The four panes of the RStudio window and what each one is for](rstudio-panes.png){fig-alt="Diagram of the RStudio window: Source top left, Environment top right, Console bottom left, and Files, Plots, Packages, Help and Viewer bottom right" width=90%}
 
 ::: {.callout-tip}
 The Source pane only appears once you open or create a file. If you see just three panes, go to **File → New File → R Script**.
@@ -97,6 +100,8 @@ When you open a project, RStudio:
 4. Click **Create Project**.
 
 RStudio creates the folder and a file ending in `.Rproj`. To reopen the project later, double-click the `.Rproj` file, or use **File → Recent Projects**. The current project's name is shown in the top-right corner of RStudio.
+
+![A simple project layout](project-layout.png){fig-alt="Folder tree: my_project folder containing my_project.Rproj, and data, programs and output folders" width=75%}
 
 ::: {.callout-tip}
 ## A simple project layout
