@@ -23,7 +23,7 @@ By the end of this post you'll be able to:
 
 ::: {.callout-note}
 ## RGui or RStudio?
-**RGui** comes with R and is fine for quick calculations and learning the basics. Most R programmers use **RStudio** day to day, because it shows your script, console, data and plots in one window. Learning RGui first helps you understand what R itself does. See **How to Install R and RStudio on Windows and Mac** to set up both.
+**RGui** comes with R and is fine for quick calculations and learning the basics. Most R programmers use **RStudio** day to day, because it shows your script, console, data and plots in one window. Learning RGui first helps you understand what R itself does. See [How to Install R and RStudio on Windows and Mac](../Install/install.qmd) to set up both.
 
 On a Mac, the equivalent of RGui is the **R app** in your Applications folder. It looks different, but works the same way.
 :::
