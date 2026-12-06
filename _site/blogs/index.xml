@@ -6,153 +6,161 @@
       version="2.0">
 <channel>
 <title>PharmaTechHub</title>
-<link>https://pharmatechhub.com/blogs/index.html</link>
+<link>https://pharmatechhub.com/blogs/</link>
 <atom:link href="https://pharmatechhub.com/blogs/index.xml" rel="self" type="application/rss+xml"/>
 <description></description>
-<generator>quarto-1.3.353</generator>
-<lastBuildDate>Sun, 20 Oct 2024 17:53:41 GMT</lastBuildDate>
+<generator>quarto-1.11.9</generator>
+<lastBuildDate>Sun, 20 Oct 2024 00:00:00 GMT</lastBuildDate>
 <item>
-  <title>Download and Install [R &amp; Rstudio] in Windows and Mac</title>
-  <link>https://pharmatechhub.com/blogs/Install/install.html</link>
+  <title>Getting Started with RGui: R’s Built-in Console</title>
+  <dc:creator>Arun Kumar Mahesh</dc:creator>
+  <link>https://pharmatechhub.com/blogs/R_program/R.html</link>
   <description><![CDATA[ 
 
 
 
-<section id="windows" class="level1">
-<h1>Windows</h1>
-<p>This blog helps you to download R and RStudio in Windows or Mac</p>
-<section id="r" class="level2">
-<h2 class="anchored" data-anchor-id="r">R</h2>
-<section id="download-r" class="level3">
-<h3 class="anchored" data-anchor-id="download-r">Download R</h3>
+
+
+<p>R is one of the most widely used languages for data science, analytics and research. If you’re new to R, the simplest place to start is <strong>RGui</strong>, the basic window that is installed automatically with R on Windows.</p>
+<p>By the end of this post you’ll be able to:</p>
+<ul>
+<li>open RGui and run code in the console</li>
+<li>write, save and run a script</li>
+<li>set your working folder</li>
+<li>install and load packages</li>
+<li>look at data, draw a plot and get help</li>
+<li>use every menu and toolbar button</li>
+<li>close R safely</li>
+</ul>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Note
+<span class="screen-reader-only">Note</span>RGui or RStudio?
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<ul>
-<li>Go to the <a href="https://cran.r-project.org/">CRAN</a> website.</li>
-<li>Choose a CRAN mirror and click on Download R for Windows.</li>
-<li>Click on base and then on Download <code>R x.x.x</code> for Windows (the latest version will be shown).</li>
-</ul>
+<p><strong>RGui</strong> comes with R and is fine for quick calculations and learning the basics. Most R programmers use <strong>RStudio</strong> day to day, because it shows your script, console, data and plots in one window. Learning RGui first helps you understand what R itself does. See <a href="../../blogs/Install/install.html">How to Install R and RStudio on Windows and Mac</a> to set up both.</p>
+<p>On a Mac, the equivalent of RGui is the <strong>R app</strong> in your Applications folder. It looks different, but works the same way.</p>
 </div>
 </div>
+<section id="opening-rgui" class="level2">
+<h2 class="anchored" data-anchor-id="opening-rgui">1. Opening RGui</h2>
+<ol type="1">
+<li>Click the Windows <strong>Start</strong> button.</li>
+<li>Scroll to the letter <strong>R</strong> and open the <strong>R</strong> folder.</li>
+<li>Select the latest version of R. The screenshots in this post use <strong>R 4.3.1</strong>.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://pharmatechhub.com/blogs/R_program/1.PNG" class="img-fluid figure-img" style="width:20.0%"></p>
+<figcaption>Opening R from the Start menu</figcaption>
+</figure>
+</div>
+<p>RGui opens with the <strong>R Console</strong> window. This is where you type R code and see the results.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://pharmatechhub.com/blogs/R_program/2.png" class="img-fluid figure-img" style="width:40.0%"></p>
+<figcaption>The RGui window with the R Console</figcaption>
+</figure>
+</div>
+<p>The first lines in the console show your R version and some licence information. The <code>&gt;</code> symbol at the bottom is the <strong>prompt</strong>: R is ready for your next command.</p>
 </section>
-<section id="install-r" class="level3">
-<h3 class="anchored" data-anchor-id="install-r">Install R</h3>
-<div class="callout callout-style-default callout-note callout-titled">
+<section id="running-code-in-the-console" class="level2">
+<h2 class="anchored" data-anchor-id="running-code-in-the-console">2. Running code in the console</h2>
+<p>Click after the <code>&gt;</code> prompt, type the following and press <strong>Enter</strong> after each line:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span></span>
+<span id="cb1-2">x <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">20</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">30</span>)</span>
+<span id="cb1-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mean</span>(x)</span></code></pre></div></div>
+<p>You should see:</p>
+<pre><code>[1] 4
+[1] 20</code></pre>
+<ul>
+<li><code>&lt;-</code> stores values in an object, here named <code>x</code>.</li>
+<li><code>c()</code> combines values into a vector.</li>
+<li><code>mean()</code> calculates their average.</li>
+<li><code>[1]</code> means “this is the first value of the result”.</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Note
+<span class="screen-reader-only">Tip</span>Console tips
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <ul>
-<li>Open the downloaded <code>.exe</code> file and follow the installation process.</li>
-<li>Choose the installation language and follow the set-up process.</li>
-<li>Choose the default options, unless if <code>user</code> has any specific requirements and after installation click <code>finish</code>.</li>
+<li>Press the <strong>Up arrow</strong> to bring back code you’ve already run.</li>
+<li>Press <strong>Tab</strong> while typing a name to complete it automatically.</li>
+<li>If you see a <code>+</code> instead of <code>&gt;</code>, R is waiting for you to finish the command (often a missing <code>)</code> or <code>"</code>). Finish it, or press <strong>Esc</strong> to cancel.</li>
+<li>Press <strong>Ctrl + L</strong> to clear the console.</li>
 </ul>
 </div>
 </div>
 </section>
-</section>
-<section id="rstudio" class="level2">
-<h2 class="anchored" data-anchor-id="rstudio">RStudio</h2>
-<section id="download-rstudio" class="level3">
-<h3 class="anchored" data-anchor-id="download-rstudio">Download RStudio</h3>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
+<section id="writing-and-running-a-script" class="level2">
+<h2 class="anchored" data-anchor-id="writing-and-running-a-script">3. Writing and running a script</h2>
+<p>Code typed in the console is lost when you close R. For anything you want to keep, write it in a <strong>script</strong>, a plain text file ending in <code>.R</code>.</p>
+<ol type="1">
+<li>Go to <strong>File → New script</strong>. A script editor window opens.</li>
+<li>Type your code, for example:</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># My first R script</span></span>
+<span id="cb3-2">ages <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">45</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">62</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">38</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">51</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">70</span>)</span>
+<span id="cb3-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mean</span>(ages)</span>
+<span id="cb3-4"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">summary</span>(ages)</span></code></pre></div></div>
+<ol start="3" type="1">
+<li>Run it:
 <ul>
-<li>Go to <a href="https://posit.co/download/rstudio-desktop/">RStudio</a> website.</li>
-<li>Choose the <code>RStudio Desktop</code> <strong>(Open Source License)</strong> for Windows.</li>
-</ul>
-</div>
-</div>
-</section>
-<section id="install-rstudio" class="level3">
-<h3 class="anchored" data-anchor-id="install-rstudio">Install Rstudio</h3>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<ul>
-<li>Open the downloaded <code>.exe</code> file and follow the installation process.</li>
-<li>Choose the installation language and follow the set-up process.</li>
-<li>Choose the default options, unless if <code>user</code> has any specific requirements and after installation click <code>finish</code>.</li>
-</ul>
-</div>
-</div>
-</section>
-</section>
-</section>
-<section id="macos" class="level1">
-<h1>MacOS</h1>
-<section id="r-1" class="level2">
-<h2 class="anchored" data-anchor-id="r-1">R</h2>
-<section id="download-r-1" class="level3">
-<h3 class="anchored" data-anchor-id="download-r-1">Download R</h3>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<ul>
-<li>Go to the <a href="https://cran.r-project.org/">CRAN</a> website.</li>
-<li>Click on Download R for <code>macOS</code>.</li>
-<li>Download the latest <code>.pkg</code> version for macOS.</li>
-</ul>
-</div>
-</div>
-</section>
-<section id="install-r-1" class="level3">
-<h3 class="anchored" data-anchor-id="install-r-1">Install R</h3>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<ul>
-<li>Open the <code>.pkg</code> file once downloaded.</li>
-<li>Follow the installation prompts and enter your password when prompted.</li>
-<li>Click Continue and then Install.</li>
-</ul>
-</div>
-</div>
-</section>
-<section id="install-xcode-for-dependencies" class="level3">
-<h3 class="anchored" data-anchor-id="install-xcode-for-dependencies">Install Xcode (for dependencies)</h3>
+<li><strong>Ctrl + R</strong> runs the current line, or the lines you’ve selected.</li>
+<li>Select all the code with <strong>Ctrl + A</strong>, then press <strong>Ctrl + R</strong> to run the whole script.</li>
+<li>Or right-click in the script and choose <strong>Run line or selection</strong>.</li>
+</ul></li>
+<li>Save it with <strong>File → Save</strong> (while the script window is selected), for example as <code>first_script.R</code>.</li>
+</ol>
+<p>To reopen a saved script, use <strong>File → Open script…</strong> or the <strong>Open script</strong> toolbar button. To run a whole saved script without opening it, use <strong>File → Source R code…</strong>.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -163,19 +171,713 @@ Tip
 </div>
 </div>
 <div class="callout-body-container callout-body">
+<p>Lines starting with <code>#</code> are <strong>comments</strong>. R ignores them. Use them to explain what your code does.</p>
+</div>
+</div>
+</section>
+<section id="setting-your-working-folder" class="level2">
+<h2 class="anchored" data-anchor-id="setting-your-working-folder">4. Setting your working folder</h2>
+<p>R reads and saves files in its <strong>working directory</strong>. Check where it is:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">getwd</span>()</span></code></pre></div></div>
+<p>Change it with <strong>File → Change dir…</strong>, or in code:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">setwd</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"C:/Users/yourname/Documents/R_projects"</span>)</span></code></pre></div></div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>In R file paths, use forward slashes <code>/</code> or double backslashes <code>\\</code>. A single backslash, as in <code>C:\Users</code>, gives an error.</p>
+</div>
+</div>
+</section>
+<section id="installing-and-loading-packages" class="level2">
+<h2 class="anchored" data-anchor-id="installing-and-loading-packages">5. Installing and loading packages</h2>
+<p>Packages add extra functions to R. To install one from the menu:</p>
+<ol type="1">
+<li>Go to <strong>Packages → Install package(s)…</strong></li>
+<li>The first time, choose a <strong>CRAN mirror</strong> (a download server). Any mirror close to you is fine, or choose <strong>0-Cloud</strong>.</li>
+<li>Select the package, for example <strong>dplyr</strong>, and click <strong>OK</strong>.</li>
+</ol>
+<p>Or install it with code:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">install.packages</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"dplyr"</span>)</span></code></pre></div></div>
+<p>You only install a package <strong>once</strong>. In each new R session, <strong>load</strong> it before using it:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(dplyr)</span></code></pre></div></div>
+<p><strong>Packages → Load package…</strong> does the same as <code>library()</code>. Use <strong>Packages → Update packages…</strong> to update installed packages.</p>
+</section>
+<section id="working-with-data" class="level2">
+<h2 class="anchored" data-anchor-id="working-with-data">6. Working with data</h2>
+<p>R comes with small example datasets. Create your own data frame (a table) and explore it:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1">adsl <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">data.frame</span>(</span>
+<span id="cb8-2">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">USUBJID =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"01-001"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"01-002"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"01-003"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"01-004"</span>),</span>
+<span id="cb8-3">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">TRT01A  =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Placebo"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Drug A"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Placebo"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Drug A"</span>),</span>
+<span id="cb8-4">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">AGE     =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">45</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">62</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">38</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">51</span>)</span>
+<span id="cb8-5">)</span>
+<span id="cb8-6"></span>
+<span id="cb8-7">adsl            <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># print the table</span></span>
+<span id="cb8-8"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">str</span>(adsl)       <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># column names and types</span></span>
+<span id="cb8-9"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">summary</span>(adsl)   <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># summary of each column</span></span>
+<span id="cb8-10"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">View</span>(adsl)      <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># open it in a spreadsheet-style viewer</span></span></code></pre></div></div>
+<p>To read your own CSV file from the working folder:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1">my_data <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">read.csv</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"my_file.csv"</span>)</span></code></pre></div></div>
+</section>
+<section id="drawing-a-plot" class="level2">
+<h2 class="anchored" data-anchor-id="drawing-a-plot">7. Drawing a plot</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">hist</span>(adsl<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>AGE, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">main =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Age distribution"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">xlab =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Age (years)"</span>)</span></code></pre></div></div>
+<p>The chart opens in a separate <strong>R Graphics</strong> window. To save it, select that window, then use <strong>File → Save as</strong> and choose a format such as PNG or PDF.</p>
+</section>
+<section id="the-menu-bar" class="level2">
+<h2 class="anchored" data-anchor-id="the-menu-bar">8. The menu bar</h2>
+<p>RGui has seven menus along the top. The menus change slightly depending on which window is selected. This section describes them when the <strong>R Console</strong> is selected.</p>
+<section id="file" class="level3">
+<h3 class="anchored" data-anchor-id="file">File</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://pharmatechhub.com/blogs/R_program/3.PNG" class="img-fluid figure-img" style="width:20.0%"></p>
+<figcaption>The File menu</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Source R code…</strong></td>
+<td>Runs every line of a saved <code>.R</code> script</td>
+</tr>
+<tr class="even">
+<td><strong>New script</strong> / <strong>Open script…</strong></td>
+<td>Opens a new or saved script in the script editor</td>
+</tr>
+<tr class="odd">
+<td><strong>Display file(s)…</strong></td>
+<td>Opens a file to read only</td>
+</tr>
+<tr class="even">
+<td><strong>Load Workspace…</strong> / <strong>Save Workspace…</strong></td>
+<td>Loads or saves all your objects (<code>.RData</code> file)</td>
+</tr>
+<tr class="odd">
+<td><strong>Load History…</strong> / <strong>Save History…</strong></td>
+<td>Loads or saves the list of commands you’ve run</td>
+</tr>
+<tr class="even">
+<td><strong>Change dir…</strong></td>
+<td>Changes the working directory</td>
+</tr>
+<tr class="odd">
+<td><strong>Print…</strong> / <strong>Save to File…</strong></td>
+<td>Prints the console, or saves its contents to a text file</td>
+</tr>
+<tr class="even">
+<td><strong>Exit</strong></td>
+<td>Closes R</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="edit" class="level3">
+<h3 class="anchored" data-anchor-id="edit">Edit</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://pharmatechhub.com/blogs/R_program/4.PNG" class="img-fluid figure-img" style="width:20.0%"></p>
+<figcaption>The Edit menu</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Copy</strong> / <strong>Paste</strong></td>
+<td>Copy and paste text</td>
+</tr>
+<tr class="even">
+<td><strong>Paste commands only</strong></td>
+<td>Pastes only lines that start with the <code>&gt;</code> prompt, without the output</td>
+</tr>
+<tr class="odd">
+<td><strong>Copy and Paste</strong></td>
+<td>Copies the selected code and runs it in the console in one step</td>
+</tr>
+<tr class="even">
+<td><strong>Select all</strong></td>
+<td>Selects everything in the console</td>
+</tr>
+<tr class="odd">
+<td><strong>Clear console</strong></td>
+<td>Clears the console screen (same as <strong>Ctrl + L</strong>). Your objects are not deleted.</td>
+</tr>
+<tr class="even">
+<td><strong>Data editor…</strong></td>
+<td>Opens a data frame in a simple editable grid</td>
+</tr>
+<tr class="odd">
+<td><strong>GUI preferences…</strong></td>
+<td>Changes the font, font size, colours and window layout</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="view" class="level3">
+<h3 class="anchored" data-anchor-id="view">View</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://pharmatechhub.com/blogs/R_program/5.PNG" class="img-fluid figure-img" style="width:20.0%"></p>
+<figcaption>The View menu</figcaption>
+</figure>
+</div>
+<p>Shows or hides the <strong>Toolbar</strong> and <strong>Statusbar</strong>.</p>
+</section>
+<section id="misc" class="level3">
+<h3 class="anchored" data-anchor-id="misc">Misc</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://pharmatechhub.com/blogs/R_program/6.PNG" class="img-fluid figure-img" style="width:20.0%"></p>
+<figcaption>The Misc menu</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Stop current computation</strong></td>
+<td>Stops the code that is running (same as <strong>Esc</strong>)</td>
+</tr>
+<tr class="even">
+<td><strong>Stop all computations</strong></td>
+<td>Stops everything that is queued to run</td>
+</tr>
+<tr class="odd">
+<td><strong>Buffered output</strong></td>
+<td>Controls whether output appears all at once or line by line</td>
+</tr>
+<tr class="even">
+<td><strong>Word completion</strong> / <strong>Filename completion</strong></td>
+<td>Turns <strong>Tab</strong> completion on or off</td>
+</tr>
+<tr class="odd">
+<td><strong>List objects</strong></td>
+<td>Lists all the objects you’ve created (same as <code>ls()</code>)</td>
+</tr>
+<tr class="even">
+<td><strong>Remove all objects</strong></td>
+<td>Deletes all objects from your session. Use with care.</td>
+</tr>
+<tr class="odd">
+<td><strong>List search path</strong></td>
+<td>Shows which packages are loaded (same as <code>search()</code>)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="packages" class="level3">
+<h3 class="anchored" data-anchor-id="packages">Packages</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://pharmatechhub.com/blogs/R_program/7.PNG" class="img-fluid figure-img" style="width:20.0%"></p>
+<figcaption>The Packages menu</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Load package…</strong></td>
+<td>Loads an installed package (same as <code>library()</code>)</td>
+</tr>
+<tr class="even">
+<td><strong>Set CRAN mirror…</strong></td>
+<td>Chooses the server packages download from</td>
+</tr>
+<tr class="odd">
+<td><strong>Select repositories…</strong></td>
+<td>Chooses which package repositories to use</td>
+</tr>
+<tr class="even">
+<td><strong>Install package(s)…</strong></td>
+<td>Downloads and installs packages from CRAN</td>
+</tr>
+<tr class="odd">
+<td><strong>Update packages…</strong></td>
+<td>Updates installed packages to their latest versions</td>
+</tr>
+<tr class="even">
+<td><strong>Install package(s) from local files…</strong></td>
+<td>Installs a package from a file on your computer</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="windows" class="level3">
+<h3 class="anchored" data-anchor-id="windows">Windows</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://pharmatechhub.com/blogs/R_program/8.PNG" class="img-fluid figure-img" style="width:20.0%"></p>
+<figcaption>The Windows menu</figcaption>
+</figure>
+</div>
+<p>Arranges the open windows (console, scripts and plots): <strong>Cascade</strong>, <strong>Tile Horizontally</strong> or <strong>Tile Vertically</strong>. The bottom of the menu lists every open window so you can switch between them. Tiling is useful to see your script and the console side by side.</p>
+</section>
+<section id="help" class="level3">
+<h3 class="anchored" data-anchor-id="help">Help</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://pharmatechhub.com/blogs/R_program/9.PNG" class="img-fluid figure-img" style="width:20.0%"></p>
+<figcaption>The Help menu</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Console</strong></td>
+<td>Lists the console’s keyboard shortcuts</td>
+</tr>
+<tr class="even">
+<td><strong>FAQ on R</strong> / <strong>FAQ on R for Windows</strong></td>
+<td>Answers to common questions</td>
+</tr>
+<tr class="odd">
+<td><strong>Manuals (in PDF)</strong></td>
+<td>The official R manuals, including <em>An Introduction to R</em></td>
+</tr>
+<tr class="even">
+<td><strong>R functions (text)…</strong></td>
+<td>Help for one function (same as <code>?function_name</code>)</td>
+</tr>
+<tr class="odd">
+<td><strong>Html help</strong></td>
+<td>Opens R’s help pages in your web browser</td>
+</tr>
+<tr class="even">
+<td><strong>Search help…</strong></td>
+<td>Searches all help pages for a word</td>
+</tr>
+<tr class="odd">
+<td><strong>Apropos…</strong></td>
+<td>Finds functions whose names contain a word</td>
+</tr>
+<tr class="even">
+<td><strong>About</strong></td>
+<td>Shows your R version</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="the-toolbar" class="level2">
+<h2 class="anchored" data-anchor-id="the-toolbar">9. The toolbar</h2>
+<p>Below the menus is a row of buttons for the most common tasks:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://pharmatechhub.com/blogs/R_program/18.PNG" class="img-fluid figure-img" style="width:40.0%"></p>
+<figcaption>The RGui toolbar</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><img src="https://pharmatechhub.com/blogs/R_program/10.PNG" class="img-fluid" width="30"></td>
+<td><strong>Open script</strong></td>
+<td>Opens a saved R script (<code>.R</code> file) so you can edit and run it</td>
+</tr>
+<tr class="even">
+<td><img src="https://pharmatechhub.com/blogs/R_program/11.PNG" class="img-fluid" width="30"></td>
+<td><strong>Load workspace</strong></td>
+<td>Loads a saved workspace (<code>.RData</code> file) so you can carry on where you left off</td>
+</tr>
+<tr class="odd">
+<td><img src="https://pharmatechhub.com/blogs/R_program/12.PNG" class="img-fluid" width="30"></td>
+<td><strong>Save workspace</strong></td>
+<td>Saves all the objects you’ve created in this session to a workspace file</td>
+</tr>
+<tr class="even">
+<td><img src="https://pharmatechhub.com/blogs/R_program/13.PNG" class="img-fluid" width="30"></td>
+<td><strong>Copy</strong></td>
+<td>Copies the selected text</td>
+</tr>
+<tr class="odd">
+<td><img src="https://pharmatechhub.com/blogs/R_program/14.PNG" class="img-fluid" width="30"></td>
+<td><strong>Paste</strong></td>
+<td>Pastes copied text into the console</td>
+</tr>
+<tr class="even">
+<td><img src="https://pharmatechhub.com/blogs/R_program/15.PNG" class="img-fluid" width="30"></td>
+<td><strong>Copy and paste</strong></td>
+<td>Copies the selected code and pastes it into the console in one step, ready to run</td>
+</tr>
+<tr class="odd">
+<td><img src="https://pharmatechhub.com/blogs/R_program/16.PNG" class="img-fluid" width="30"></td>
+<td><strong>Stop current computation</strong></td>
+<td>Stops code that is still running, for example a long loop. Pressing <strong>Esc</strong> does the same.</td>
+</tr>
+<tr class="even">
+<td><img src="https://pharmatechhub.com/blogs/R_program/17.PNG" class="img-fluid" width="30"></td>
+<td><strong>Print</strong></td>
+<td>Prints the contents of the console window</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="getting-help" class="level2">
+<h2 class="anchored" data-anchor-id="getting-help">10. Getting help</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>To…</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Open the help page for a function</td>
+<td><code>?mean</code> or <code>help(mean)</code></td>
+</tr>
+<tr class="even">
+<td>Search all help pages for a word</td>
+<td><code>??regression</code></td>
+</tr>
+<tr class="odd">
+<td>See examples for a function</td>
+<td><code>example(mean)</code></td>
+</tr>
+<tr class="even">
+<td>Find functions with a word in their name</td>
+<td><code>apropos("mean")</code></td>
+</tr>
+</tbody>
+</table>
+<p>Every help page has the same sections: <strong>Description</strong>, <strong>Usage</strong>, <strong>Arguments</strong>, <strong>Value</strong> and <strong>Examples</strong>. The examples at the bottom are usually the quickest way to learn a function.</p>
+</section>
+<section id="closing-r" class="level2">
+<h2 class="anchored" data-anchor-id="closing-r">11. Closing R</h2>
+<p>Close R with <strong>File → Exit</strong>, the window’s close button, or by typing:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">q</span>()</span></code></pre></div></div>
+<p>R asks <strong>“Save workspace image?”</strong></p>
 <ul>
-<li>Open Terminal and run the following command to install Xcode tools:</li>
-<li><code>xcode-select --install</code></li>
-<li>Please follow the instructions on the screen and install.</li>
+<li><strong>No</strong> is usually the best choice. Your scripts already hold your work, and rerunning them recreates your objects exactly.</li>
+<li><strong>Yes</strong> saves all your objects to a file named <code>.RData</code> in the working folder, which loads automatically next time you start R from that folder.</li>
 </ul>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Why save scripts, not workspaces?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A saved workspace keeps your results, but not the steps used to create them. Over time it fills up with old objects, and you can’t tell how they were made. Saving your code in scripts means anyone can rerun your work and get the same results. In regulated pharma work, this reproducibility is essential.</p>
 </div>
 </div>
 </section>
+<section id="keyboard-shortcuts" class="level2">
+<h2 class="anchored" data-anchor-id="keyboard-shortcuts">12. Keyboard shortcuts</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Shortcut</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Enter</strong></td>
+<td>Console</td>
+<td>Runs the command</td>
+</tr>
+<tr class="even">
+<td><strong>Up / Down arrow</strong></td>
+<td>Console</td>
+<td>Steps through previous commands</td>
+</tr>
+<tr class="odd">
+<td><strong>Tab</strong></td>
+<td>Console</td>
+<td>Completes names</td>
+</tr>
+<tr class="even">
+<td><strong>Esc</strong></td>
+<td>Console</td>
+<td>Stops running code, or cancels an unfinished command</td>
+</tr>
+<tr class="odd">
+<td><strong>Ctrl + L</strong></td>
+<td>Console</td>
+<td>Clears the console</td>
+</tr>
+<tr class="even">
+<td><strong>Ctrl + R</strong></td>
+<td>Script editor</td>
+<td>Runs the current line or selection</td>
+</tr>
+<tr class="odd">
+<td><strong>Ctrl + A</strong></td>
+<td>Script editor</td>
+<td>Selects all the code</td>
+</tr>
+<tr class="even">
+<td><strong>Ctrl + S</strong></td>
+<td>Script editor</td>
+<td>Saves the script</td>
+</tr>
+</tbody>
+</table>
 </section>
-<section id="rstudio-1" class="level2">
-<h2 class="anchored" data-anchor-id="rstudio-1">RStudio</h2>
-<section id="download-rstudio-1" class="level3">
-<h3 class="anchored" data-anchor-id="download-rstudio-1">Download RStudio</h3>
+<section id="common-beginner-errors" class="level2">
+<h2 class="anchored" data-anchor-id="common-beginner-errors">13. Common beginner errors</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Error message</th>
+<th>Usual cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Error: object 'x' not found</code></td>
+<td>Misspelled name, wrong capitals, or the line creating it wasn’t run</td>
+<td>Check the spelling (R is case-sensitive) and run the line that creates it</td>
+</tr>
+<tr class="even">
+<td><code>Error: could not find function "..."</code></td>
+<td>The package isn’t loaded, or the name is misspelled</td>
+<td>Run <code>library(packagename)</code> first</td>
+</tr>
+<tr class="odd">
+<td><code>there is no package called '...'</code></td>
+<td>The package isn’t installed</td>
+<td>Run <code>install.packages("packagename")</code></td>
+</tr>
+<tr class="even">
+<td><code>cannot open file '...': No such file or directory</code></td>
+<td>The file isn’t in the working folder</td>
+<td>Check <code>getwd()</code> or give the full path</td>
+</tr>
+<tr class="odd">
+<td><code>Error: unexpected symbol</code></td>
+<td>Missing comma, bracket or quote</td>
+<td>Check the line carefully</td>
+</tr>
+<tr class="even">
+<td>A <code>+</code> prompt that won’t go away</td>
+<td>Unfinished command</td>
+<td>Finish it, or press <strong>Esc</strong></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="try-it-yourself" class="level2">
+<h2 class="anchored" data-anchor-id="try-it-yourself">14. Try it yourself</h2>
+<p>Open a new script, then:</p>
+<ol type="1">
+<li>Create a vector of five weights in kg, for example <code>c(68, 75, 82, 59, 90)</code>.</li>
+<li>Calculate their mean and maximum with <code>mean()</code> and <code>max()</code>.</li>
+<li>Draw a histogram with <code>hist()</code>.</li>
+<li>Save the script as <code>practice.R</code>, close R without saving the workspace, then reopen the script and run it again.</li>
+</ol>
+</section>
+<section id="summary" class="level2">
+<h2 class="anchored" data-anchor-id="summary">Summary</h2>
+<ul>
+<li>RGui is installed with R on Windows and opens from the <strong>Start</strong> menu.</li>
+<li>Type code at the <code>&gt;</code> prompt and press <strong>Enter</strong>, or write it in a <strong>script</strong> and run it with <strong>Ctrl + R</strong>.</li>
+<li>Set your working folder with <strong>File → Change dir…</strong> or <code>setwd()</code>.</li>
+<li>Install packages once with <strong>Packages → Install package(s)…</strong>, then load them with <code>library()</code> each session.</li>
+<li>Use <code>?</code> for help, and save your <strong>scripts</strong> rather than your workspace.</li>
+</ul>
+</section>
+<section id="next-steps" class="level2">
+<h2 class="anchored" data-anchor-id="next-steps">Next steps</h2>
+<p>When you’re comfortable with RGui, move on to <strong>RStudio</strong>, which puts your script, console, data and plots in one window and adds many time-saving features. Everything you learned here works the same way in RStudio.</p>
+
+
+</section>
+
+ ]]></description>
+  <category>R Basics</category>
+  <category>Software</category>
+  <guid>https://pharmatechhub.com/blogs/R_program/R.html</guid>
+  <pubDate>Sun, 20 Oct 2024 00:00:00 GMT</pubDate>
+  <media:content url="https://pharmatechhub.com/blogs/R_program/R.png" medium="image" type="image/png" height="144" width="144"/>
+</item>
+<item>
+  <title>How to Install R and RStudio on Windows and Mac</title>
+  <dc:creator>Arun Kumar Mahesh</dc:creator>
+  <link>https://pharmatechhub.com/blogs/Install/install.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<section id="before-you-start" class="level2">
+<h2 class="anchored" data-anchor-id="before-you-start">Before you start</h2>
+<p>R and RStudio are <strong>two separate programs</strong>, and you need both:</p>
+<ul>
+<li><strong>R</strong> is the language itself. It does all the calculations.</li>
+<li><strong>RStudio</strong> is the editor you write R code in. It gives you a script window, a console, a list of your data objects and a plot window in one place.</li>
+</ul>
+<p>RStudio does not include R, so always <strong>install R first, then RStudio</strong>. Both are free.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -186,15 +888,41 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<ul>
-<li>Go to <a href="https://posit.co/download/rstudio-desktop/">RStudio</a> website.</li>
-<li>Choose the <code>RStudio Desktop</code> <strong>(Open Source License)</strong> for <code>macOS</code>.</li>
-</ul>
+<p>RStudio is made by <strong>Posit</strong> (the company changed its name from RStudio to Posit in 2022). The software is still called RStudio, but you download it from posit.co.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Can’t install software on your work laptop?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Posit Cloud</strong> (posit.cloud) runs RStudio in your web browser with nothing to install. The free plan is enough for working through tutorials.</p>
 </div>
 </div>
 </section>
-<section id="install-rstudio-1" class="level3">
-<h3 class="anchored" data-anchor-id="install-rstudio-1">Install Rstudio</h3>
+<section id="windows" class="level2">
+<h2 class="anchored" data-anchor-id="windows">Windows</h2>
+<section id="step-1-download-r" class="level3">
+<h3 class="anchored" data-anchor-id="step-1-download-r">Step 1: Download R</h3>
+<ol type="1">
+<li>Go to the CRAN website: <a href="https://cran.r-project.org" class="uri">https://cran.r-project.org</a></li>
+<li>Click <strong>Download R for Windows</strong>.</li>
+<li>Click <strong>base</strong> (CRAN describes this as the option to use if you are installing R for the first time).</li>
+<li>Click <strong>Download R x.y.z for Windows</strong>. The page always shows the latest version.</li>
+</ol>
+</section>
+<section id="step-2-install-r" class="level3">
+<h3 class="anchored" data-anchor-id="step-2-install-r">Step 2: Install R</h3>
+<ol type="1">
+<li>Open the downloaded <code>.exe</code> file.</li>
+<li>Choose your installation language.</li>
+<li>Keep the default options unless you have a specific reason to change them, then click <strong>Finish</strong>.</li>
+</ol>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -205,273 +933,284 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
+<p>You don’t need administrator rights. Without them, R installs into your own user folder.</p>
+</div>
+</div>
+</section>
+<section id="step-3-optional-install-rtools" class="level3">
+<h3 class="anchored" data-anchor-id="step-3-optional-install-rtools">Step 3 (optional): Install Rtools</h3>
+<p>Most packages install from ready-made Windows versions and don’t need this step. A few packages, and packages installed from GitHub, need to be <strong>built from source code</strong>, and that needs <strong>Rtools</strong>.</p>
+<ol type="1">
+<li>Go to <a href="https://cran.r-project.org/bin/windows/Rtools/" class="uri">https://cran.r-project.org/bin/windows/Rtools/</a></li>
+<li>Download the Rtools version that <strong>matches your R version</strong> (for example, Rtools 4.5 for R 4.5.x).</li>
+<li>Run the installer with the default options.</li>
+</ol>
+</section>
+<section id="step-4-download-and-install-rstudio" class="level3">
+<h3 class="anchored" data-anchor-id="step-4-download-and-install-rstudio">Step 4: Download and install RStudio</h3>
+<ol type="1">
+<li>Go to <a href="https://posit.co/download/rstudio-desktop/" class="uri">https://posit.co/download/rstudio-desktop/</a></li>
+<li>Download <strong>RStudio Desktop</strong> for Windows. Check that your version of Windows is supported on that page.</li>
+<li>Open the downloaded <code>.exe</code> file and keep the default options.</li>
+</ol>
+</section>
+</section>
+<section id="macos" class="level2">
+<h2 class="anchored" data-anchor-id="macos">macOS</h2>
+<section id="step-1-check-which-type-of-mac-you-have" class="level3">
+<h3 class="anchored" data-anchor-id="step-1-check-which-type-of-mac-you-have">Step 1: Check which type of Mac you have</h3>
+<p>Click the <strong>Apple menu → About This Mac</strong>:</p>
 <ul>
-<li>Open the downloaded <code>.dmg</code> file.</li>
-<li>Drag and drop the <code>RStudio icon</code> to the Applications folder.</li>
-<li>Click and open RStudio from the Applications folder.</li>
+<li><strong>Chip: Apple M1, M2, M3…</strong> means you have an <strong>Apple silicon</strong> Mac. You need the <strong>arm64</strong> installer.</li>
+<li><strong>Processor: Intel…</strong> means you have an <strong>Intel</strong> Mac. You need the <strong>x86_64</strong> installer.</li>
 </ul>
+</section>
+<section id="step-2-download-and-install-r" class="level3">
+<h3 class="anchored" data-anchor-id="step-2-download-and-install-r">Step 2: Download and install R</h3>
+<ol type="1">
+<li>Go to <a href="https://cran.r-project.org" class="uri">https://cran.r-project.org</a> and click <strong>Download R for macOS</strong>.</li>
+<li>Download the <code>.pkg</code> file that matches your Mac: <code>R-x.y.z-arm64.pkg</code> (Apple silicon) or <code>R-x.y.z-x86_64.pkg</code> (Intel).</li>
+<li>Open the <code>.pkg</code> file and follow the prompts. Click <strong>Continue</strong>, then <strong>Install</strong>, and enter your Mac password when asked.</li>
+</ol>
+</section>
+<section id="step-3-optional-install-developer-tools" class="level3">
+<h3 class="anchored" data-anchor-id="step-3-optional-install-developer-tools">Step 3 (optional): Install developer tools</h3>
+<p>Like Rtools on Windows, this is <strong>only needed for packages that must be built from source code</strong>. Most users can skip it.</p>
+<p>Open <strong>Terminal</strong> and run:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><span class="ex" style="color: null;
+background-color: null;
+font-style: inherit;">xcode-select</span> <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">--install</span></span></code></pre></div></div>
+<p>Follow the on-screen instructions. Some packages also need <strong>XQuartz</strong> (graphics) or <strong>GNU Fortran</strong>. The CRAN macOS page links to both if you need them.</p>
+</section>
+<section id="step-4-download-and-install-rstudio-1" class="level3">
+<h3 class="anchored" data-anchor-id="step-4-download-and-install-rstudio-1">Step 4: Download and install RStudio</h3>
+<ol type="1">
+<li>Go to <a href="https://posit.co/download/rstudio-desktop/" class="uri">https://posit.co/download/rstudio-desktop/</a> and download <strong>RStudio Desktop</strong> for macOS (<code>.dmg</code> file). Check that your macOS version is supported on that page.</li>
+<li>Open the <code>.dmg</code> file and drag the <strong>RStudio</strong> icon into the <strong>Applications</strong> folder.</li>
+<li>Open RStudio from <strong>Applications</strong>. The first time, macOS may ask you to confirm that you want to open an app downloaded from the internet.</li>
+</ol>
+</section>
+</section>
+<section id="linux-quick-note" class="level2">
+<h2 class="anchored" data-anchor-id="linux-quick-note">Linux (quick note)</h2>
+<p>On Ubuntu, R is installed from the CRAN software repository using <code>apt</code>. Follow the copy-and-paste commands on <a href="https://cran.r-project.org/bin/linux/ubuntu/" class="uri">https://cran.r-project.org/bin/linux/ubuntu/</a>, then download the RStudio <code>.deb</code> file from the Posit download page.</p>
+</section>
+<section id="check-that-everything-works" class="level2">
+<h2 class="anchored" data-anchor-id="check-that-everything-works">Check that everything works</h2>
+<p>Open <strong>RStudio</strong> (not R). Click in the <strong>Console</strong> pane, type the following and press <strong>Enter</strong>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span></span>
+<span id="cb2-2">R.version.string</span></code></pre></div></div>
+<p>You should see:</p>
+<pre><code>[1] 4
+[1] "R version x.y.z (...)"</code></pre>
+<p>If you see this, R and RStudio are installed and working together.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>“R not found” message?
 </div>
 </div>
-<section id="notes" class="level4">
-<h4 class="anchored" data-anchor-id="notes">Notes</h4>
+<div class="callout-body-container callout-body">
+<p>If RStudio says it can’t find R, R either didn’t install or was installed after RStudio was opened. Reinstall R, then restart RStudio.</p>
+</div>
+</div>
+</section>
+<section id="tips" class="level2">
+<h2 class="anchored" data-anchor-id="tips">Tips</h2>
+<ul>
+<li><strong>Keep your computer’s operating system up to date</strong> to avoid compatibility problems.</li>
+<li><strong>Update R about once a year.</strong> A new R version (x.y.0) comes out each spring. After moving to a new x.y version, you need to reinstall your packages.</li>
+<li><strong>Package dependencies:</strong> some packages need extra system libraries. R normally tells you what’s missing when you install the package.</li>
+</ul>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Important
+<span class="screen-reader-only">Important</span>Working in pharma? Don’t always upgrade to the latest version
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<ul>
-<li><code>System Requirements:</code> Both Windows and macOS should be up-to-date to avoid compatibility or any other issues.</li>
-<li><code>R and RStudio Versions:</code> Always ensure that you are using the <strong>latest versions</strong> of both R and RStudio for compatibility with packages.</li>
-<li><code>Package Dependencies:</code> Some packages might require additional <strong>system libraries</strong>, which the package installer will prompt you to install if needed.</li>
-</ul>
+<p>In regulated work (for example, clinical trial analysis), teams usually work in a <strong>validated environment</strong> with <strong>fixed versions</strong> of R and its packages, so results can be reproduced exactly. Don’t upgrade R or packages on a project without checking your company’s process. For your own projects, the <code>renv</code> package records the exact package versions a project uses so you can rebuild the same setup later.</p>
 </div>
 </div>
+</section>
+<section id="next-steps" class="level2">
+<h2 class="anchored" data-anchor-id="next-steps">Next steps</h2>
+<p>Now that R and RStudio are installed, read <a href="../../blogs/R_program/R.html">Getting Started with RGui: R’s Built-in Console</a> to write your first R code.</p>
 
 
-</section>
-</section>
-</section>
 </section>
 
  ]]></description>
-  <category>Install</category>
-  <category>Software</category>
-  <category>OS</category>
+  <category>Setup</category>
+  <category>R Basics</category>
   <guid>https://pharmatechhub.com/blogs/Install/install.html</guid>
-  <pubDate>Sun, 20 Oct 2024 17:53:41 GMT</pubDate>
+  <pubDate>Sun, 29 Sep 2024 00:00:00 GMT</pubDate>
   <media:content url="https://pharmatechhub.com/blogs/Install/exe.jpeg" medium="image" type="image/jpeg"/>
 </item>
 <item>
-  <title>History of R Language</title>
+  <title>The History of the R Language: From S to the Pharma Industry</title>
+  <dc:creator>Arun Kumar Mahesh</dc:creator>
   <link>https://pharmatechhub.com/blogs/history/history.html</link>
   <description><![CDATA[ 
 
 
 
-<section id="history-of-r-programming-language" class="level2">
-<h2 class="anchored" data-anchor-id="history-of-r-programming-language">History of R Programming Language</h2>
-<p>R is a programming language and environment specifically designed for statistical computing and graphics. It has grown to become one of the most popular tools for data analysis, statistical modeling, and visualization across various fields, including academia, finance, healthcare, and technology. Here’s a brief history of the R programming language:</p>
-<section id="origin-and-inspiration-1970s-1990s" class="level3">
-<h3 class="anchored" data-anchor-id="origin-and-inspiration-1970s-1990s"><strong>Origin and Inspiration (1970s-1990s)</strong>:</h3>
+
+
+<p>R is a free programming language and environment for <strong>statistical computing and graphics</strong>. Today it is used across universities, healthcare, finance, government and, increasingly, the pharmaceutical industry. Here is how it got there.</p>
+<section id="at-a-glance" class="level2">
+<h2 class="anchored" data-anchor-id="at-a-glance">At a glance</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Year</th>
+<th>Milestone</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1976</td>
+<td>Work on the <strong>S language</strong> begins at Bell Labs</td>
+</tr>
+<tr class="even">
+<td>1993</td>
+<td>Ross Ihaka and Robert Gentleman announce <strong>R</strong></td>
+</tr>
+<tr class="odd">
+<td>1995</td>
+<td>R’s source code is released under the <strong>GNU GPL</strong> licence</td>
+</tr>
+<tr class="even">
+<td>1997</td>
+<td>The <strong>R Core Team</strong> is formed and <strong>CRAN</strong> is set up</td>
+</tr>
+<tr class="odd">
+<td>2000</td>
+<td><strong>R 1.0.0</strong>, the first stable release</td>
+</tr>
+<tr class="even">
+<td>2007</td>
+<td><strong>ggplot2</strong> is released on CRAN</td>
+</tr>
+<tr class="odd">
+<td>2011</td>
+<td>The <strong>RStudio</strong> editor is released</td>
+</tr>
+<tr class="even">
+<td>2012</td>
+<td><strong>Shiny</strong> is released</td>
+</tr>
+<tr class="odd">
+<td>2016</td>
+<td>The <strong>tidyverse</strong> brings together a set of packages for data work</td>
+</tr>
+<tr class="even">
+<td>2021</td>
+<td>An R-based <strong>test submission</strong> is sent to the US FDA by an industry working group</td>
+</tr>
+<tr class="odd">
+<td>2022</td>
+<td>RStudio the company renames itself <strong>Posit</strong></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="where-r-came-from-the-s-language-1970s1990s" class="level2">
+<h2 class="anchored" data-anchor-id="where-r-came-from-the-s-language-1970s1990s">1. Where R came from: the S language (1970s–1990s)</h2>
+<p>R’s roots go back to <strong>S</strong>, a language developed at <strong>Bell Labs</strong> from 1976 by <strong>John Chambers</strong> and colleagues. S was designed so that statisticians could explore and analyse data interactively, rather than writing long programs in general-purpose languages.</p>
+<p>A commercial version, <strong>S-PLUS</strong>, became widely used in the late 1980s and 1990s. It was powerful but expensive.</p>
+</section>
+<section id="the-birth-of-r-19931995" class="level2">
+<h2 class="anchored" data-anchor-id="the-birth-of-r-19931995">2. The birth of R (1993–1995)</h2>
+<p>At the <strong>University of Auckland</strong> in New Zealand, statisticians <strong>Ross Ihaka</strong> and <strong>Robert Gentleman</strong> started building a language similar to S that they could use for <strong>teaching</strong>. They named it <strong>R</strong>, partly after their own first names and partly as a nod to S.</p>
 <ul>
-<li><strong>S Language</strong>: R’s roots trace back to the 1970s with the development of the <strong>S language</strong> at <strong>Bell Labs</strong> by <strong>John Chambers</strong> and colleagues. S was designed to help statisticians interact with and manipulate data more efficiently.</li>
-<li><strong>S-Plus</strong>: During the 1980s and 1990s, a commercial version of S, called <strong>S-Plus</strong>, became popular for statistical analysis in various industries.</li>
+<li><strong>1993:</strong> R was first announced publicly.</li>
+<li><strong>1995:</strong> the source code was released under the <strong>GNU General Public License (GPL)</strong>, making R free and open source. Anyone could use, change and share it.</li>
+<li><strong>1996:</strong> Ihaka and Gentleman described R in the paper <em>“R: A Language for Data Analysis and Graphics”</em> (<em>Journal of Computational and Graphical Statistics</em>).</li>
 </ul>
 </section>
-<section id="birth-of-r-1993" class="level3">
-<h3 class="anchored" data-anchor-id="birth-of-r-1993"><strong>Birth of R (1993)</strong>:</h3>
+<section id="growing-a-community-19972000s" class="level2">
+<h2 class="anchored" data-anchor-id="growing-a-community-19972000s">3. Growing a community (1997–2000s)</h2>
 <ul>
-<li><strong>Ross Ihaka</strong> and <strong>Robert Gentleman</strong>, two statisticians from the University of Auckland, New Zealand, developed <strong>R</strong> in the early 1990s. They wanted to create an open-source alternative to S with a more user-friendly interface.</li>
-<li><strong>1993</strong>: The first version of R was released. It was intended to be a free software environment where users could write and share code, and the source code was released under the GNU General Public License (GPL), ensuring it would remain open-source.</li>
+<li><strong>1997:</strong> the <strong>R Core Team</strong> was formed, a group of developers from around the world with permission to change R’s source code.</li>
+<li><strong>1997:</strong> <strong>CRAN</strong> (the Comprehensive R Archive Network) was set up as a central place to download R and share add-on <strong>packages</strong>.</li>
+<li><strong>2000:</strong> <strong>R 1.0.0</strong> was released, the first version considered stable enough for production use.</li>
+</ul>
+<p>Packages are what made R grow so quickly. Instead of waiting for the core team, anyone could publish a package for a specialist method, from survival analysis to genomics. Today CRAN hosts <strong>more than 20,000 packages</strong>.</p>
+<p>During the 2000s, R became the standard tool in many university statistics departments, helped by its zero cost and the speed at which new methods appeared as packages. Books such as <em>Modern Applied Statistics with S</em> by W. N. Venables and B. D. Ripley, whose <code>MASS</code> package still ships with R, helped many statisticians learn the S and R way of working.</p>
+</section>
+<section id="easier-to-use-ggplot2-rstudio-and-shiny-20072012" class="level2">
+<h2 class="anchored" data-anchor-id="easier-to-use-ggplot2-rstudio-and-shiny-20072012">4. Easier to use: ggplot2, RStudio and Shiny (2007–2012)</h2>
+<ul>
+<li><strong>ggplot2 (2007):</strong> Hadley Wickham’s package for building charts in layers became one of the most popular ways to visualise data in any language.</li>
+<li><strong>RStudio (2011):</strong> a free editor that put scripts, the console, data and plots in one window. It made R far easier for beginners.</li>
+<li><strong>Shiny (2012):</strong> a package for building <strong>interactive web apps and dashboards using only R code</strong>, without needing to write HTML or JavaScript.</li>
 </ul>
 </section>
-<section id="growth-and-popularity-1997-2000s" class="level3">
-<h3 class="anchored" data-anchor-id="growth-and-popularity-1997-2000s"><strong>Growth and Popularity (1997-2000s)</strong>:</h3>
+<section id="the-tidyverse-20142016" class="level2">
+<h2 class="anchored" data-anchor-id="the-tidyverse-20142016">5. The tidyverse (2014–2016)</h2>
+<p>Packages such as <strong>dplyr</strong> (2014) and <strong>tidyr</strong> introduced a consistent, readable way to clean and reshape data. In <strong>2016</strong> they were brought together, with ggplot2 and others, as the <strong>tidyverse</strong>. Most modern R tutorials now teach this style.</p>
+</section>
+<section id="r-in-the-pharma-industry" class="level2">
+<h2 class="anchored" data-anchor-id="r-in-the-pharma-industry">6. R in the pharma industry</h2>
+<p>For decades, <strong>SAS</strong> has been the standard for clinical trial analysis and regulatory submissions. Since the late 2010s, the industry has been adopting R alongside it:</p>
 <ul>
-<li><strong>1997</strong>: The <strong>R Core Team</strong> was formed, composed of statisticians from around the world who contributed to the further development of the language.</li>
-<li><strong>CRAN (Comprehensive R Archive Network)</strong>: Around this time, the creation of <strong>CRAN</strong> provided a centralized repository for users to download R packages and share their own code. This allowed R’s capabilities to grow rapidly through user contributions.</li>
-<li>The introduction of <strong>packages</strong> significantly expanded R’s functionality, enabling users to develop tools for specialized tasks such as machine learning, time series analysis, and data visualization.</li>
+<li><strong>Industry collaboration:</strong> pharma companies now build open-source R packages together. The <strong>pharmaverse</strong> brings together packages for clinical reporting, such as <code>admiral</code> (creating ADaM datasets), <code>metacore</code>/<code>metatools</code> (working with dataset specifications) and <code>rtables</code>/<code>tern</code> (building tables).</li>
+<li><strong>Regulatory submissions:</strong> the <strong>R Consortium R Submissions Working Group</strong> has sent the US FDA test submissions built using R, starting with a pilot in <strong>2021</strong>, to show that R-based work can go through the regulatory review process.</li>
+<li><strong>Validation:</strong> groups such as the <strong>R Validation Hub</strong> publish guidance on how companies can show that R packages are reliable enough for regulated work.</li>
+</ul>
+<p>For statistical programmers, this means R is becoming a core skill alongside SAS.</p>
+</section>
+<section id="r-today" class="level2">
+<h2 class="anchored" data-anchor-id="r-today">7. R today</h2>
+<ul>
+<li><strong>Posit:</strong> in <strong>2022</strong>, RStudio the company renamed itself <strong>Posit</strong> to reflect its support for Python as well as R. The RStudio editor keeps its name.</li>
+<li><strong>Modelling and machine learning:</strong> the <strong>tidymodels</strong> packages are the modern way to build models in R, replacing the older <code>caret</code> package.</li>
+<li><strong>Working with other languages:</strong> R works with <strong>Python</strong> (through <code>reticulate</code>), <strong>SQL</strong> databases and <strong>C++</strong> (through <code>Rcpp</code>), and <strong>Quarto</strong> creates reports, websites and books from R code. This website is built with Quarto.</li>
 </ul>
 </section>
-<section id="key-milestones" class="level3">
-<h3 class="anchored" data-anchor-id="key-milestones"><strong>Key Milestones</strong>:</h3>
-<ul>
-<li><strong>2000s</strong>: R gained traction among academics and researchers because of its robust statistical features and flexibility. Many statisticians preferred it to expensive commercial software such as SAS and SPSS.</li>
-<li><strong>2004</strong>: The book <strong>“R Programming”</strong> by <strong>Brian Ripley</strong> and others played a key role in introducing R to a broader audience and solidifying its place in data science.</li>
-</ul>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>R started as a teaching project in New Zealand and became one of the most widely used languages for statistics and data science. Its free licence, huge package library and active community made it popular in universities. Industry collaboration and regulatory pilots are now making it a mainstream tool in pharma.</p>
 </section>
-<section id="the-rise-of-data-science-and-machine-learning-2010s" class="level3">
-<h3 class="anchored" data-anchor-id="the-rise-of-data-science-and-machine-learning-2010s"><strong>The Rise of Data Science and Machine Learning (2010s)</strong>:</h3>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
 <ul>
-<li>As data science and machine learning became increasingly important across industries, R evolved as a major tool for both academic and commercial data scientists.</li>
-<li>Packages like <strong>ggplot2</strong> (for advanced data visualization), <strong>dplyr</strong> (for data manipulation), and <strong>caret</strong> (for machine learning) became essential in the data scientist’s toolkit.</li>
-<li>R’s flexibility, paired with its robust ecosystem of packages, made it a favorite for statisticians, biostatisticians, and data scientists working on everything from genomics to social media analytics.</li>
-</ul>
-</section>
-<section id="tidyverse-and-modern-advancements" class="level3">
-<h3 class="anchored" data-anchor-id="tidyverse-and-modern-advancements"><strong>Tidyverse and Modern Advancements</strong>:</h3>
-<ul>
-<li><strong>Hadley Wickham</strong>, a key contributor to the R community, introduced the <strong>Tidyverse</strong> in the mid-2010s, which provided a collection of packages designed for clean and easy data manipulation and visualization (e.g., <code>dplyr</code>, <code>tidyr</code>, <code>ggplot2</code>).</li>
-<li><strong>RStudio</strong>, an integrated development environment (IDE) for R, became extremely popular, making R more accessible and user-friendly.</li>
-</ul>
-</section>
-<section id="r-shiny-2012-present" class="level3">
-<h3 class="anchored" data-anchor-id="r-shiny-2012-present"><strong>R Shiny (2012-Present)</strong>:</h3>
-<ul>
-<li><strong>Introduction of Shiny</strong>: In 2012, <strong>RStudio</strong> introduced <strong>Shiny</strong>, a package that allows R users to build <strong>interactive web applications</strong> directly from R code. This was a major breakthrough for those working with R, as it enabled the easy deployment of data-driven apps without the need for extensive web development skills.</li>
-<li><strong>Key Features</strong>:
-<ol type="1">
-<li><strong>No Need for HTML/CSS/JavaScript</strong>: Shiny allows users to create web applications using only R, making it highly accessible for data scientists and statisticians.</li>
-<li><strong>Interactive Visualizations</strong>: With Shiny, users can build interactive dashboards, allowing real-time data updates, filtering, and customization using R’s visualization tools like <code>ggplot2</code>.</li>
-<li><strong>Customization</strong>: Shiny apps can be highly customized, giving developers control over the layout, design, and features of their apps.</li>
-<li><strong>Dynamic Applications</strong>: Shiny apps are reactive, meaning they respond to user inputs instantly, which is critical for creating dynamic data visualizations and interactive reports.</li>
-<li><strong>Deployment</strong>: Shiny applications can be easily hosted on platforms like <strong>Shiny Server</strong> or <strong>shinyapps.io</strong>, making it easy to share apps with users.</li>
-<li><strong>Growing Ecosystem</strong>: Since its introduction, Shiny has gained a large community and ecosystem of related packages, enhancing its functionality with tools for real-time collaboration, integration with databases, and advanced UI design.</li>
-<li><strong>Applications in Industry</strong>: Shiny is widely used in industries such as healthcare, finance, and government for building dashboards, creating reporting tools, and deploying interactive data solutions.</li>
-<li><strong>Integration with Other R Packages</strong>: Shiny seamlessly integrates with the <strong>Tidyverse</strong>, <strong>Plotly</strong>, and other R packages, making it a powerful tool for building advanced applications with data analysis and visualization.</li>
-</ol></li>
-</ul>
-</section>
-<section id="r-in-the-present-2020s-and-beyond" class="level3">
-<h3 class="anchored" data-anchor-id="r-in-the-present-2020s-and-beyond"><strong>R in the Present (2020s and Beyond)</strong>:</h3>
-<ul>
-<li><strong>Data Science Dominance</strong>: R is now one of the top languages used in data science, analytics, and research. It has a large and vibrant community, with thousands of packages available on CRAN for every imaginable data-related task.</li>
-<li><strong>Machine Learning and AI</strong>: R continues to be a major player in machine learning, with packages like <strong>xgboost</strong> and <strong>caret</strong> being widely used. Integration with big data tools like <strong>Apache Spark</strong> and support for AI tools has expanded its capabilities.</li>
-<li><strong>Interoperability</strong>: In recent years, R has improved its ability to integrate with other programming languages such as Python, SQL, and C++, further broadening its application.</li>
+<li>R Project: <em>What is R?</em> <a href="https://www.r-project.org/about.html" class="uri">https://www.r-project.org/about.html</a></li>
+<li>Ihaka R., Gentleman R. (1996). R: A Language for Data Analysis and Graphics. <em>Journal of Computational and Graphical Statistics</em>, 5(3), 299–314.</li>
+<li>CRAN: <a href="https://cran.r-project.org" class="uri">https://cran.r-project.org</a></li>
+<li>pharmaverse: <a href="https://pharmaverse.org" class="uri">https://pharmaverse.org</a></li>
+<li>R Consortium R Submissions Working Group: <a href="https://rconsortium.github.io/submissions-wg/" class="uri">https://rconsortium.github.io/submissions-wg/</a></li>
 </ul>
 
 
-</section>
 </section>
 
  ]]></description>
   <category>History</category>
-  <category>Science</category>
-  <category>Technology</category>
+  <category>R Basics</category>
+  <category>Pharma</category>
   <guid>https://pharmatechhub.com/blogs/history/history.html</guid>
-  <pubDate>Sun, 20 Oct 2024 17:53:41 GMT</pubDate>
-  <media:content url="https://pharmatechhub.com/blogs/history/R.jpeg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-  <title>R Programming</title>
-  <link>https://pharmatechhub.com/blogs/R_program/R.html</link>
-  <description><![CDATA[ 
-
-
-
-<section id="r-program" class="level1">
-<h1>R Program</h1>
-<p><code>R</code> is now one of the top languages used in <code>Data Science</code>, <code>Analytics</code>, and <code>Research</code>. For a <code>newbie</code> who is new to <code>R Programming language</code> this blog will help them to understand how to use this tool for their day to day activities.</p>
-<section id="rgui" class="level2">
-<h2 class="anchored" data-anchor-id="rgui">RGUI</h2>
-<p>To open RGUI click start button and go-to letter R and click on <code>R folder</code> and select the latest version of R [In this session will select version <code>4.3.1</code>]</p>
-<p><img src="https://pharmatechhub.com/blogs/R_program/1.PNG" class="img-fluid" style="width:20.0%"></p>
-<ul>
-<li>Opens a new <code>RGui</code>session window, where users could start writing <code>code</code>in <strong>R Console</strong></li>
-</ul>
-<p><img src="https://pharmatechhub.com/blogs/R_program/2.png" class="img-fluid" style="width:40.0%"></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Tool tab contains:</p>
-<ul>
-<li>File<br>
-</li>
-<li>Edit<br>
-</li>
-<li>View</li>
-<li>Misc</li>
-<li>Packages</li>
-<li>Windows</li>
-<li>Help</li>
-<li>Add-on toolbar</li>
-</ul>
-</div>
-</div>
-<section id="file" class="level3">
-<h3 class="anchored" data-anchor-id="file">File</h3>
-<p><img src="https://pharmatechhub.com/blogs/R_program/3.PNG" class="img-fluid" style="width:20.0%"></p>
-</section>
-<section id="edit" class="level3">
-<h3 class="anchored" data-anchor-id="edit">Edit</h3>
-<p><img src="https://pharmatechhub.com/blogs/R_program/4.PNG" class="img-fluid" style="width:20.0%"></p>
-</section>
-<section id="view" class="level3">
-<h3 class="anchored" data-anchor-id="view">View</h3>
-<p><img src="https://pharmatechhub.com/blogs/R_program/5.PNG" class="img-fluid" style="width:20.0%"></p>
-</section>
-<section id="misc" class="level3">
-<h3 class="anchored" data-anchor-id="misc">Misc</h3>
-<p><img src="https://pharmatechhub.com/blogs/R_program/6.PNG" class="img-fluid" style="width:20.0%"></p>
-</section>
-<section id="packages" class="level3">
-<h3 class="anchored" data-anchor-id="packages">Packages</h3>
-<p><img src="https://pharmatechhub.com/blogs/R_program/7.PNG" class="img-fluid" style="width:20.0%"></p>
-</section>
-<section id="windows" class="level3">
-<h3 class="anchored" data-anchor-id="windows">Windows</h3>
-<p><img src="https://pharmatechhub.com/blogs/R_program/8.PNG" class="img-fluid" style="width:20.0%"></p>
-</section>
-<section id="help" class="level3">
-<h3 class="anchored" data-anchor-id="help">Help</h3>
-<p><img src="https://pharmatechhub.com/blogs/R_program/9.PNG" class="img-fluid" style="width:20.0%"></p>
-</section>
-<section id="add-on-toolbar" class="level3">
-<h3 class="anchored" data-anchor-id="add-on-toolbar">Add-on toolbar</h3>
-<section id="open-script" class="level4">
-<h4 class="anchored" data-anchor-id="open-script">Open Script</h4>
-<ul>
-<li>Open Script <img src="https://pharmatechhub.com/blogs/R_program/10.PNG" class="img-fluid" style="width:5.0%"> is used to open the a workspace just select and start developing your code</li>
-</ul>
-</section>
-<section id="load-workspace" class="level4">
-<h4 class="anchored" data-anchor-id="load-workspace">Load Workspace</h4>
-<ul>
-<li>Opens a new tab when selected this functionality <img src="https://pharmatechhub.com/blogs/R_program/11.PNG" class="img-fluid" style="width:5.0%">, need to select any pre-loaded or saved workspace to start working on previous projects</li>
-</ul>
-</section>
-<section id="save-workspace" class="level4">
-<h4 class="anchored" data-anchor-id="save-workspace">Save workspace</h4>
-<ul>
-<li>Select to save the current work space using this functionality <img src="https://pharmatechhub.com/blogs/R_program/12.PNG" class="img-fluid" style="width:5.0%"></li>
-</ul>
-</section>
-<section id="copy" class="level4">
-<h4 class="anchored" data-anchor-id="copy">Copy</h4>
-<ul>
-<li>User need to select and select the button to <img src="https://pharmatechhub.com/blogs/R_program/13.PNG" class="img-fluid" style="width:5.0%"> copy the code</li>
-</ul>
-</section>
-<section id="paste" class="level4">
-<h4 class="anchored" data-anchor-id="paste">Paste</h4>
-<ul>
-<li>Once user select and copy the code need to select this button <img src="https://pharmatechhub.com/blogs/R_program/14.PNG" class="img-fluid" style="width:5.0%"> to paste the code in the session</li>
-</ul>
-</section>
-<section id="copy-and-paste" class="level4">
-<h4 class="anchored" data-anchor-id="copy-and-paste">Copy and paste</h4>
-<ul>
-<li>User <img src="https://pharmatechhub.com/blogs/R_program/15.PNG" class="img-fluid" style="width:5.0%"> could able to select the code and press button to copy and paste the code</li>
-</ul>
-<p><img src="https://pharmatechhub.com/blogs/R_program/15.PNG" class="img-fluid" style="width:5.0%"></p>
-</section>
-<section id="stop-current-computation" class="level4">
-<h4 class="anchored" data-anchor-id="stop-current-computation">Stop current computation</h4>
-<ul>
-<li>This <img src="https://pharmatechhub.com/blogs/R_program/16.PNG" class="img-fluid" style="width:5.0%"> button helps to stop current running session</li>
-</ul>
-</section>
-<section id="print" class="level4">
-<h4 class="anchored" data-anchor-id="print">Print</h4>
-<ul>
-<li>Print <img src="https://pharmatechhub.com/blogs/R_program/17.PNG" class="img-fluid" style="width:5.0%"> button helps to print the session window</li>
-</ul>
-
-
-</section>
-</section>
-</section>
-</section>
-
- ]]></description>
-  <category>Coding</category>
-  <category>Software</category>
-  <category>GUI</category>
-  <guid>https://pharmatechhub.com/blogs/R_program/R.html</guid>
-  <pubDate>Sun, 20 Oct 2024 17:53:41 GMT</pubDate>
-  <media:content url="https://pharmatechhub.com/blogs/R_program/R.png" medium="image" type="image/png" height="144" width="144"/>
+  <pubDate>Wed, 18 Sep 2024 00:00:00 GMT</pubDate>
+  <media:content url="https://pharmatechhub.com/blogs/history/R.jpeg" medium="image" type="image/jpeg" height="87" width="144"/>
 </item>
 </channel>
 </rss>

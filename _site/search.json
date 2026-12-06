@@ -1,24 +1,136 @@
 [
   {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About Me",
-    "section": "",
-    "text": "Hi, I’m Arun Kumar Mahesh, working as a statistical programmer with overall 10+ years of experience in pharma domain. I have a passion for solving complex problems through coding and data analysis, which has led me to explore the power of R programming. My goal is to share valuable insights and practical knowledge with others in this field and helping them to improve their skills and achieve their goals."
-  },
-  {
     "objectID": "blogs/history/history.html",
     "href": "blogs/history/history.html",
-    "title": "History of R Language",
+    "title": "The History of the R Language: From S to the Pharma Industry",
     "section": "",
-    "text": "R is a programming language and environment specifically designed for statistical computing and graphics. It has grown to become one of the most popular tools for data analysis, statistical modeling, and visualization across various fields, including academia, finance, healthcare, and technology. Here’s a brief history of the R programming language:\n\n\n\nS Language: R’s roots trace back to the 1970s with the development of the S language at Bell Labs by John Chambers and colleagues. S was designed to help statisticians interact with and manipulate data more efficiently.\nS-Plus: During the 1980s and 1990s, a commercial version of S, called S-Plus, became popular for statistical analysis in various industries.\n\n\n\n\n\nRoss Ihaka and Robert Gentleman, two statisticians from the University of Auckland, New Zealand, developed R in the early 1990s. They wanted to create an open-source alternative to S with a more user-friendly interface.\n1993: The first version of R was released. It was intended to be a free software environment where users could write and share code, and the source code was released under the GNU General Public License (GPL), ensuring it would remain open-source.\n\n\n\n\n\n1997: The R Core Team was formed, composed of statisticians from around the world who contributed to the further development of the language.\nCRAN (Comprehensive R Archive Network): Around this time, the creation of CRAN provided a centralized repository for users to download R packages and share their own code. This allowed R’s capabilities to grow rapidly through user contributions.\nThe introduction of packages significantly expanded R’s functionality, enabling users to develop tools for specialized tasks such as machine learning, time series analysis, and data visualization.\n\n\n\n\n\n2000s: R gained traction among academics and researchers because of its robust statistical features and flexibility. Many statisticians preferred it to expensive commercial software such as SAS and SPSS.\n2004: The book “R Programming” by Brian Ripley and others played a key role in introducing R to a broader audience and solidifying its place in data science.\n\n\n\n\n\nAs data science and machine learning became increasingly important across industries, R evolved as a major tool for both academic and commercial data scientists.\nPackages like ggplot2 (for advanced data visualization), dplyr (for data manipulation), and caret (for machine learning) became essential in the data scientist’s toolkit.\nR’s flexibility, paired with its robust ecosystem of packages, made it a favorite for statisticians, biostatisticians, and data scientists working on everything from genomics to social media analytics.\n\n\n\n\n\nHadley Wickham, a key contributor to the R community, introduced the Tidyverse in the mid-2010s, which provided a collection of packages designed for clean and easy data manipulation and visualization (e.g., dplyr, tidyr, ggplot2).\nRStudio, an integrated development environment (IDE) for R, became extremely popular, making R more accessible and user-friendly.\n\n\n\n\n\nIntroduction of Shiny: In 2012, RStudio introduced Shiny, a package that allows R users to build interactive web applications directly from R code. This was a major breakthrough for those working with R, as it enabled the easy deployment of data-driven apps without the need for extensive web development skills.\nKey Features:\n\nNo Need for HTML/CSS/JavaScript: Shiny allows users to create web applications using only R, making it highly accessible for data scientists and statisticians.\nInteractive Visualizations: With Shiny, users can build interactive dashboards, allowing real-time data updates, filtering, and customization using R’s visualization tools like ggplot2.\nCustomization: Shiny apps can be highly customized, giving developers control over the layout, design, and features of their apps.\nDynamic Applications: Shiny apps are reactive, meaning they respond to user inputs instantly, which is critical for creating dynamic data visualizations and interactive reports.\nDeployment: Shiny applications can be easily hosted on platforms like Shiny Server or shinyapps.io, making it easy to share apps with users.\nGrowing Ecosystem: Since its introduction, Shiny has gained a large community and ecosystem of related packages, enhancing its functionality with tools for real-time collaboration, integration with databases, and advanced UI design.\nApplications in Industry: Shiny is widely used in industries such as healthcare, finance, and government for building dashboards, creating reporting tools, and deploying interactive data solutions.\nIntegration with Other R Packages: Shiny seamlessly integrates with the Tidyverse, Plotly, and other R packages, making it a powerful tool for building advanced applications with data analysis and visualization.\n\n\n\n\n\n\nData Science Dominance: R is now one of the top languages used in data science, analytics, and research. It has a large and vibrant community, with thousands of packages available on CRAN for every imaginable data-related task.\nMachine Learning and AI: R continues to be a major player in machine learning, with packages like xgboost and caret being widely used. Integration with big data tools like Apache Spark and support for AI tools has expanded its capabilities.\nInteroperability: In recent years, R has improved its ability to integrate with other programming languages such as Python, SQL, and C++, further broadening its application."
+    "text": "R is a free programming language and environment for statistical computing and graphics. Today it is used across universities, healthcare, finance, government and, increasingly, the pharmaceutical industry. Here is how it got there."
   },
   {
-    "objectID": "blogs/index.html",
-    "href": "blogs/index.html",
-    "title": "R Blogging",
+    "objectID": "blogs/history/history.html#at-a-glance",
+    "href": "blogs/history/history.html#at-a-glance",
+    "title": "The History of the R Language: From S to the Pharma Industry",
+    "section": "At a glance",
+    "text": "At a glance\n\n\n\n\n\n\n\nYear\nMilestone\n\n\n\n\n1976\nWork on the S language begins at Bell Labs\n\n\n1993\nRoss Ihaka and Robert Gentleman announce R\n\n\n1995\nR’s source code is released under the GNU GPL licence\n\n\n1997\nThe R Core Team is formed and CRAN is set up\n\n\n2000\nR 1.0.0, the first stable release\n\n\n2007\nggplot2 is released on CRAN\n\n\n2011\nThe RStudio editor is released\n\n\n2012\nShiny is released\n\n\n2016\nThe tidyverse brings together a set of packages for data work\n\n\n2021\nAn R-based test submission is sent to the US FDA by an industry working group\n\n\n2022\nRStudio the company renames itself Posit"
+  },
+  {
+    "objectID": "blogs/history/history.html#where-r-came-from-the-s-language-1970s1990s",
+    "href": "blogs/history/history.html#where-r-came-from-the-s-language-1970s1990s",
+    "title": "The History of the R Language: From S to the Pharma Industry",
+    "section": "1. Where R came from: the S language (1970s–1990s)",
+    "text": "1. Where R came from: the S language (1970s–1990s)\nR’s roots go back to S, a language developed at Bell Labs from 1976 by John Chambers and colleagues. S was designed so that statisticians could explore and analyse data interactively, rather than writing long programs in general-purpose languages.\nA commercial version, S-PLUS, became widely used in the late 1980s and 1990s. It was powerful but expensive."
+  },
+  {
+    "objectID": "blogs/history/history.html#the-birth-of-r-19931995",
+    "href": "blogs/history/history.html#the-birth-of-r-19931995",
+    "title": "The History of the R Language: From S to the Pharma Industry",
+    "section": "2. The birth of R (1993–1995)",
+    "text": "2. The birth of R (1993–1995)\nAt the University of Auckland in New Zealand, statisticians Ross Ihaka and Robert Gentleman started building a language similar to S that they could use for teaching. They named it R, partly after their own first names and partly as a nod to S.\n\n1993: R was first announced publicly.\n1995: the source code was released under the GNU General Public License (GPL), making R free and open source. Anyone could use, change and share it.\n1996: Ihaka and Gentleman described R in the paper “R: A Language for Data Analysis and Graphics” (Journal of Computational and Graphical Statistics)."
+  },
+  {
+    "objectID": "blogs/history/history.html#growing-a-community-19972000s",
+    "href": "blogs/history/history.html#growing-a-community-19972000s",
+    "title": "The History of the R Language: From S to the Pharma Industry",
+    "section": "3. Growing a community (1997–2000s)",
+    "text": "3. Growing a community (1997–2000s)\n\n1997: the R Core Team was formed, a group of developers from around the world with permission to change R’s source code.\n1997: CRAN (the Comprehensive R Archive Network) was set up as a central place to download R and share add-on packages.\n2000: R 1.0.0 was released, the first version considered stable enough for production use.\n\nPackages are what made R grow so quickly. Instead of waiting for the core team, anyone could publish a package for a specialist method, from survival analysis to genomics. Today CRAN hosts more than 20,000 packages.\nDuring the 2000s, R became the standard tool in many university statistics departments, helped by its zero cost and the speed at which new methods appeared as packages. Books such as Modern Applied Statistics with S by W. N. Venables and B. D. Ripley, whose MASS package still ships with R, helped many statisticians learn the S and R way of working."
+  },
+  {
+    "objectID": "blogs/history/history.html#easier-to-use-ggplot2-rstudio-and-shiny-20072012",
+    "href": "blogs/history/history.html#easier-to-use-ggplot2-rstudio-and-shiny-20072012",
+    "title": "The History of the R Language: From S to the Pharma Industry",
+    "section": "4. Easier to use: ggplot2, RStudio and Shiny (2007–2012)",
+    "text": "4. Easier to use: ggplot2, RStudio and Shiny (2007–2012)\n\nggplot2 (2007): Hadley Wickham’s package for building charts in layers became one of the most popular ways to visualise data in any language.\nRStudio (2011): a free editor that put scripts, the console, data and plots in one window. It made R far easier for beginners.\nShiny (2012): a package for building interactive web apps and dashboards using only R code, without needing to write HTML or JavaScript."
+  },
+  {
+    "objectID": "blogs/history/history.html#the-tidyverse-20142016",
+    "href": "blogs/history/history.html#the-tidyverse-20142016",
+    "title": "The History of the R Language: From S to the Pharma Industry",
+    "section": "5. The tidyverse (2014–2016)",
+    "text": "5. The tidyverse (2014–2016)\nPackages such as dplyr (2014) and tidyr introduced a consistent, readable way to clean and reshape data. In 2016 they were brought together, with ggplot2 and others, as the tidyverse. Most modern R tutorials now teach this style."
+  },
+  {
+    "objectID": "blogs/history/history.html#r-in-the-pharma-industry",
+    "href": "blogs/history/history.html#r-in-the-pharma-industry",
+    "title": "The History of the R Language: From S to the Pharma Industry",
+    "section": "6. R in the pharma industry",
+    "text": "6. R in the pharma industry\nFor decades, SAS has been the standard for clinical trial analysis and regulatory submissions. Since the late 2010s, the industry has been adopting R alongside it:\n\nIndustry collaboration: pharma companies now build open-source R packages together. The pharmaverse brings together packages for clinical reporting, such as admiral (creating ADaM datasets), metacore/metatools (working with dataset specifications) and rtables/tern (building tables).\nRegulatory submissions: the R Consortium R Submissions Working Group has sent the US FDA test submissions built using R, starting with a pilot in 2021, to show that R-based work can go through the regulatory review process.\nValidation: groups such as the R Validation Hub publish guidance on how companies can show that R packages are reliable enough for regulated work.\n\nFor statistical programmers, this means R is becoming a core skill alongside SAS."
+  },
+  {
+    "objectID": "blogs/history/history.html#r-today",
+    "href": "blogs/history/history.html#r-today",
+    "title": "The History of the R Language: From S to the Pharma Industry",
+    "section": "7. R today",
+    "text": "7. R today\n\nPosit: in 2022, RStudio the company renamed itself Posit to reflect its support for Python as well as R. The RStudio editor keeps its name.\nModelling and machine learning: the tidymodels packages are the modern way to build models in R, replacing the older caret package.\nWorking with other languages: R works with Python (through reticulate), SQL databases and C++ (through Rcpp), and Quarto creates reports, websites and books from R code. This website is built with Quarto."
+  },
+  {
+    "objectID": "blogs/history/history.html#conclusion",
+    "href": "blogs/history/history.html#conclusion",
+    "title": "The History of the R Language: From S to the Pharma Industry",
+    "section": "Conclusion",
+    "text": "Conclusion\nR started as a teaching project in New Zealand and became one of the most widely used languages for statistics and data science. Its free licence, huge package library and active community made it popular in universities. Industry collaboration and regulatory pilots are now making it a mainstream tool in pharma."
+  },
+  {
+    "objectID": "blogs/history/history.html#references",
+    "href": "blogs/history/history.html#references",
+    "title": "The History of the R Language: From S to the Pharma Industry",
+    "section": "References",
+    "text": "References\n\nR Project: What is R? https://www.r-project.org/about.html\nIhaka R., Gentleman R. (1996). R: A Language for Data Analysis and Graphics. Journal of Computational and Graphical Statistics, 5(3), 299–314.\nCRAN: https://cran.r-project.org\npharmaverse: https://pharmaverse.org\nR Consortium R Submissions Working Group: https://rconsortium.github.io/submissions-wg/"
+  },
+  {
+    "objectID": "blogs/Install/install.html",
+    "href": "blogs/Install/install.html",
+    "title": "How to Install R and RStudio on Windows and Mac",
     "section": "",
-    "text": "Download and Install [R & Rstudio] in Windows and Mac\n\n\n\n\n\n\n\nInstall\n\n\nSoftware\n\n\nOS\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n  \n\n\n\n\nHistory of R Language\n\n\n\n\n\n\n\nHistory\n\n\nScience\n\n\nTechnology\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n  \n\n\n\n\nR Programming\n\n\n\n\n\n\n\nCoding\n\n\nSoftware\n\n\nGUI\n\n\n\n\n\n\n\n\n\n \n\n\n\n\nNo matching items"
+    "text": "R and RStudio are two separate programs, and you need both:\n\nR is the language itself. It does all the calculations.\nRStudio is the editor you write R code in. It gives you a script window, a console, a list of your data objects and a plot window in one place.\n\nRStudio does not include R, so always install R first, then RStudio. Both are free.\n\n\n\n\n\n\nNote\n\n\n\nRStudio is made by Posit (the company changed its name from RStudio to Posit in 2022). The software is still called RStudio, but you download it from posit.co.\n\n\n\n\n\n\n\n\nTipCan’t install software on your work laptop?\n\n\n\nPosit Cloud (posit.cloud) runs RStudio in your web browser with nothing to install. The free plan is enough for working through tutorials."
+  },
+  {
+    "objectID": "blogs/Install/install.html#before-you-start",
+    "href": "blogs/Install/install.html#before-you-start",
+    "title": "How to Install R and RStudio on Windows and Mac",
+    "section": "",
+    "text": "R and RStudio are two separate programs, and you need both:\n\nR is the language itself. It does all the calculations.\nRStudio is the editor you write R code in. It gives you a script window, a console, a list of your data objects and a plot window in one place.\n\nRStudio does not include R, so always install R first, then RStudio. Both are free.\n\n\n\n\n\n\nNote\n\n\n\nRStudio is made by Posit (the company changed its name from RStudio to Posit in 2022). The software is still called RStudio, but you download it from posit.co.\n\n\n\n\n\n\n\n\nTipCan’t install software on your work laptop?\n\n\n\nPosit Cloud (posit.cloud) runs RStudio in your web browser with nothing to install. The free plan is enough for working through tutorials."
+  },
+  {
+    "objectID": "blogs/Install/install.html#windows",
+    "href": "blogs/Install/install.html#windows",
+    "title": "How to Install R and RStudio on Windows and Mac",
+    "section": "Windows",
+    "text": "Windows\n\nStep 1: Download R\n\nGo to the CRAN website: https://cran.r-project.org\nClick Download R for Windows.\nClick base (CRAN describes this as the option to use if you are installing R for the first time).\nClick Download R x.y.z for Windows. The page always shows the latest version.\n\n\n\nStep 2: Install R\n\nOpen the downloaded .exe file.\nChoose your installation language.\nKeep the default options unless you have a specific reason to change them, then click Finish.\n\n\n\n\n\n\n\nNote\n\n\n\nYou don’t need administrator rights. Without them, R installs into your own user folder.\n\n\n\n\nStep 3 (optional): Install Rtools\nMost packages install from ready-made Windows versions and don’t need this step. A few packages, and packages installed from GitHub, need to be built from source code, and that needs Rtools.\n\nGo to https://cran.r-project.org/bin/windows/Rtools/\nDownload the Rtools version that matches your R version (for example, Rtools 4.5 for R 4.5.x).\nRun the installer with the default options.\n\n\n\nStep 4: Download and install RStudio\n\nGo to https://posit.co/download/rstudio-desktop/\nDownload RStudio Desktop for Windows. Check that your version of Windows is supported on that page.\nOpen the downloaded .exe file and keep the default options."
+  },
+  {
+    "objectID": "blogs/Install/install.html#macos",
+    "href": "blogs/Install/install.html#macos",
+    "title": "How to Install R and RStudio on Windows and Mac",
+    "section": "macOS",
+    "text": "macOS\n\nStep 1: Check which type of Mac you have\nClick the Apple menu → About This Mac:\n\nChip: Apple M1, M2, M3… means you have an Apple silicon Mac. You need the arm64 installer.\nProcessor: Intel… means you have an Intel Mac. You need the x86_64 installer.\n\n\n\nStep 2: Download and install R\n\nGo to https://cran.r-project.org and click Download R for macOS.\nDownload the .pkg file that matches your Mac: R-x.y.z-arm64.pkg (Apple silicon) or R-x.y.z-x86_64.pkg (Intel).\nOpen the .pkg file and follow the prompts. Click Continue, then Install, and enter your Mac password when asked.\n\n\n\nStep 3 (optional): Install developer tools\nLike Rtools on Windows, this is only needed for packages that must be built from source code. Most users can skip it.\nOpen Terminal and run:\nxcode-select --install\nFollow the on-screen instructions. Some packages also need XQuartz (graphics) or GNU Fortran. The CRAN macOS page links to both if you need them.\n\n\nStep 4: Download and install RStudio\n\nGo to https://posit.co/download/rstudio-desktop/ and download RStudio Desktop for macOS (.dmg file). Check that your macOS version is supported on that page.\nOpen the .dmg file and drag the RStudio icon into the Applications folder.\nOpen RStudio from Applications. The first time, macOS may ask you to confirm that you want to open an app downloaded from the internet."
+  },
+  {
+    "objectID": "blogs/Install/install.html#linux-quick-note",
+    "href": "blogs/Install/install.html#linux-quick-note",
+    "title": "How to Install R and RStudio on Windows and Mac",
+    "section": "Linux (quick note)",
+    "text": "Linux (quick note)\nOn Ubuntu, R is installed from the CRAN software repository using apt. Follow the copy-and-paste commands on https://cran.r-project.org/bin/linux/ubuntu/, then download the RStudio .deb file from the Posit download page."
+  },
+  {
+    "objectID": "blogs/Install/install.html#check-that-everything-works",
+    "href": "blogs/Install/install.html#check-that-everything-works",
+    "title": "How to Install R and RStudio on Windows and Mac",
+    "section": "Check that everything works",
+    "text": "Check that everything works\nOpen RStudio (not R). Click in the Console pane, type the following and press Enter:\n2 + 2\nR.version.string\nYou should see:\n[1] 4\n[1] \"R version x.y.z (...)\"\nIf you see this, R and RStudio are installed and working together.\n\n\n\n\n\n\nWarning“R not found” message?\n\n\n\nIf RStudio says it can’t find R, R either didn’t install or was installed after RStudio was opened. Reinstall R, then restart RStudio."
+  },
+  {
+    "objectID": "blogs/Install/install.html#tips",
+    "href": "blogs/Install/install.html#tips",
+    "title": "How to Install R and RStudio on Windows and Mac",
+    "section": "Tips",
+    "text": "Tips\n\nKeep your computer’s operating system up to date to avoid compatibility problems.\nUpdate R about once a year. A new R version (x.y.0) comes out each spring. After moving to a new x.y version, you need to reinstall your packages.\nPackage dependencies: some packages need extra system libraries. R normally tells you what’s missing when you install the package.\n\n\n\n\n\n\n\nImportantWorking in pharma? Don’t always upgrade to the latest version\n\n\n\nIn regulated work (for example, clinical trial analysis), teams usually work in a validated environment with fixed versions of R and its packages, so results can be reproduced exactly. Don’t upgrade R or packages on a project without checking your company’s process. For your own projects, the renv package records the exact package versions a project uses so you can rebuild the same setup later."
+  },
+  {
+    "objectID": "blogs/Install/install.html#next-steps",
+    "href": "blogs/Install/install.html#next-steps",
+    "title": "How to Install R and RStudio on Windows and Mac",
+    "section": "Next steps",
+    "text": "Next steps\nNow that R and RStudio are installed, read Getting Started with RGui: R’s Built-in Console to write your first R code."
   },
   {
     "objectID": "index.html",
@@ -28,94 +140,136 @@
     "text": "Welcome to [PharmaTechHub], a space dedicated to Science and Technology Whether you’re just starting your journey in entry-level, mid-level, or an experienced-level and looking for new insights, this website is designed to provide you with easy-to-follow tutorials and real-world examples to help you guide and improve your programming skills.\nHere, you’ll find:\n\nStep-by-step tutorials for beginners, intermediates and advanced users alike, covering everything from data manipulation and visualization to machine learning and statistical analysis.\nIn-depth guides from base to advanced programming skills along with some of the popular languages like SAS, R, Python and more…. with hands-on examples that you can apply in your day to day life.\nTips and tricks to help you solve common problems, optimize your coding skills, and make the most powerful features in programming languages.\n\nWhether you’re using any language for\n\n\n\n\n\n\nTip\n\n\n\n\nData analysis\nVisualization\nAutomation\nBuilding interactive dashboards\n\n\n\nthis blog is here to make your experience more efficient and enjoyable. I believe in learning by doing, so every post is filled with code examples and practical applications that you can test and implement on your own.\nFeel free to explore, share your feedback, and suggest topics that you’d like to see covered in future posts. My goal is to build a community where Pharma Tech enthusiasts of all levels can learn, grow, and share their knowledge.\nLet’s code and explore the world of data together with all languages which are using in Pharma industry!"
   },
   {
-    "objectID": "blogs/history/history.html#history-of-r-programming-language",
-    "href": "blogs/history/history.html#history-of-r-programming-language",
-    "title": "History of R Language",
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About Me",
     "section": "",
-    "text": "R is a programming language and environment specifically designed for statistical computing and graphics. It has grown to become one of the most popular tools for data analysis, statistical modeling, and visualization across various fields, including academia, finance, healthcare, and technology. Here’s a brief history of the R programming language:\n\n\n\nS Language: R’s roots trace back to the 1970s with the development of the S language at Bell Labs by John Chambers and colleagues. S was designed to help statisticians interact with and manipulate data more efficiently.\nS-Plus: During the 1980s and 1990s, a commercial version of S, called S-Plus, became popular for statistical analysis in various industries.\n\n\n\n\n\nRoss Ihaka and Robert Gentleman, two statisticians from the University of Auckland, New Zealand, developed R in the early 1990s. They wanted to create an open-source alternative to S with a more user-friendly interface.\n1993: The first version of R was released. It was intended to be a free software environment where users could write and share code, and the source code was released under the GNU General Public License (GPL), ensuring it would remain open-source.\n\n\n\n\n\n1997: The R Core Team was formed, composed of statisticians from around the world who contributed to the further development of the language.\nCRAN (Comprehensive R Archive Network): Around this time, the creation of CRAN provided a centralized repository for users to download R packages and share their own code. This allowed R’s capabilities to grow rapidly through user contributions.\nThe introduction of packages significantly expanded R’s functionality, enabling users to develop tools for specialized tasks such as machine learning, time series analysis, and data visualization.\n\n\n\n\n\n2000s: R gained traction among academics and researchers because of its robust statistical features and flexibility. Many statisticians preferred it to expensive commercial software such as SAS and SPSS.\n2004: The book “R Programming” by Brian Ripley and others played a key role in introducing R to a broader audience and solidifying its place in data science.\n\n\n\n\n\nAs data science and machine learning became increasingly important across industries, R evolved as a major tool for both academic and commercial data scientists.\nPackages like ggplot2 (for advanced data visualization), dplyr (for data manipulation), and caret (for machine learning) became essential in the data scientist’s toolkit.\nR’s flexibility, paired with its robust ecosystem of packages, made it a favorite for statisticians, biostatisticians, and data scientists working on everything from genomics to social media analytics.\n\n\n\n\n\nHadley Wickham, a key contributor to the R community, introduced the Tidyverse in the mid-2010s, which provided a collection of packages designed for clean and easy data manipulation and visualization (e.g., dplyr, tidyr, ggplot2).\nRStudio, an integrated development environment (IDE) for R, became extremely popular, making R more accessible and user-friendly.\n\n\n\n\n\nIntroduction of Shiny: In 2012, RStudio introduced Shiny, a package that allows R users to build interactive web applications directly from R code. This was a major breakthrough for those working with R, as it enabled the easy deployment of data-driven apps without the need for extensive web development skills.\nKey Features:\n\nNo Need for HTML/CSS/JavaScript: Shiny allows users to create web applications using only R, making it highly accessible for data scientists and statisticians.\nInteractive Visualizations: With Shiny, users can build interactive dashboards, allowing real-time data updates, filtering, and customization using R’s visualization tools like ggplot2.\nCustomization: Shiny apps can be highly customized, giving developers control over the layout, design, and features of their apps.\nDynamic Applications: Shiny apps are reactive, meaning they respond to user inputs instantly, which is critical for creating dynamic data visualizations and interactive reports.\nDeployment: Shiny applications can be easily hosted on platforms like Shiny Server or shinyapps.io, making it easy to share apps with users.\nGrowing Ecosystem: Since its introduction, Shiny has gained a large community and ecosystem of related packages, enhancing its functionality with tools for real-time collaboration, integration with databases, and advanced UI design.\nApplications in Industry: Shiny is widely used in industries such as healthcare, finance, and government for building dashboards, creating reporting tools, and deploying interactive data solutions.\nIntegration with Other R Packages: Shiny seamlessly integrates with the Tidyverse, Plotly, and other R packages, making it a powerful tool for building advanced applications with data analysis and visualization.\n\n\n\n\n\n\nData Science Dominance: R is now one of the top languages used in data science, analytics, and research. It has a large and vibrant community, with thousands of packages available on CRAN for every imaginable data-related task.\nMachine Learning and AI: R continues to be a major player in machine learning, with packages like xgboost and caret being widely used. Integration with big data tools like Apache Spark and support for AI tools has expanded its capabilities.\nInteroperability: In recent years, R has improved its ability to integrate with other programming languages such as Python, SQL, and C++, further broadening its application."
-  },
-  {
-    "objectID": "blogs/Install/install.html",
-    "href": "blogs/Install/install.html",
-    "title": "Download and Install [R & Rstudio] in Windows and Mac",
-    "section": "",
-    "text": "This blog helps you to download R and RStudio in Windows or Mac\n\n\n\n\n\n\n\n\n\n\nNote\n\n\n\n\nGo to the CRAN website.\nChoose a CRAN mirror and click on Download R for Windows.\nClick on base and then on Download R x.x.x for Windows (the latest version will be shown).\n\n\n\n\n\n\n\n\n\n\n\n\nNote\n\n\n\n\nOpen the downloaded .exe file and follow the installation process.\nChoose the installation language and follow the set-up process.\nChoose the default options, unless if user has any specific requirements and after installation click finish.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNote\n\n\n\n\nGo to RStudio website.\nChoose the RStudio Desktop (Open Source License) for Windows.\n\n\n\n\n\n\n\n\n\n\n\n\nNote\n\n\n\n\nOpen the downloaded .exe file and follow the installation process.\nChoose the installation language and follow the set-up process.\nChoose the default options, unless if user has any specific requirements and after installation click finish."
-  },
-  {
-    "objectID": "blogs/Install/install.html#windows",
-    "href": "blogs/Install/install.html#windows",
-    "title": "Install R/Rstudio in Windows/Mac",
-    "section": "",
-    "text": "This blog helps you to download R and RStudio in Windows or Mac\n\n\n\n\n\n\n\n\nNote\n\n\n\n\nGo to the CRAN website.\nChoose a CRAN mirror and click on Download R for Windows.\nClick on base and then on Download R x.x.x for Windows (the latest version will be shown)."
-  },
-  {
-    "objectID": "blogs/Install/install.html#install-rrstudio-in-windowsmac",
-    "href": "blogs/Install/install.html#install-rrstudio-in-windowsmac",
-    "title": "Install R/Rstudio in Windows/Mac",
-    "section": "",
-    "text": "This blog helps you to download R and RStudio in Windows or Mac\n\n\n\n\n\n\n\n\nNote\n\n\n\n\nGo to the CRAN website.\nChoose a CRAN mirror and click on Download R for Windows.\nClick on base and then on Download R x.x.x for Windows (the latest version will be shown)."
-  },
-  {
-    "objectID": "blogs/Install/install.html#r",
-    "href": "blogs/Install/install.html#r",
-    "title": "Download and Install [R & Rstudio] in Windows and Mac",
-    "section": "",
-    "text": "Note\n\n\n\n\nGo to the CRAN website.\nChoose a CRAN mirror and click on Download R for Windows.\nClick on base and then on Download R x.x.x for Windows (the latest version will be shown).\n\n\n\n\n\n\n\n\n\n\n\n\nNote\n\n\n\n\nOpen the downloaded .exe file and follow the installation process.\nChoose the installation language and follow the set-up process.\nChoose the default options, unless if user has any specific requirements and after installation click finish."
-  },
-  {
-    "objectID": "blogs/Install/install.html#rstudio",
-    "href": "blogs/Install/install.html#rstudio",
-    "title": "Download and Install [R & Rstudio] in Windows and Mac",
-    "section": "",
-    "text": "Note\n\n\n\n\nGo to RStudio website.\nChoose the RStudio Desktop (Open Source License) for Windows.\n\n\n\n\n\n\n\n\n\n\n\n\nNote\n\n\n\n\nOpen the downloaded .exe file and follow the installation process.\nChoose the installation language and follow the set-up process.\nChoose the default options, unless if user has any specific requirements and after installation click finish."
-  },
-  {
-    "objectID": "blogs/Install/install.html#r-1",
-    "href": "blogs/Install/install.html#r-1",
-    "title": "Download and Install [R & Rstudio] in Windows and Mac",
-    "section": "R",
-    "text": "R\n\nDownload R\n\n\n\n\n\n\nNote\n\n\n\n\nGo to the CRAN website.\nClick on Download R for macOS.\nDownload the latest .pkg version for macOS.\n\n\n\n\n\nInstall R\n\n\n\n\n\n\nNote\n\n\n\n\nOpen the .pkg file once downloaded.\nFollow the installation prompts and enter your password when prompted.\nClick Continue and then Install.\n\n\n\n\n\nInstall Xcode (for dependencies)\n\n\n\n\n\n\nTip\n\n\n\n\nOpen Terminal and run the following command to install Xcode tools:\nxcode-select --install\nPlease follow the instructions on the screen and install."
-  },
-  {
-    "objectID": "blogs/Install/install.html#rstudio-1",
-    "href": "blogs/Install/install.html#rstudio-1",
-    "title": "Download and Install [R & Rstudio] in Windows and Mac",
-    "section": "RStudio",
-    "text": "RStudio\n\nDownload RStudio\n\n\n\n\n\n\nNote\n\n\n\n\nGo to RStudio website.\nChoose the RStudio Desktop (Open Source License) for macOS.\n\n\n\n\n\nInstall Rstudio\n\n\n\n\n\n\nNote\n\n\n\n\nOpen the downloaded .dmg file.\nDrag and drop the RStudio icon to the Applications folder.\nClick and open RStudio from the Applications folder.\n\n\n\n\nNotes\n\n\n\n\n\n\nImportant\n\n\n\n\nSystem Requirements: Both Windows and macOS should be up-to-date to avoid compatibility or any other issues.\nR and RStudio Versions: Always ensure that you are using the latest versions of both R and RStudio for compatibility with packages.\nPackage Dependencies: Some packages might require additional system libraries, which the package installer will prompt you to install if needed."
+    "text": "Hi, I’m Arun Kumar Mahesh, working as a statistical programmer with overall 10+ years of experience in pharma domain. I have a passion for solving complex problems through coding and data analysis, which has led me to explore the power of R programming. My goal is to share valuable insights and practical knowledge with others in this field and helping them to improve their skills and achieve their goals."
   },
   {
     "objectID": "blogs/R_program/R.html",
     "href": "blogs/R_program/R.html",
-    "title": "R Programming",
+    "title": "Getting Started with RGui: R’s Built-in Console",
     "section": "",
-    "text": "R is now one of the top languages used in Data Science, Analytics, and Research. For a newbie who is new to R Programming language this blog will help them to understand how to use this tool for their day to day activities.\n\n\nTo open RGUI click start button and go-to letter R and click on R folder and select the latest version of R [In this session will select version 4.3.1]\n\n\nOpens a new RGuisession window, where users could start writing codein R Console\n\n\n\n\n\n\n\n\nNote\n\n\n\nTool tab contains:\n\nFile\n\nEdit\n\nView\nMisc\nPackages\nWindows\nHelp\nAdd-on toolbar\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nOpen Script  is used to open the a workspace just select and start developing your code\n\n\n\n\n\nOpens a new tab when selected this functionality , need to select any pre-loaded or saved workspace to start working on previous projects\n\n\n\n\n\nSelect to save the current work space using this functionality \n\n\n\n\n\nUser need to select and select the button to  copy the code\n\n\n\n\n\nOnce user select and copy the code need to select this button  to paste the code in the session\n\n\n\n\n\nUser  could able to select the code and press button to copy and paste the code\n\n\n\n\n\nThis  button helps to stop current running session\n\n\n\n\n\nPrint  button helps to print the session window"
+    "text": "R is one of the most widely used languages for data science, analytics and research. If you’re new to R, the simplest place to start is RGui, the basic window that is installed automatically with R on Windows.\nBy the end of this post you’ll be able to:"
   },
   {
-    "objectID": "blogs/R_program/R.html#r-program-windows",
-    "href": "blogs/R_program/R.html#r-program-windows",
-    "title": "R Programming",
-    "section": "",
-    "text": "R is now one of the top languages used in Data Science, Analytics, and Research. It has a large and vibrant community, with thousands of packages available on CRAN for every imaginable data-related task.\n\n\nTo open RGUI click start button and go-to letter R and click on R folder and select the lastest version of R [in this session will select version 4.3.1]\n\n\n\n\n\n\n\nNote\n\n\n\n\nGo to the CRAN website.\nChoose a CRAN mirror and click on Download R for Windows.\nClick on base and then on Download R x.x.x for Windows (the latest version will be shown).\n\n\n\n\n\n\n\n\n\n\n\n\nNote\n\n\n\n\nOpen the downloaded .exe file and follow the installation process.\nChoose the installation language and follow the set-up process.\nChoose the default options, unless if user has any specific requirements and after installation click finish."
+    "objectID": "blogs/R_program/R.html#opening-rgui",
+    "href": "blogs/R_program/R.html#opening-rgui",
+    "title": "Getting Started with RGui: R’s Built-in Console",
+    "section": "1. Opening RGui",
+    "text": "1. Opening RGui\n\nClick the Windows Start button.\nScroll to the letter R and open the R folder.\nSelect the latest version of R. The screenshots in this post use R 4.3.1.\n\n\n\n\nOpening R from the Start menu\n\n\nRGui opens with the R Console window. This is where you type R code and see the results.\n\n\n\nThe RGui window with the R Console\n\n\nThe first lines in the console show your R version and some licence information. The &gt; symbol at the bottom is the prompt: R is ready for your next command."
   },
   {
-    "objectID": "blogs/R_program/R.html#r-program",
-    "href": "blogs/R_program/R.html#r-program",
-    "title": "R Programming",
-    "section": "",
-    "text": "R is now one of the top languages used in Data Science, Analytics, and Research. It has a large and vibrant community, with thousands of packages available on CRAN for every imaginable data-related task.\n\n\nTo open RGUI click start button and go-to letter R and click on R folder and select the latest version of R [In this session will select version 4.3.1]\n\n\nOpens a new RGuisession window, where users could start writing codein R Console\n\n\n\n\n\n\n\n\nNote\n\n\n\nContains:\n\nFile\n\nEdit\n\nView\nMisc\nPackages\nWindows\nHelp"
+    "objectID": "blogs/R_program/R.html#running-code-in-the-console",
+    "href": "blogs/R_program/R.html#running-code-in-the-console",
+    "title": "Getting Started with RGui: R’s Built-in Console",
+    "section": "2. Running code in the console",
+    "text": "2. Running code in the console\nClick after the &gt; prompt, type the following and press Enter after each line:\n2 + 2\nx &lt;- c(10, 20, 30)\nmean(x)\nYou should see:\n[1] 4\n[1] 20\n\n&lt;- stores values in an object, here named x.\nc() combines values into a vector.\nmean() calculates their average.\n[1] means “this is the first value of the result”.\n\n\n\n\n\n\n\nTipConsole tips\n\n\n\n\nPress the Up arrow to bring back code you’ve already run.\nPress Tab while typing a name to complete it automatically.\nIf you see a + instead of &gt;, R is waiting for you to finish the command (often a missing ) or \"). Finish it, or press Esc to cancel.\nPress Ctrl + L to clear the console."
   },
   {
-    "objectID": "blogs/R_program/R.html#rgui-windows",
-    "href": "blogs/R_program/R.html#rgui-windows",
-    "title": "R Programming",
-    "section": "",
-    "text": "To open RGUI click start button and go-to letter R and click on R folder and select the latest version of R [In this session will select version 4.3.1]\n\n\nOpens a new RGuisession window, where users could start writing codein R Console\n\n\n\n\n\n\n\n\nNote\n\n\n\nTool tab contains:\n\nFile\n\nEdit\n\nView\nMisc\nPackages\nWindows\nHelp\nAdd-on toolbar"
+    "objectID": "blogs/R_program/R.html#writing-and-running-a-script",
+    "href": "blogs/R_program/R.html#writing-and-running-a-script",
+    "title": "Getting Started with RGui: R’s Built-in Console",
+    "section": "3. Writing and running a script",
+    "text": "3. Writing and running a script\nCode typed in the console is lost when you close R. For anything you want to keep, write it in a script, a plain text file ending in .R.\n\nGo to File → New script. A script editor window opens.\nType your code, for example:\n\n# My first R script\nages &lt;- c(45, 62, 38, 51, 70)\nmean(ages)\nsummary(ages)\n\nRun it:\n\nCtrl + R runs the current line, or the lines you’ve selected.\nSelect all the code with Ctrl + A, then press Ctrl + R to run the whole script.\nOr right-click in the script and choose Run line or selection.\n\nSave it with File → Save (while the script window is selected), for example as first_script.R.\n\nTo reopen a saved script, use File → Open script… or the Open script toolbar button. To run a whole saved script without opening it, use File → Source R code….\n\n\n\n\n\n\nTip\n\n\n\nLines starting with # are comments. R ignores them. Use them to explain what your code does."
   },
   {
-    "objectID": "blogs/R_program/R.html#rgui",
-    "href": "blogs/R_program/R.html#rgui",
-    "title": "R Programming",
+    "objectID": "blogs/R_program/R.html#setting-your-working-folder",
+    "href": "blogs/R_program/R.html#setting-your-working-folder",
+    "title": "Getting Started with RGui: R’s Built-in Console",
+    "section": "4. Setting your working folder",
+    "text": "4. Setting your working folder\nR reads and saves files in its working directory. Check where it is:\ngetwd()\nChange it with File → Change dir…, or in code:\nsetwd(\"C:/Users/yourname/Documents/R_projects\")\n\n\n\n\n\n\nWarning\n\n\n\nIn R file paths, use forward slashes / or double backslashes \\\\. A single backslash, as in C:\\Users, gives an error."
+  },
+  {
+    "objectID": "blogs/R_program/R.html#installing-and-loading-packages",
+    "href": "blogs/R_program/R.html#installing-and-loading-packages",
+    "title": "Getting Started with RGui: R’s Built-in Console",
+    "section": "5. Installing and loading packages",
+    "text": "5. Installing and loading packages\nPackages add extra functions to R. To install one from the menu:\n\nGo to Packages → Install package(s)…\nThe first time, choose a CRAN mirror (a download server). Any mirror close to you is fine, or choose 0-Cloud.\nSelect the package, for example dplyr, and click OK.\n\nOr install it with code:\ninstall.packages(\"dplyr\")\nYou only install a package once. In each new R session, load it before using it:\nlibrary(dplyr)\nPackages → Load package… does the same as library(). Use Packages → Update packages… to update installed packages."
+  },
+  {
+    "objectID": "blogs/R_program/R.html#working-with-data",
+    "href": "blogs/R_program/R.html#working-with-data",
+    "title": "Getting Started with RGui: R’s Built-in Console",
+    "section": "6. Working with data",
+    "text": "6. Working with data\nR comes with small example datasets. Create your own data frame (a table) and explore it:\nadsl &lt;- data.frame(\n  USUBJID = c(\"01-001\", \"01-002\", \"01-003\", \"01-004\"),\n  TRT01A  = c(\"Placebo\", \"Drug A\", \"Placebo\", \"Drug A\"),\n  AGE     = c(45, 62, 38, 51)\n)\n\nadsl            # print the table\nstr(adsl)       # column names and types\nsummary(adsl)   # summary of each column\nView(adsl)      # open it in a spreadsheet-style viewer\nTo read your own CSV file from the working folder:\nmy_data &lt;- read.csv(\"my_file.csv\")"
+  },
+  {
+    "objectID": "blogs/R_program/R.html#drawing-a-plot",
+    "href": "blogs/R_program/R.html#drawing-a-plot",
+    "title": "Getting Started with RGui: R’s Built-in Console",
+    "section": "7. Drawing a plot",
+    "text": "7. Drawing a plot\nhist(adsl$AGE, main = \"Age distribution\", xlab = \"Age (years)\")\nThe chart opens in a separate R Graphics window. To save it, select that window, then use File → Save as and choose a format such as PNG or PDF."
+  },
+  {
+    "objectID": "blogs/R_program/R.html#the-menu-bar",
+    "href": "blogs/R_program/R.html#the-menu-bar",
+    "title": "Getting Started with RGui: R’s Built-in Console",
+    "section": "8. The menu bar",
+    "text": "8. The menu bar\nRGui has seven menus along the top. The menus change slightly depending on which window is selected. This section describes them when the R Console is selected.\n\nFile\n\n\n\nThe File menu\n\n\n\n\n\n\n\n\n\nOption\nWhat it does\n\n\n\n\nSource R code…\nRuns every line of a saved .R script\n\n\nNew script / Open script…\nOpens a new or saved script in the script editor\n\n\nDisplay file(s)…\nOpens a file to read only\n\n\nLoad Workspace… / Save Workspace…\nLoads or saves all your objects (.RData file)\n\n\nLoad History… / Save History…\nLoads or saves the list of commands you’ve run\n\n\nChange dir…\nChanges the working directory\n\n\nPrint… / Save to File…\nPrints the console, or saves its contents to a text file\n\n\nExit\nCloses R\n\n\n\n\n\nEdit\n\n\n\nThe Edit menu\n\n\n\n\n\n\n\n\n\nOption\nWhat it does\n\n\n\n\nCopy / Paste\nCopy and paste text\n\n\nPaste commands only\nPastes only lines that start with the &gt; prompt, without the output\n\n\nCopy and Paste\nCopies the selected code and runs it in the console in one step\n\n\nSelect all\nSelects everything in the console\n\n\nClear console\nClears the console screen (same as Ctrl + L). Your objects are not deleted.\n\n\nData editor…\nOpens a data frame in a simple editable grid\n\n\nGUI preferences…\nChanges the font, font size, colours and window layout\n\n\n\n\n\nView\n\n\n\nThe View menu\n\n\nShows or hides the Toolbar and Statusbar.\n\n\nMisc\n\n\n\nThe Misc menu\n\n\n\n\n\n\n\n\n\nOption\nWhat it does\n\n\n\n\nStop current computation\nStops the code that is running (same as Esc)\n\n\nStop all computations\nStops everything that is queued to run\n\n\nBuffered output\nControls whether output appears all at once or line by line\n\n\nWord completion / Filename completion\nTurns Tab completion on or off\n\n\nList objects\nLists all the objects you’ve created (same as ls())\n\n\nRemove all objects\nDeletes all objects from your session. Use with care.\n\n\nList search path\nShows which packages are loaded (same as search())\n\n\n\n\n\nPackages\n\n\n\nThe Packages menu\n\n\n\n\n\n\n\n\n\nOption\nWhat it does\n\n\n\n\nLoad package…\nLoads an installed package (same as library())\n\n\nSet CRAN mirror…\nChooses the server packages download from\n\n\nSelect repositories…\nChooses which package repositories to use\n\n\nInstall package(s)…\nDownloads and installs packages from CRAN\n\n\nUpdate packages…\nUpdates installed packages to their latest versions\n\n\nInstall package(s) from local files…\nInstalls a package from a file on your computer\n\n\n\n\n\nWindows\n\n\n\nThe Windows menu\n\n\nArranges the open windows (console, scripts and plots): Cascade, Tile Horizontally or Tile Vertically. The bottom of the menu lists every open window so you can switch between them. Tiling is useful to see your script and the console side by side.\n\n\nHelp\n\n\n\nThe Help menu\n\n\n\n\n\n\n\n\n\nOption\nWhat it does\n\n\n\n\nConsole\nLists the console’s keyboard shortcuts\n\n\nFAQ on R / FAQ on R for Windows\nAnswers to common questions\n\n\nManuals (in PDF)\nThe official R manuals, including An Introduction to R\n\n\nR functions (text)…\nHelp for one function (same as ?function_name)\n\n\nHtml help\nOpens R’s help pages in your web browser\n\n\nSearch help…\nSearches all help pages for a word\n\n\nApropos…\nFinds functions whose names contain a word\n\n\nAbout\nShows your R version"
+  },
+  {
+    "objectID": "blogs/R_program/R.html#the-toolbar",
+    "href": "blogs/R_program/R.html#the-toolbar",
+    "title": "Getting Started with RGui: R’s Built-in Console",
+    "section": "9. The toolbar",
+    "text": "9. The toolbar\nBelow the menus is a row of buttons for the most common tasks:\n\n\n\nThe RGui toolbar\n\n\n\n\n\n\n\n\n\n\nButton\nName\nWhat it does\n\n\n\n\n\nOpen script\nOpens a saved R script (.R file) so you can edit and run it\n\n\n\nLoad workspace\nLoads a saved workspace (.RData file) so you can carry on where you left off\n\n\n\nSave workspace\nSaves all the objects you’ve created in this session to a workspace file\n\n\n\nCopy\nCopies the selected text\n\n\n\nPaste\nPastes copied text into the console\n\n\n\nCopy and paste\nCopies the selected code and pastes it into the console in one step, ready to run\n\n\n\nStop current computation\nStops code that is still running, for example a long loop. Pressing Esc does the same.\n\n\n\nPrint\nPrints the contents of the console window"
+  },
+  {
+    "objectID": "blogs/R_program/R.html#getting-help",
+    "href": "blogs/R_program/R.html#getting-help",
+    "title": "Getting Started with RGui: R’s Built-in Console",
+    "section": "10. Getting help",
+    "text": "10. Getting help\n\n\n\nTo…\nType\n\n\n\n\nOpen the help page for a function\n?mean or help(mean)\n\n\nSearch all help pages for a word\n??regression\n\n\nSee examples for a function\nexample(mean)\n\n\nFind functions with a word in their name\napropos(\"mean\")\n\n\n\nEvery help page has the same sections: Description, Usage, Arguments, Value and Examples. The examples at the bottom are usually the quickest way to learn a function."
+  },
+  {
+    "objectID": "blogs/R_program/R.html#closing-r",
+    "href": "blogs/R_program/R.html#closing-r",
+    "title": "Getting Started with RGui: R’s Built-in Console",
+    "section": "11. Closing R",
+    "text": "11. Closing R\nClose R with File → Exit, the window’s close button, or by typing:\nq()\nR asks “Save workspace image?”\n\nNo is usually the best choice. Your scripts already hold your work, and rerunning them recreates your objects exactly.\nYes saves all your objects to a file named .RData in the working folder, which loads automatically next time you start R from that folder.\n\n\n\n\n\n\n\nWarningWhy save scripts, not workspaces?\n\n\n\nA saved workspace keeps your results, but not the steps used to create them. Over time it fills up with old objects, and you can’t tell how they were made. Saving your code in scripts means anyone can rerun your work and get the same results. In regulated pharma work, this reproducibility is essential."
+  },
+  {
+    "objectID": "blogs/R_program/R.html#keyboard-shortcuts",
+    "href": "blogs/R_program/R.html#keyboard-shortcuts",
+    "title": "Getting Started with RGui: R’s Built-in Console",
+    "section": "12. Keyboard shortcuts",
+    "text": "12. Keyboard shortcuts\n\n\n\n\n\n\n\n\nShortcut\nWhere\nWhat it does\n\n\n\n\nEnter\nConsole\nRuns the command\n\n\nUp / Down arrow\nConsole\nSteps through previous commands\n\n\nTab\nConsole\nCompletes names\n\n\nEsc\nConsole\nStops running code, or cancels an unfinished command\n\n\nCtrl + L\nConsole\nClears the console\n\n\nCtrl + R\nScript editor\nRuns the current line or selection\n\n\nCtrl + A\nScript editor\nSelects all the code\n\n\nCtrl + S\nScript editor\nSaves the script"
+  },
+  {
+    "objectID": "blogs/R_program/R.html#common-beginner-errors",
+    "href": "blogs/R_program/R.html#common-beginner-errors",
+    "title": "Getting Started with RGui: R’s Built-in Console",
+    "section": "13. Common beginner errors",
+    "text": "13. Common beginner errors\n\n\n\n\n\n\n\n\nError message\nUsual cause\nFix\n\n\n\n\nError: object 'x' not found\nMisspelled name, wrong capitals, or the line creating it wasn’t run\nCheck the spelling (R is case-sensitive) and run the line that creates it\n\n\nError: could not find function \"...\"\nThe package isn’t loaded, or the name is misspelled\nRun library(packagename) first\n\n\nthere is no package called '...'\nThe package isn’t installed\nRun install.packages(\"packagename\")\n\n\ncannot open file '...': No such file or directory\nThe file isn’t in the working folder\nCheck getwd() or give the full path\n\n\nError: unexpected symbol\nMissing comma, bracket or quote\nCheck the line carefully\n\n\nA + prompt that won’t go away\nUnfinished command\nFinish it, or press Esc"
+  },
+  {
+    "objectID": "blogs/R_program/R.html#try-it-yourself",
+    "href": "blogs/R_program/R.html#try-it-yourself",
+    "title": "Getting Started with RGui: R’s Built-in Console",
+    "section": "14. Try it yourself",
+    "text": "14. Try it yourself\nOpen a new script, then:\n\nCreate a vector of five weights in kg, for example c(68, 75, 82, 59, 90).\nCalculate their mean and maximum with mean() and max().\nDraw a histogram with hist().\nSave the script as practice.R, close R without saving the workspace, then reopen the script and run it again."
+  },
+  {
+    "objectID": "blogs/R_program/R.html#summary",
+    "href": "blogs/R_program/R.html#summary",
+    "title": "Getting Started with RGui: R’s Built-in Console",
+    "section": "Summary",
+    "text": "Summary\n\nRGui is installed with R on Windows and opens from the Start menu.\nType code at the &gt; prompt and press Enter, or write it in a script and run it with Ctrl + R.\nSet your working folder with File → Change dir… or setwd().\nInstall packages once with Packages → Install package(s)…, then load them with library() each session.\nUse ? for help, and save your scripts rather than your workspace."
+  },
+  {
+    "objectID": "blogs/R_program/R.html#next-steps",
+    "href": "blogs/R_program/R.html#next-steps",
+    "title": "Getting Started with RGui: R’s Built-in Console",
+    "section": "Next steps",
+    "text": "Next steps\nWhen you’re comfortable with RGui, move on to RStudio, which puts your script, console, data and plots in one window and adds many time-saving features. Everything you learned here works the same way in RStudio."
+  },
+  {
+    "objectID": "blogs/index.html",
+    "href": "blogs/index.html",
+    "title": "R Blogging",
     "section": "",
-    "text": "To open RGUI click start button and go-to letter R and click on R folder and select the latest version of R [In this session will select version 4.3.1]\n\n\nOpens a new RGuisession window, where users could start writing codein R Console\n\n\n\n\n\n\n\n\nNote\n\n\n\nTool tab contains:\n\nFile\n\nEdit\n\nView\nMisc\nPackages\nWindows\nHelp\nAdd-on toolbar\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nOpen Script  is used to open the a workspace just select and start developing your code\n\n\n\n\n\nOpens a new tab when selected this functionality , need to select any pre-loaded or saved workspace to start working on previous projects\n\n\n\n\n\nSelect to save the current work space using this functionality \n\n\n\n\n\nUser need to select and select the button to  copy the code\n\n\n\n\n\nOnce user select and copy the code need to select this button  to paste the code in the session\n\n\n\n\n\nUser  could able to select the code and press button to copy and paste the code\n\n\n\n\n\nThis  button helps to stop current running session\n\n\n\n\n\nPrint  button helps to print the session window"
+    "text": "Getting Started with RGui: R’s Built-in Console\n\n\n\nR Basics\n\nSoftware\n\n\n\n\nA complete beginner’s tour of RGui, the window that comes with R on Windows: opening it, running code, writing scripts, every menu and toolbar button, packages, data, plots, help and shortcuts.\n\n\n\n\n\n\nOct 20, 2024\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nHow to Install R and RStudio on Windows and Mac\n\n\n\nSetup\n\nR Basics\n\n\n\n\nA step-by-step guide to installing R and RStudio on Windows and macOS, checking the installation works, and the extra tools some packages need.\n\n\n\n\n\n\nSep 29, 2024\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nThe History of the R Language: From S to the Pharma Industry\n\n\n\nHistory\n\nR Basics\n\nPharma\n\n\n\n\nHow R grew from a university teaching project into one of the main languages for statistics and data science, and why the pharma industry is now adopting it.\n\n\n\n\n\n\nSep 18, 2024\n\n\nArun Kumar Mahesh\n\n\n\n\n\nNo matching items"
   }
 ]
