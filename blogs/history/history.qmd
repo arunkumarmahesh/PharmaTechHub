@@ -2,7 +2,7 @@
 title: "The History of the R Language: From S to the Pharma Industry"
 description: "How R grew from a university teaching project into one of the main languages for statistics and data science, and why the pharma industry is now adopting it."
 author: "Arun Kumar Mahesh"
-date: last-modified
+date: 2024-09-18
 categories: [History, R Basics, Pharma]
 image: R.jpeg
 toc: true

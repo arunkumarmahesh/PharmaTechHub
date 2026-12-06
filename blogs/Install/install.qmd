@@ -2,7 +2,7 @@
 title: "How to Install R and RStudio on Windows and Mac"
 description: "A step-by-step guide to installing R and RStudio on Windows and macOS, checking the installation works, and the extra tools some packages need."
 author: "Arun Kumar Mahesh"
-date: last-modified
+date: 2024-09-29
 categories: [Setup, R Basics]
 image: exe.jpeg
 toc: true
