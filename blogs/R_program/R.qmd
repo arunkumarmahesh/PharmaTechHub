@@ -345,4 +345,4 @@ Open a new script, then:
 
 ## Next steps
 
-When you're comfortable with RGui, move on to **RStudio**, which puts your script, console, data and plots in one window and adds many time-saving features. Everything you learned here works the same way in RStudio.
+When you're comfortable with RGui, move on to [Getting Started with RStudio](../RStudio/rstudio.qmd), which puts your script, console, data and plots in one window and adds many time-saving features. Everything you learned here works the same way in RStudio.
