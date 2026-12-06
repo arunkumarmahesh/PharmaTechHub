@@ -3,6 +3,7 @@
     "listing": "/blogs/index.html",
     "items": [
       "/blogs/R_program/R.html",
+      "/blogs/RStudio/rstudio.html",
       "/blogs/Install/install.html",
       "/blogs/history/history.html"
     ]

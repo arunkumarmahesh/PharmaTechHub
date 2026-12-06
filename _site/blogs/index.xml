@@ -10,7 +10,602 @@
 <atom:link href="https://pharmatechhub.com/blogs/index.xml" rel="self" type="application/rss+xml"/>
 <description></description>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Sun, 20 Oct 2024 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Sun, 06 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>Getting Started with RStudio</title>
+  <dc:creator>Arun Kumar Mahesh</dc:creator>
+  <link>https://pharmatechhub.com/blogs/RStudio/rstudio.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p>In the <a href="../../blogs/R_program/R.html">RGui post</a> you learned how R itself works: typing code at the prompt, running scripts and installing packages. <strong>RStudio</strong> does all of that too, but puts everything you need in one window and adds many time-saving features. It’s the editor most R programmers use every day, in pharma and elsewhere.</p>
+<p>By the end of this post you’ll be able to:</p>
+<ul>
+<li>find your way around the four panes</li>
+<li>create a project to keep your work organised</li>
+<li>write, run and save scripts</li>
+<li>use the Environment, Files, Plots, Packages and Help tabs</li>
+<li>change the settings that matter on day one</li>
+<li>use the shortcuts that save the most time</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Haven’t installed RStudio yet? Follow <a href="../../blogs/Install/install.html">How to Install R and RStudio on Windows and Mac</a> first. RStudio needs R installed to work.</p>
+</div>
+</div>
+<section id="opening-rstudio" class="level2">
+<h2 class="anchored" data-anchor-id="opening-rstudio">1. Opening RStudio</h2>
+<p>Open <strong>RStudio</strong>, not R. On Windows, find it in the <strong>Start</strong> menu. On a Mac, open it from <strong>Applications</strong>.</p>
+<p>RStudio finds your R installation automatically. The <strong>Console</strong> shows the same R version message you saw in RGui, which confirms R is running inside RStudio.</p>
+</section>
+<section id="the-four-panes" class="level2">
+<h2 class="anchored" data-anchor-id="the-four-panes">2. The four panes</h2>
+<p>RStudio’s window is split into four areas, called <strong>panes</strong>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Left</th>
+<th>Right</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Top</strong></td>
+<td><strong>Source</strong>: your scripts and documents</td>
+<td><strong>Environment</strong>: your data and objects</td>
+</tr>
+<tr class="even">
+<td><strong>Bottom</strong></td>
+<td><strong>Console</strong>: where R runs code</td>
+<td><strong>Files / Plots / Packages / Help / Viewer</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The Source pane only appears once you open or create a file. If you see just three panes, go to <strong>File → New File → R Script</strong>.</p>
+</div>
+</div>
+<section id="source-top-left" class="level3">
+<h3 class="anchored" data-anchor-id="source-top-left">Source (top left)</h3>
+<p>This is where you <strong>write and save code</strong>. Each open file gets its own tab. Besides R scripts (<code>.R</code>), you can open Quarto documents (<code>.qmd</code>), CSV files and many other text files here.</p>
+</section>
+<section id="console-bottom-left" class="level3">
+<h3 class="anchored" data-anchor-id="console-bottom-left">Console (bottom left)</h3>
+<p>This is the <strong>same R console you used in RGui</strong>. Code you run from a script is sent here, and the results appear here. You can also type quick commands directly at the <code>&gt;</code> prompt.</p>
+<p>Next to it are two more tabs:</p>
+<ul>
+<li><strong>Terminal</strong>: a command line for your computer, useful for Git or Quarto commands.</li>
+<li><strong>Background Jobs</strong>: runs long scripts in the background while you keep working.</li>
+</ul>
+</section>
+<section id="environment-top-right" class="level3">
+<h3 class="anchored" data-anchor-id="environment-top-right">Environment (top right)</h3>
+<p>The <strong>Environment</strong> tab lists every object you’ve created in your session: data frames, vectors, functions and so on. For a data frame it shows the number of rows (<em>obs.</em>) and columns (<em>variables</em>).</p>
+<ul>
+<li>Click the <strong>blue arrow</strong> beside a data frame to see its columns.</li>
+<li>Click its <strong>name</strong> to open it in a spreadsheet-style viewer.</li>
+<li>Click the <strong>broom</strong> icon to remove all objects.</li>
+</ul>
+<p>The same pane also has:</p>
+<ul>
+<li><strong>History</strong>: every command you’ve run. Select one and click <strong>To Console</strong> or <strong>To Source</strong> to reuse it.</li>
+<li><strong>Connections</strong>: connect to databases.</li>
+<li><strong>Git</strong>: appears when your project uses Git version control.</li>
+</ul>
+</section>
+<section id="files-plots-packages-help-and-viewer-bottom-right" class="level3">
+<h3 class="anchored" data-anchor-id="files-plots-packages-help-and-viewer-bottom-right">Files, Plots, Packages, Help and Viewer (bottom right)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tab</th>
+<th>What it’s for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Files</strong></td>
+<td>Browse, open, create, rename and delete files and folders in your project</td>
+</tr>
+<tr class="even">
+<td><strong>Plots</strong></td>
+<td>Shows charts you create. Use the arrows to move between plots and <strong>Export</strong> to save one as an image or PDF</td>
+</tr>
+<tr class="odd">
+<td><strong>Packages</strong></td>
+<td>Lists installed packages. Tick a box to load a package, or click <strong>Install</strong> or <strong>Update</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Help</strong></td>
+<td>Shows help pages for functions</td>
+</tr>
+<tr class="odd">
+<td><strong>Viewer</strong></td>
+<td>Shows web content such as interactive tables, HTML reports and Shiny apps</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="projects-keep-each-piece-of-work-in-its-own-folder" class="level2">
+<h2 class="anchored" data-anchor-id="projects-keep-each-piece-of-work-in-its-own-folder">3. Projects: keep each piece of work in its own folder</h2>
+<p>An <strong>RStudio project</strong> is a folder that holds everything for one piece of work: scripts, data and outputs. Projects are the single most useful habit to build early.</p>
+<p>When you open a project, RStudio:</p>
+<ul>
+<li>sets the <strong>working directory</strong> to the project folder, so you never need <code>setwd()</code></li>
+<li>reopens the scripts you had open last time</li>
+<li>keeps each project’s history separate</li>
+</ul>
+<section id="create-a-project" class="level3">
+<h3 class="anchored" data-anchor-id="create-a-project">Create a project</h3>
+<ol type="1">
+<li>Go to <strong>File → New Project…</strong></li>
+<li>Choose <strong>New Directory → New Project</strong>.</li>
+<li>Enter a folder name, for example <code>my_first_project</code>, and choose where to save it.</li>
+<li>Click <strong>Create Project</strong>.</li>
+</ol>
+<p>RStudio creates the folder and a file ending in <code>.Rproj</code>. To reopen the project later, double-click the <code>.Rproj</code> file, or use <strong>File → Recent Projects</strong>. The current project’s name is shown in the top-right corner of RStudio.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>A simple project layout
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Inside your project folder, create subfolders such as <code>data</code>, <code>programs</code> and <code>output</code>. Then refer to files with <strong>relative paths</strong>, such as <code>read.csv("data/adsl.csv")</code>. Your code will then work on any computer, as long as the project folder is copied as a whole.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="writing-and-running-scripts" class="level2">
+<h2 class="anchored" data-anchor-id="writing-and-running-scripts">4. Writing and running scripts</h2>
+<section id="create-a-script" class="level3">
+<h3 class="anchored" data-anchor-id="create-a-script">Create a script</h3>
+<p>Go to <strong>File → New File → R Script</strong> (or press <strong>Ctrl + Shift + N</strong>). Type:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># My first RStudio script</span></span>
+<span id="cb1-2">ages <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">45</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">62</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">38</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">51</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">70</span>)</span>
+<span id="cb1-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mean</span>(ages)</span>
+<span id="cb1-4"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">summary</span>(ages)</span>
+<span id="cb1-5"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">hist</span>(ages, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">main =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Age distribution"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">xlab =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Age (years)"</span>)</span></code></pre></div></div>
+</section>
+<section id="run-code" class="level3">
+<h3 class="anchored" data-anchor-id="run-code">Run code</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>To run…</th>
+<th>Windows</th>
+<th>Mac</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The current line, or the lines you’ve selected</td>
+<td><strong>Ctrl + Enter</strong></td>
+<td><strong>Cmd + Return</strong></td>
+</tr>
+<tr class="even">
+<td>The whole script</td>
+<td><strong>Ctrl + Alt + R</strong></td>
+<td><strong>Cmd + Option + R</strong></td>
+</tr>
+<tr class="odd">
+<td>The whole script, using the <strong>Source</strong> button</td>
+<td><strong>Ctrl + Shift + S</strong></td>
+<td><strong>Cmd + Shift + S</strong></td>
+</tr>
+</tbody>
+</table>
+<p>You can also click the <strong>Run</strong> button at the top of the Source pane.</p>
+<p>After running the script above, you’ll see the results in the <strong>Console</strong>, <code>ages</code> listed in the <strong>Environment</strong> tab, and a histogram in the <strong>Plots</strong> tab: all four panes working together.</p>
+</section>
+<section id="save-the-script" class="level3">
+<h3 class="anchored" data-anchor-id="save-the-script">Save the script</h3>
+<p>Press <strong>Ctrl + S</strong> (<strong>Cmd + S</strong> on a Mac) and give it a name, for example <code>first_script.R</code>. An unsaved script shows its name in <strong>red</strong> with an asterisk in the tab.</p>
+</section>
+<section id="helpful-editor-features" class="level3">
+<h3 class="anchored" data-anchor-id="helpful-editor-features">Helpful editor features</h3>
+<ul>
+<li><strong>Code completion</strong>: start typing a function or object name and press <strong>Tab</strong> to see suggestions. Inside a function’s brackets, <strong>Tab</strong> lists its arguments.</li>
+<li><strong>Instant help</strong>: put your cursor on a function name and press <strong>F1</strong> to open its help page.</li>
+<li><strong>Bracket matching</strong>: RStudio adds closing brackets and quotes for you, and highlights matching pairs.</li>
+<li><strong>Error markers</strong>: a red cross in the margin warns you about a syntax error before you run the code.</li>
+<li><strong>Section headings</strong>: a comment ending in four dashes, such as <code># Load data ----</code>, creates a section you can jump to from the outline (the <strong>≡</strong> button at the top right of the Source pane).</li>
+</ul>
+</section>
+</section>
+<section id="importing-data-without-code" class="level2">
+<h2 class="anchored" data-anchor-id="importing-data-without-code">5. Importing data without code</h2>
+<p>The <strong>Environment</strong> tab has an <strong>Import Dataset</strong> button. It can read:</p>
+<ul>
+<li><strong>From Text (base)</strong> or <strong>From Text (readr)</strong>: CSV and other text files</li>
+<li><strong>From Excel</strong>: <code>.xls</code> and <code>.xlsx</code> files</li>
+<li><strong>From SAS</strong>, <strong>From SPSS</strong> and <strong>From Stata</strong>: statistical software files</li>
+</ul>
+<p>A preview window lets you check the data and the column types. The <strong>Code Preview</strong> box at the bottom shows the R code that does the import. <strong>Copy it into your script</strong>, so the import is saved and can be rerun.</p>
+<p>For example, importing a SAS dataset generates code like this:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(haven)</span>
+<span id="cb2-2">adsl <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">read_sas</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"data/adsl.sas7bdat"</span>)</span>
+<span id="cb2-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">View</span>(adsl)</span></code></pre></div></div>
+</section>
+<section id="settings-to-change-on-day-one" class="level2">
+<h2 class="anchored" data-anchor-id="settings-to-change-on-day-one">6. Settings to change on day one</h2>
+<p>Open <strong>Tools → Global Options…</strong> (on a Mac, also under <strong>RStudio → Settings…</strong>).</p>
+<section id="dont-save-your-workspace" class="level3">
+<h3 class="anchored" data-anchor-id="dont-save-your-workspace">Don’t save your workspace</h3>
+<p>Go to <strong>General → Basic</strong> and:</p>
+<ul>
+<li><strong>untick</strong> “Restore .RData into workspace at startup”</li>
+<li>set “Save workspace to .RData on exit” to <strong>Never</strong></li>
+</ul>
+<p>Each session then starts clean, and everything you need comes from your saved scripts. This is the same advice as in the RGui post: it makes your work <strong>reproducible</strong>, which is essential in regulated pharma work.</p>
+</section>
+<section id="other-useful-settings" class="level3">
+<h3 class="anchored" data-anchor-id="other-useful-settings">Other useful settings</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Where</th>
+<th>Setting</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Appearance</strong></td>
+<td>Editor theme and font size</td>
+<td>A dark theme such as <em>Tomorrow Night</em> is easier on the eyes for long sessions</td>
+</tr>
+<tr class="even">
+<td><strong>Code → Editing</strong></td>
+<td>Use native pipe operator</td>
+<td>Makes the pipe shortcut insert R’s built-in pipe instead of <code>%&gt;%</code> (needs R 4.1 or later)</td>
+</tr>
+<tr class="odd">
+<td><strong>Code → Display</strong></td>
+<td>Use rainbow parentheses</td>
+<td>Gives each pair of brackets its own colour, which makes nested code easier to read</td>
+</tr>
+<tr class="even">
+<td><strong>Pane Layout</strong></td>
+<td>Choose what goes in each pane</td>
+<td>Move panes and tabs to suit the way you work</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="keyboard-shortcuts-worth-learning" class="level2">
+<h2 class="anchored" data-anchor-id="keyboard-shortcuts-worth-learning">7. Keyboard shortcuts worth learning</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Action</th>
+<th>Windows</th>
+<th>Mac</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Run current line or selection</td>
+<td>Ctrl + Enter</td>
+<td>Cmd + Return</td>
+</tr>
+<tr class="even">
+<td>Run whole script</td>
+<td>Ctrl + Alt + R</td>
+<td>Cmd + Option + R</td>
+</tr>
+<tr class="odd">
+<td>New R script</td>
+<td>Ctrl + Shift + N</td>
+<td>Cmd + Shift + N</td>
+</tr>
+<tr class="even">
+<td>Save</td>
+<td>Ctrl + S</td>
+<td>Cmd + S</td>
+</tr>
+<tr class="odd">
+<td>Insert assignment arrow <code>&lt;-</code></td>
+<td>Alt + -</td>
+<td>Option + -</td>
+</tr>
+<tr class="even">
+<td>Insert pipe</td>
+<td>Ctrl + Shift + M</td>
+<td>Cmd + Shift + M</td>
+</tr>
+<tr class="odd">
+<td>Comment or uncomment lines</td>
+<td>Ctrl + Shift + C</td>
+<td>Cmd + Shift + C</td>
+</tr>
+<tr class="even">
+<td>Reformat selected code</td>
+<td>Ctrl + Shift + A</td>
+<td>Cmd + Shift + A</td>
+</tr>
+<tr class="odd">
+<td>Clear the console</td>
+<td>Ctrl + L</td>
+<td>Ctrl + L</td>
+</tr>
+<tr class="even">
+<td>Move cursor to Source / Console</td>
+<td>Ctrl + 1 / Ctrl + 2</td>
+<td>Ctrl + 1 / Ctrl + 2</td>
+</tr>
+<tr class="odd">
+<td>Help for function under cursor</td>
+<td>F1</td>
+<td>F1</td>
+</tr>
+<tr class="even">
+<td>Show all shortcuts</td>
+<td>Alt + Shift + K</td>
+<td>Option + Shift + K</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="beyond-scripts-quarto-documents" class="level2">
+<h2 class="anchored" data-anchor-id="beyond-scripts-quarto-documents">8. Beyond scripts: Quarto documents</h2>
+<p>RStudio can also create <strong>Quarto documents</strong> (<code>.qmd</code>), which mix text and R code to produce reports in HTML, Word or PDF. Go to <strong>File → New File → Quarto Document…</strong>, write your text and code, and click <strong>Render</strong>.</p>
+<p>This blog is itself written in Quarto documents. Reports like this are a great way to share an analysis with its code and results together. We’ll cover Quarto in a future post.</p>
+</section>
+<section id="rgui-and-rstudio-compared" class="level2">
+<h2 class="anchored" data-anchor-id="rgui-and-rstudio-compared">9. RGui and RStudio compared</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>RGui</th>
+<th>RStudio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Run code</td>
+<td>Console or script window</td>
+<td>Console or Source pane</td>
+</tr>
+<tr class="even">
+<td>Run current line</td>
+<td>Ctrl + R</td>
+<td>Ctrl + Enter</td>
+</tr>
+<tr class="odd">
+<td>See your objects</td>
+<td><code>ls()</code></td>
+<td>Environment tab</td>
+</tr>
+<tr class="even">
+<td>View a data frame</td>
+<td><code>View()</code> in a separate window</td>
+<td>Click its name in Environment</td>
+</tr>
+<tr class="odd">
+<td>Plots</td>
+<td>Separate graphics window</td>
+<td>Plots tab, with history and Export</td>
+</tr>
+<tr class="even">
+<td>Install packages</td>
+<td>Packages menu</td>
+<td>Packages tab, or <code>install.packages()</code></td>
+</tr>
+<tr class="odd">
+<td>Organise work</td>
+<td>Set the working folder by hand</td>
+<td>Projects set it automatically</td>
+</tr>
+<tr class="even">
+<td>Code completion and error checking</td>
+<td>Basic</td>
+<td>Built in</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="try-it-yourself" class="level2">
+<h2 class="anchored" data-anchor-id="try-it-yourself">10. Try it yourself</h2>
+<ol type="1">
+<li>Create a new project called <code>rstudio_practice</code>.</li>
+<li>In the <strong>Files</strong> tab, create a folder called <code>programs</code>.</li>
+<li>Create a new R script and enter:</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1">adsl <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">data.frame</span>(</span>
+<span id="cb3-2">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">USUBJID =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"01-001"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"01-002"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"01-003"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"01-004"</span>),</span>
+<span id="cb3-3">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">TRT01A  =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Placebo"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Drug A"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Placebo"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Drug A"</span>),</span>
+<span id="cb3-4">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">AGE     =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">45</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">62</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">38</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">51</span>)</span>
+<span id="cb3-5">)</span>
+<span id="cb3-6"></span>
+<span id="cb3-7"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">summary</span>(adsl<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>AGE)</span>
+<span id="cb3-8"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">table</span>(adsl<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>TRT01A)</span>
+<span id="cb3-9"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">barplot</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">table</span>(adsl<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>TRT01A), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">main =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Subjects per treatment"</span>)</span></code></pre></div></div>
+<ol start="4" type="1">
+<li>Save it as <code>programs/practice.R</code> and run the whole script.</li>
+<li>Find <code>adsl</code> in the <strong>Environment</strong> tab and click its name to view it.</li>
+<li>Export the bar chart from the <strong>Plots</strong> tab as a PNG file.</li>
+<li>Close RStudio, reopen the project from its <code>.Rproj</code> file, and check that your script reopens.</li>
+</ol>
+</section>
+<section id="summary" class="level2">
+<h2 class="anchored" data-anchor-id="summary">Summary</h2>
+<ul>
+<li>RStudio has four panes: <strong>Source</strong>, <strong>Console</strong>, <strong>Environment</strong> and <strong>Files/Plots/Packages/Help</strong>.</li>
+<li>Use a <strong>project</strong> for each piece of work, so the working folder is always set correctly.</li>
+<li>Write code in <strong>scripts</strong> and run it with <strong>Ctrl + Enter</strong>.</li>
+<li>Turn off saving and restoring <strong>.RData</strong>, so every session starts clean.</li>
+<li>Learn a few shortcuts: <strong>Ctrl + Enter</strong>, <strong>Alt + -</strong>, <strong>Ctrl + Shift + M</strong> and <strong>F1</strong>.</li>
+</ul>
+</section>
+<section id="next-steps" class="level2">
+<h2 class="anchored" data-anchor-id="next-steps">Next steps</h2>
+<p>Now that your workspace is set up, the next post covers the <strong>building blocks of R</strong>: objects, vectors, data types and missing values.</p>
+
+
+</section>
+
+ ]]></description>
+  <category>R Basics</category>
+  <category>Software</category>
+  <category>Setup</category>
+  <guid>https://pharmatechhub.com/blogs/RStudio/rstudio.html</guid>
+  <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+</item>
 <item>
   <title>Getting Started with RGui: R’s Built-in Console</title>
   <dc:creator>Arun Kumar Mahesh</dc:creator>
@@ -848,7 +1443,7 @@ font-style: inherit;">q</span>()</span></code></pre></div></div>
 </section>
 <section id="next-steps" class="level2">
 <h2 class="anchored" data-anchor-id="next-steps">Next steps</h2>
-<p>When you’re comfortable with RGui, move on to <strong>RStudio</strong>, which puts your script, console, data and plots in one window and adds many time-saving features. Everything you learned here works the same way in RStudio.</p>
+<p>When you’re comfortable with RGui, move on to <a href="../../blogs/RStudio/rstudio.html">Getting Started with RStudio</a>, which puts your script, console, data and plots in one window and adds many time-saving features. Everything you learned here works the same way in RStudio.</p>
 
 
 </section>

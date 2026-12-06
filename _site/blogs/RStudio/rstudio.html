@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Arun Kumar Mahesh">
+<meta name="dcterms.date" content="2026-12-06">
+<meta name="description" content="A beginner’s tour of RStudio: the four panes, projects, writing and running scripts, the most useful tabs, settings worth changing on day one, and the keyboard shortcuts that save the most time.">
+
+<title>Getting Started with RStudio – PharmaTechHub</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../images/logo.jpg" rel="icon" type="image/jpeg">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-ea5cf2a5e90c3ae677599e21642e315d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-b348d5b559a602027a1f18095d1d555f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-ea5cf2a5e90c3ae677599e21642e315d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">PharmaTechHub</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../blogs"> 
+<span class="menu-text">Blogs</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About Me</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#opening-rstudio" id="toc-opening-rstudio" class="nav-link active" data-scroll-target="#opening-rstudio">1. Opening RStudio</a></li>
+  <li><a href="#the-four-panes" id="toc-the-four-panes" class="nav-link" data-scroll-target="#the-four-panes">2. The four panes</a>
+  <ul class="collapse">
+  <li><a href="#source-top-left" id="toc-source-top-left" class="nav-link" data-scroll-target="#source-top-left">Source (top left)</a></li>
+  <li><a href="#console-bottom-left" id="toc-console-bottom-left" class="nav-link" data-scroll-target="#console-bottom-left">Console (bottom left)</a></li>
+  <li><a href="#environment-top-right" id="toc-environment-top-right" class="nav-link" data-scroll-target="#environment-top-right">Environment (top right)</a></li>
+  <li><a href="#files-plots-packages-help-and-viewer-bottom-right" id="toc-files-plots-packages-help-and-viewer-bottom-right" class="nav-link" data-scroll-target="#files-plots-packages-help-and-viewer-bottom-right">Files, Plots, Packages, Help and Viewer (bottom right)</a></li>
+  </ul></li>
+  <li><a href="#projects-keep-each-piece-of-work-in-its-own-folder" id="toc-projects-keep-each-piece-of-work-in-its-own-folder" class="nav-link" data-scroll-target="#projects-keep-each-piece-of-work-in-its-own-folder">3. Projects: keep each piece of work in its own folder</a>
+  <ul class="collapse">
+  <li><a href="#create-a-project" id="toc-create-a-project" class="nav-link" data-scroll-target="#create-a-project">Create a project</a></li>
+  </ul></li>
+  <li><a href="#writing-and-running-scripts" id="toc-writing-and-running-scripts" class="nav-link" data-scroll-target="#writing-and-running-scripts">4. Writing and running scripts</a>
+  <ul class="collapse">
+  <li><a href="#create-a-script" id="toc-create-a-script" class="nav-link" data-scroll-target="#create-a-script">Create a script</a></li>
+  <li><a href="#run-code" id="toc-run-code" class="nav-link" data-scroll-target="#run-code">Run code</a></li>
+  <li><a href="#save-the-script" id="toc-save-the-script" class="nav-link" data-scroll-target="#save-the-script">Save the script</a></li>
+  <li><a href="#helpful-editor-features" id="toc-helpful-editor-features" class="nav-link" data-scroll-target="#helpful-editor-features">Helpful editor features</a></li>
+  </ul></li>
+  <li><a href="#importing-data-without-code" id="toc-importing-data-without-code" class="nav-link" data-scroll-target="#importing-data-without-code">5. Importing data without code</a></li>
+  <li><a href="#settings-to-change-on-day-one" id="toc-settings-to-change-on-day-one" class="nav-link" data-scroll-target="#settings-to-change-on-day-one">6. Settings to change on day one</a>
+  <ul class="collapse">
+  <li><a href="#dont-save-your-workspace" id="toc-dont-save-your-workspace" class="nav-link" data-scroll-target="#dont-save-your-workspace">Don’t save your workspace</a></li>
+  <li><a href="#other-useful-settings" id="toc-other-useful-settings" class="nav-link" data-scroll-target="#other-useful-settings">Other useful settings</a></li>
+  </ul></li>
+  <li><a href="#keyboard-shortcuts-worth-learning" id="toc-keyboard-shortcuts-worth-learning" class="nav-link" data-scroll-target="#keyboard-shortcuts-worth-learning">7. Keyboard shortcuts worth learning</a></li>
+  <li><a href="#beyond-scripts-quarto-documents" id="toc-beyond-scripts-quarto-documents" class="nav-link" data-scroll-target="#beyond-scripts-quarto-documents">8. Beyond scripts: Quarto documents</a></li>
+  <li><a href="#rgui-and-rstudio-compared" id="toc-rgui-and-rstudio-compared" class="nav-link" data-scroll-target="#rgui-and-rstudio-compared">9. RGui and RStudio compared</a></li>
+  <li><a href="#try-it-yourself" id="toc-try-it-yourself" class="nav-link" data-scroll-target="#try-it-yourself">10. Try it yourself</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
+  <li><a href="#next-steps" id="toc-next-steps" class="nav-link" data-scroll-target="#next-steps">Next steps</a></li>
+  </ul>
+</nav>
+    <div class="quarto-margin-footer"><div class="margin-footer-item">
+<p><img src="images/logo.jpg" class="img-fluid"></p>
+</div></div></div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Getting Started with RStudio</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">R Basics</div>
+    <div class="quarto-category">Software</div>
+    <div class="quarto-category">Setup</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    A beginner’s tour of RStudio: the four panes, projects, writing and running scripts, the most useful tabs, settings worth changing on day one, and the keyboard shortcuts that save the most time.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Arun Kumar Mahesh </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 6, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>In the <a href="../../blogs/R_program/R.html">RGui post</a> you learned how R itself works: typing code at the prompt, running scripts and installing packages. <strong>RStudio</strong> does all of that too, but puts everything you need in one window and adds many time-saving features. It’s the editor most R programmers use every day, in pharma and elsewhere.</p>
+<p>By the end of this post you’ll be able to:</p>
+<ul>
+<li>find your way around the four panes</li>
+<li>create a project to keep your work organised</li>
+<li>write, run and save scripts</li>
+<li>use the Environment, Files, Plots, Packages and Help tabs</li>
+<li>change the settings that matter on day one</li>
+<li>use the shortcuts that save the most time</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Haven’t installed RStudio yet? Follow <a href="../../blogs/Install/install.html">How to Install R and RStudio on Windows and Mac</a> first. RStudio needs R installed to work.</p>
+</div>
+</div>
+<section id="opening-rstudio" class="level2">
+<h2 class="anchored" data-anchor-id="opening-rstudio">1. Opening RStudio</h2>
+<p>Open <strong>RStudio</strong>, not R. On Windows, find it in the <strong>Start</strong> menu. On a Mac, open it from <strong>Applications</strong>.</p>
+<p>RStudio finds your R installation automatically. The <strong>Console</strong> shows the same R version message you saw in RGui, which confirms R is running inside RStudio.</p>
+</section>
+<section id="the-four-panes" class="level2">
+<h2 class="anchored" data-anchor-id="the-four-panes">2. The four panes</h2>
+<p>RStudio’s window is split into four areas, called <strong>panes</strong>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Left</th>
+<th>Right</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Top</strong></td>
+<td><strong>Source</strong>: your scripts and documents</td>
+<td><strong>Environment</strong>: your data and objects</td>
+</tr>
+<tr class="even">
+<td><strong>Bottom</strong></td>
+<td><strong>Console</strong>: where R runs code</td>
+<td><strong>Files / Plots / Packages / Help / Viewer</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The Source pane only appears once you open or create a file. If you see just three panes, go to <strong>File → New File → R Script</strong>.</p>
+</div>
+</div>
+<section id="source-top-left" class="level3">
+<h3 class="anchored" data-anchor-id="source-top-left">Source (top left)</h3>
+<p>This is where you <strong>write and save code</strong>. Each open file gets its own tab. Besides R scripts (<code>.R</code>), you can open Quarto documents (<code>.qmd</code>), CSV files and many other text files here.</p>
+</section>
+<section id="console-bottom-left" class="level3">
+<h3 class="anchored" data-anchor-id="console-bottom-left">Console (bottom left)</h3>
+<p>This is the <strong>same R console you used in RGui</strong>. Code you run from a script is sent here, and the results appear here. You can also type quick commands directly at the <code>&gt;</code> prompt.</p>
+<p>Next to it are two more tabs:</p>
+<ul>
+<li><strong>Terminal</strong>: a command line for your computer, useful for Git or Quarto commands.</li>
+<li><strong>Background Jobs</strong>: runs long scripts in the background while you keep working.</li>
+</ul>
+</section>
+<section id="environment-top-right" class="level3">
+<h3 class="anchored" data-anchor-id="environment-top-right">Environment (top right)</h3>
+<p>The <strong>Environment</strong> tab lists every object you’ve created in your session: data frames, vectors, functions and so on. For a data frame it shows the number of rows (<em>obs.</em>) and columns (<em>variables</em>).</p>
+<ul>
+<li>Click the <strong>blue arrow</strong> beside a data frame to see its columns.</li>
+<li>Click its <strong>name</strong> to open it in a spreadsheet-style viewer.</li>
+<li>Click the <strong>broom</strong> icon to remove all objects.</li>
+</ul>
+<p>The same pane also has:</p>
+<ul>
+<li><strong>History</strong>: every command you’ve run. Select one and click <strong>To Console</strong> or <strong>To Source</strong> to reuse it.</li>
+<li><strong>Connections</strong>: connect to databases.</li>
+<li><strong>Git</strong>: appears when your project uses Git version control.</li>
+</ul>
+</section>
+<section id="files-plots-packages-help-and-viewer-bottom-right" class="level3">
+<h3 class="anchored" data-anchor-id="files-plots-packages-help-and-viewer-bottom-right">Files, Plots, Packages, Help and Viewer (bottom right)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tab</th>
+<th>What it’s for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Files</strong></td>
+<td>Browse, open, create, rename and delete files and folders in your project</td>
+</tr>
+<tr class="even">
+<td><strong>Plots</strong></td>
+<td>Shows charts you create. Use the arrows to move between plots and <strong>Export</strong> to save one as an image or PDF</td>
+</tr>
+<tr class="odd">
+<td><strong>Packages</strong></td>
+<td>Lists installed packages. Tick a box to load a package, or click <strong>Install</strong> or <strong>Update</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Help</strong></td>
+<td>Shows help pages for functions</td>
+</tr>
+<tr class="odd">
+<td><strong>Viewer</strong></td>
+<td>Shows web content such as interactive tables, HTML reports and Shiny apps</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="projects-keep-each-piece-of-work-in-its-own-folder" class="level2">
+<h2 class="anchored" data-anchor-id="projects-keep-each-piece-of-work-in-its-own-folder">3. Projects: keep each piece of work in its own folder</h2>
+<p>An <strong>RStudio project</strong> is a folder that holds everything for one piece of work: scripts, data and outputs. Projects are the single most useful habit to build early.</p>
+<p>When you open a project, RStudio:</p>
+<ul>
+<li>sets the <strong>working directory</strong> to the project folder, so you never need <code>setwd()</code></li>
+<li>reopens the scripts you had open last time</li>
+<li>keeps each project’s history separate</li>
+</ul>
+<section id="create-a-project" class="level3">
+<h3 class="anchored" data-anchor-id="create-a-project">Create a project</h3>
+<ol type="1">
+<li>Go to <strong>File → New Project…</strong></li>
+<li>Choose <strong>New Directory → New Project</strong>.</li>
+<li>Enter a folder name, for example <code>my_first_project</code>, and choose where to save it.</li>
+<li>Click <strong>Create Project</strong>.</li>
+</ol>
+<p>RStudio creates the folder and a file ending in <code>.Rproj</code>. To reopen the project later, double-click the <code>.Rproj</code> file, or use <strong>File → Recent Projects</strong>. The current project’s name is shown in the top-right corner of RStudio.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>A simple project layout
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Inside your project folder, create subfolders such as <code>data</code>, <code>programs</code> and <code>output</code>. Then refer to files with <strong>relative paths</strong>, such as <code>read.csv("data/adsl.csv")</code>. Your code will then work on any computer, as long as the project folder is copied as a whole.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="writing-and-running-scripts" class="level2">
+<h2 class="anchored" data-anchor-id="writing-and-running-scripts">4. Writing and running scripts</h2>
+<section id="create-a-script" class="level3">
+<h3 class="anchored" data-anchor-id="create-a-script">Create a script</h3>
+<p>Go to <strong>File → New File → R Script</strong> (or press <strong>Ctrl + Shift + N</strong>). Type:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># My first RStudio script</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>ages <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">45</span>, <span class="dv">62</span>, <span class="dv">38</span>, <span class="dv">51</span>, <span class="dv">70</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(ages)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(ages)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(ages, <span class="at">main =</span> <span class="st">"Age distribution"</span>, <span class="at">xlab =</span> <span class="st">"Age (years)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="run-code" class="level3">
+<h3 class="anchored" data-anchor-id="run-code">Run code</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>To run…</th>
+<th>Windows</th>
+<th>Mac</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The current line, or the lines you’ve selected</td>
+<td><strong>Ctrl + Enter</strong></td>
+<td><strong>Cmd + Return</strong></td>
+</tr>
+<tr class="even">
+<td>The whole script</td>
+<td><strong>Ctrl + Alt + R</strong></td>
+<td><strong>Cmd + Option + R</strong></td>
+</tr>
+<tr class="odd">
+<td>The whole script, using the <strong>Source</strong> button</td>
+<td><strong>Ctrl + Shift + S</strong></td>
+<td><strong>Cmd + Shift + S</strong></td>
+</tr>
+</tbody>
+</table>
+<p>You can also click the <strong>Run</strong> button at the top of the Source pane.</p>
+<p>After running the script above, you’ll see the results in the <strong>Console</strong>, <code>ages</code> listed in the <strong>Environment</strong> tab, and a histogram in the <strong>Plots</strong> tab: all four panes working together.</p>
+</section>
+<section id="save-the-script" class="level3">
+<h3 class="anchored" data-anchor-id="save-the-script">Save the script</h3>
+<p>Press <strong>Ctrl + S</strong> (<strong>Cmd + S</strong> on a Mac) and give it a name, for example <code>first_script.R</code>. An unsaved script shows its name in <strong>red</strong> with an asterisk in the tab.</p>
+</section>
+<section id="helpful-editor-features" class="level3">
+<h3 class="anchored" data-anchor-id="helpful-editor-features">Helpful editor features</h3>
+<ul>
+<li><strong>Code completion</strong>: start typing a function or object name and press <strong>Tab</strong> to see suggestions. Inside a function’s brackets, <strong>Tab</strong> lists its arguments.</li>
+<li><strong>Instant help</strong>: put your cursor on a function name and press <strong>F1</strong> to open its help page.</li>
+<li><strong>Bracket matching</strong>: RStudio adds closing brackets and quotes for you, and highlights matching pairs.</li>
+<li><strong>Error markers</strong>: a red cross in the margin warns you about a syntax error before you run the code.</li>
+<li><strong>Section headings</strong>: a comment ending in four dashes, such as <code># Load data ----</code>, creates a section you can jump to from the outline (the <strong>≡</strong> button at the top right of the Source pane).</li>
+</ul>
+</section>
+</section>
+<section id="importing-data-without-code" class="level2">
+<h2 class="anchored" data-anchor-id="importing-data-without-code">5. Importing data without code</h2>
+<p>The <strong>Environment</strong> tab has an <strong>Import Dataset</strong> button. It can read:</p>
+<ul>
+<li><strong>From Text (base)</strong> or <strong>From Text (readr)</strong>: CSV and other text files</li>
+<li><strong>From Excel</strong>: <code>.xls</code> and <code>.xlsx</code> files</li>
+<li><strong>From SAS</strong>, <strong>From SPSS</strong> and <strong>From Stata</strong>: statistical software files</li>
+</ul>
+<p>A preview window lets you check the data and the column types. The <strong>Code Preview</strong> box at the bottom shows the R code that does the import. <strong>Copy it into your script</strong>, so the import is saved and can be rerun.</p>
+<p>For example, importing a SAS dataset generates code like this:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(haven)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>adsl <span class="ot">&lt;-</span> <span class="fu">read_sas</span>(<span class="st">"data/adsl.sas7bdat"</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">View</span>(adsl)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="settings-to-change-on-day-one" class="level2">
+<h2 class="anchored" data-anchor-id="settings-to-change-on-day-one">6. Settings to change on day one</h2>
+<p>Open <strong>Tools → Global Options…</strong> (on a Mac, also under <strong>RStudio → Settings…</strong>).</p>
+<section id="dont-save-your-workspace" class="level3">
+<h3 class="anchored" data-anchor-id="dont-save-your-workspace">Don’t save your workspace</h3>
+<p>Go to <strong>General → Basic</strong> and:</p>
+<ul>
+<li><strong>untick</strong> “Restore .RData into workspace at startup”</li>
+<li>set “Save workspace to .RData on exit” to <strong>Never</strong></li>
+</ul>
+<p>Each session then starts clean, and everything you need comes from your saved scripts. This is the same advice as in the RGui post: it makes your work <strong>reproducible</strong>, which is essential in regulated pharma work.</p>
+</section>
+<section id="other-useful-settings" class="level3">
+<h3 class="anchored" data-anchor-id="other-useful-settings">Other useful settings</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Where</th>
+<th>Setting</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Appearance</strong></td>
+<td>Editor theme and font size</td>
+<td>A dark theme such as <em>Tomorrow Night</em> is easier on the eyes for long sessions</td>
+</tr>
+<tr class="even">
+<td><strong>Code → Editing</strong></td>
+<td>Use native pipe operator</td>
+<td>Makes the pipe shortcut insert R’s built-in pipe instead of <code>%&gt;%</code> (needs R 4.1 or later)</td>
+</tr>
+<tr class="odd">
+<td><strong>Code → Display</strong></td>
+<td>Use rainbow parentheses</td>
+<td>Gives each pair of brackets its own colour, which makes nested code easier to read</td>
+</tr>
+<tr class="even">
+<td><strong>Pane Layout</strong></td>
+<td>Choose what goes in each pane</td>
+<td>Move panes and tabs to suit the way you work</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="keyboard-shortcuts-worth-learning" class="level2">
+<h2 class="anchored" data-anchor-id="keyboard-shortcuts-worth-learning">7. Keyboard shortcuts worth learning</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Action</th>
+<th>Windows</th>
+<th>Mac</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Run current line or selection</td>
+<td>Ctrl + Enter</td>
+<td>Cmd + Return</td>
+</tr>
+<tr class="even">
+<td>Run whole script</td>
+<td>Ctrl + Alt + R</td>
+<td>Cmd + Option + R</td>
+</tr>
+<tr class="odd">
+<td>New R script</td>
+<td>Ctrl + Shift + N</td>
+<td>Cmd + Shift + N</td>
+</tr>
+<tr class="even">
+<td>Save</td>
+<td>Ctrl + S</td>
+<td>Cmd + S</td>
+</tr>
+<tr class="odd">
+<td>Insert assignment arrow <code>&lt;-</code></td>
+<td>Alt + -</td>
+<td>Option + -</td>
+</tr>
+<tr class="even">
+<td>Insert pipe</td>
+<td>Ctrl + Shift + M</td>
+<td>Cmd + Shift + M</td>
+</tr>
+<tr class="odd">
+<td>Comment or uncomment lines</td>
+<td>Ctrl + Shift + C</td>
+<td>Cmd + Shift + C</td>
+</tr>
+<tr class="even">
+<td>Reformat selected code</td>
+<td>Ctrl + Shift + A</td>
+<td>Cmd + Shift + A</td>
+</tr>
+<tr class="odd">
+<td>Clear the console</td>
+<td>Ctrl + L</td>
+<td>Ctrl + L</td>
+</tr>
+<tr class="even">
+<td>Move cursor to Source / Console</td>
+<td>Ctrl + 1 / Ctrl + 2</td>
+<td>Ctrl + 1 / Ctrl + 2</td>
+</tr>
+<tr class="odd">
+<td>Help for function under cursor</td>
+<td>F1</td>
+<td>F1</td>
+</tr>
+<tr class="even">
+<td>Show all shortcuts</td>
+<td>Alt + Shift + K</td>
+<td>Option + Shift + K</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="beyond-scripts-quarto-documents" class="level2">
+<h2 class="anchored" data-anchor-id="beyond-scripts-quarto-documents">8. Beyond scripts: Quarto documents</h2>
+<p>RStudio can also create <strong>Quarto documents</strong> (<code>.qmd</code>), which mix text and R code to produce reports in HTML, Word or PDF. Go to <strong>File → New File → Quarto Document…</strong>, write your text and code, and click <strong>Render</strong>.</p>
+<p>This blog is itself written in Quarto documents. Reports like this are a great way to share an analysis with its code and results together. We’ll cover Quarto in a future post.</p>
+</section>
+<section id="rgui-and-rstudio-compared" class="level2">
+<h2 class="anchored" data-anchor-id="rgui-and-rstudio-compared">9. RGui and RStudio compared</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>RGui</th>
+<th>RStudio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Run code</td>
+<td>Console or script window</td>
+<td>Console or Source pane</td>
+</tr>
+<tr class="even">
+<td>Run current line</td>
+<td>Ctrl + R</td>
+<td>Ctrl + Enter</td>
+</tr>
+<tr class="odd">
+<td>See your objects</td>
+<td><code>ls()</code></td>
+<td>Environment tab</td>
+</tr>
+<tr class="even">
+<td>View a data frame</td>
+<td><code>View()</code> in a separate window</td>
+<td>Click its name in Environment</td>
+</tr>
+<tr class="odd">
+<td>Plots</td>
+<td>Separate graphics window</td>
+<td>Plots tab, with history and Export</td>
+</tr>
+<tr class="even">
+<td>Install packages</td>
+<td>Packages menu</td>
+<td>Packages tab, or <code>install.packages()</code></td>
+</tr>
+<tr class="odd">
+<td>Organise work</td>
+<td>Set the working folder by hand</td>
+<td>Projects set it automatically</td>
+</tr>
+<tr class="even">
+<td>Code completion and error checking</td>
+<td>Basic</td>
+<td>Built in</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="try-it-yourself" class="level2">
+<h2 class="anchored" data-anchor-id="try-it-yourself">10. Try it yourself</h2>
+<ol type="1">
+<li>Create a new project called <code>rstudio_practice</code>.</li>
+<li>In the <strong>Files</strong> tab, create a folder called <code>programs</code>.</li>
+<li>Create a new R script and enter:</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>adsl <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">USUBJID =</span> <span class="fu">c</span>(<span class="st">"01-001"</span>, <span class="st">"01-002"</span>, <span class="st">"01-003"</span>, <span class="st">"01-004"</span>),</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">TRT01A  =</span> <span class="fu">c</span>(<span class="st">"Placebo"</span>, <span class="st">"Drug A"</span>, <span class="st">"Placebo"</span>, <span class="st">"Drug A"</span>),</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">AGE     =</span> <span class="fu">c</span>(<span class="dv">45</span>, <span class="dv">62</span>, <span class="dv">38</span>, <span class="dv">51</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(adsl<span class="sc">$</span>AGE)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(adsl<span class="sc">$</span>TRT01A)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(<span class="fu">table</span>(adsl<span class="sc">$</span>TRT01A), <span class="at">main =</span> <span class="st">"Subjects per treatment"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ol start="4" type="1">
+<li>Save it as <code>programs/practice.R</code> and run the whole script.</li>
+<li>Find <code>adsl</code> in the <strong>Environment</strong> tab and click its name to view it.</li>
+<li>Export the bar chart from the <strong>Plots</strong> tab as a PNG file.</li>
+<li>Close RStudio, reopen the project from its <code>.Rproj</code> file, and check that your script reopens.</li>
+</ol>
+</section>
+<section id="summary" class="level2">
+<h2 class="anchored" data-anchor-id="summary">Summary</h2>
+<ul>
+<li>RStudio has four panes: <strong>Source</strong>, <strong>Console</strong>, <strong>Environment</strong> and <strong>Files/Plots/Packages/Help</strong>.</li>
+<li>Use a <strong>project</strong> for each piece of work, so the working folder is always set correctly.</li>
+<li>Write code in <strong>scripts</strong> and run it with <strong>Ctrl + Enter</strong>.</li>
+<li>Turn off saving and restoring <strong>.RData</strong>, so every session starts clean.</li>
+<li>Learn a few shortcuts: <strong>Ctrl + Enter</strong>, <strong>Alt + -</strong>, <strong>Ctrl + Shift + M</strong> and <strong>F1</strong>.</li>
+</ul>
+</section>
+<section id="next-steps" class="level2">
+<h2 class="anchored" data-anchor-id="next-steps">Next steps</h2>
+<p>Now that your workspace is set up, the next post covers the <strong>building blocks of R</strong>: objects, vectors, data types and missing values.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/pharmatechhub\.com");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

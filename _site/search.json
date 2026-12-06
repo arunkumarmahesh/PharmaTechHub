@@ -77,74 +77,95 @@
     "text": "References\n\nR Project: What is R? https://www.r-project.org/about.html\nIhaka R., Gentleman R. (1996). R: A Language for Data Analysis and Graphics. Journal of Computational and Graphical Statistics, 5(3), 299–314.\nCRAN: https://cran.r-project.org\npharmaverse: https://pharmaverse.org\nR Consortium R Submissions Working Group: https://rconsortium.github.io/submissions-wg/"
   },
   {
-    "objectID": "blogs/Install/install.html",
-    "href": "blogs/Install/install.html",
-    "title": "How to Install R and RStudio on Windows and Mac",
+    "objectID": "blogs/RStudio/rstudio.html",
+    "href": "blogs/RStudio/rstudio.html",
+    "title": "Getting Started with RStudio",
     "section": "",
-    "text": "R and RStudio are two separate programs, and you need both:\n\nR is the language itself. It does all the calculations.\nRStudio is the editor you write R code in. It gives you a script window, a console, a list of your data objects and a plot window in one place.\n\nRStudio does not include R, so always install R first, then RStudio. Both are free.\n\n\n\n\n\n\nNote\n\n\n\nRStudio is made by Posit (the company changed its name from RStudio to Posit in 2022). The software is still called RStudio, but you download it from posit.co.\n\n\n\n\n\n\n\n\nTipCan’t install software on your work laptop?\n\n\n\nPosit Cloud (posit.cloud) runs RStudio in your web browser with nothing to install. The free plan is enough for working through tutorials."
+    "text": "In the RGui post you learned how R itself works: typing code at the prompt, running scripts and installing packages. RStudio does all of that too, but puts everything you need in one window and adds many time-saving features. It’s the editor most R programmers use every day, in pharma and elsewhere.\nBy the end of this post you’ll be able to:"
   },
   {
-    "objectID": "blogs/Install/install.html#before-you-start",
-    "href": "blogs/Install/install.html#before-you-start",
-    "title": "How to Install R and RStudio on Windows and Mac",
-    "section": "",
-    "text": "R and RStudio are two separate programs, and you need both:\n\nR is the language itself. It does all the calculations.\nRStudio is the editor you write R code in. It gives you a script window, a console, a list of your data objects and a plot window in one place.\n\nRStudio does not include R, so always install R first, then RStudio. Both are free.\n\n\n\n\n\n\nNote\n\n\n\nRStudio is made by Posit (the company changed its name from RStudio to Posit in 2022). The software is still called RStudio, but you download it from posit.co.\n\n\n\n\n\n\n\n\nTipCan’t install software on your work laptop?\n\n\n\nPosit Cloud (posit.cloud) runs RStudio in your web browser with nothing to install. The free plan is enough for working through tutorials."
+    "objectID": "blogs/RStudio/rstudio.html#opening-rstudio",
+    "href": "blogs/RStudio/rstudio.html#opening-rstudio",
+    "title": "Getting Started with RStudio",
+    "section": "1. Opening RStudio",
+    "text": "1. Opening RStudio\nOpen RStudio, not R. On Windows, find it in the Start menu. On a Mac, open it from Applications.\nRStudio finds your R installation automatically. The Console shows the same R version message you saw in RGui, which confirms R is running inside RStudio."
   },
   {
-    "objectID": "blogs/Install/install.html#windows",
-    "href": "blogs/Install/install.html#windows",
-    "title": "How to Install R and RStudio on Windows and Mac",
-    "section": "Windows",
-    "text": "Windows\n\nStep 1: Download R\n\nGo to the CRAN website: https://cran.r-project.org\nClick Download R for Windows.\nClick base (CRAN describes this as the option to use if you are installing R for the first time).\nClick Download R x.y.z for Windows. The page always shows the latest version.\n\n\n\nStep 2: Install R\n\nOpen the downloaded .exe file.\nChoose your installation language.\nKeep the default options unless you have a specific reason to change them, then click Finish.\n\n\n\n\n\n\n\nNote\n\n\n\nYou don’t need administrator rights. Without them, R installs into your own user folder.\n\n\n\n\nStep 3 (optional): Install Rtools\nMost packages install from ready-made Windows versions and don’t need this step. A few packages, and packages installed from GitHub, need to be built from source code, and that needs Rtools.\n\nGo to https://cran.r-project.org/bin/windows/Rtools/\nDownload the Rtools version that matches your R version (for example, Rtools 4.5 for R 4.5.x).\nRun the installer with the default options.\n\n\n\nStep 4: Download and install RStudio\n\nGo to https://posit.co/download/rstudio-desktop/\nDownload RStudio Desktop for Windows. Check that your version of Windows is supported on that page.\nOpen the downloaded .exe file and keep the default options."
+    "objectID": "blogs/RStudio/rstudio.html#the-four-panes",
+    "href": "blogs/RStudio/rstudio.html#the-four-panes",
+    "title": "Getting Started with RStudio",
+    "section": "2. The four panes",
+    "text": "2. The four panes\nRStudio’s window is split into four areas, called panes:\n\n\n\n\n\n\n\n\n\nLeft\nRight\n\n\n\n\nTop\nSource: your scripts and documents\nEnvironment: your data and objects\n\n\nBottom\nConsole: where R runs code\nFiles / Plots / Packages / Help / Viewer\n\n\n\n\n\n\n\n\n\nTip\n\n\n\nThe Source pane only appears once you open or create a file. If you see just three panes, go to File → New File → R Script.\n\n\n\nSource (top left)\nThis is where you write and save code. Each open file gets its own tab. Besides R scripts (.R), you can open Quarto documents (.qmd), CSV files and many other text files here.\n\n\nConsole (bottom left)\nThis is the same R console you used in RGui. Code you run from a script is sent here, and the results appear here. You can also type quick commands directly at the &gt; prompt.\nNext to it are two more tabs:\n\nTerminal: a command line for your computer, useful for Git or Quarto commands.\nBackground Jobs: runs long scripts in the background while you keep working.\n\n\n\nEnvironment (top right)\nThe Environment tab lists every object you’ve created in your session: data frames, vectors, functions and so on. For a data frame it shows the number of rows (obs.) and columns (variables).\n\nClick the blue arrow beside a data frame to see its columns.\nClick its name to open it in a spreadsheet-style viewer.\nClick the broom icon to remove all objects.\n\nThe same pane also has:\n\nHistory: every command you’ve run. Select one and click To Console or To Source to reuse it.\nConnections: connect to databases.\nGit: appears when your project uses Git version control.\n\n\n\nFiles, Plots, Packages, Help and Viewer (bottom right)\n\n\n\n\n\n\n\nTab\nWhat it’s for\n\n\n\n\nFiles\nBrowse, open, create, rename and delete files and folders in your project\n\n\nPlots\nShows charts you create. Use the arrows to move between plots and Export to save one as an image or PDF\n\n\nPackages\nLists installed packages. Tick a box to load a package, or click Install or Update\n\n\nHelp\nShows help pages for functions\n\n\nViewer\nShows web content such as interactive tables, HTML reports and Shiny apps"
   },
   {
-    "objectID": "blogs/Install/install.html#macos",
-    "href": "blogs/Install/install.html#macos",
-    "title": "How to Install R and RStudio on Windows and Mac",
-    "section": "macOS",
-    "text": "macOS\n\nStep 1: Check which type of Mac you have\nClick the Apple menu → About This Mac:\n\nChip: Apple M1, M2, M3… means you have an Apple silicon Mac. You need the arm64 installer.\nProcessor: Intel… means you have an Intel Mac. You need the x86_64 installer.\n\n\n\nStep 2: Download and install R\n\nGo to https://cran.r-project.org and click Download R for macOS.\nDownload the .pkg file that matches your Mac: R-x.y.z-arm64.pkg (Apple silicon) or R-x.y.z-x86_64.pkg (Intel).\nOpen the .pkg file and follow the prompts. Click Continue, then Install, and enter your Mac password when asked.\n\n\n\nStep 3 (optional): Install developer tools\nLike Rtools on Windows, this is only needed for packages that must be built from source code. Most users can skip it.\nOpen Terminal and run:\nxcode-select --install\nFollow the on-screen instructions. Some packages also need XQuartz (graphics) or GNU Fortran. The CRAN macOS page links to both if you need them.\n\n\nStep 4: Download and install RStudio\n\nGo to https://posit.co/download/rstudio-desktop/ and download RStudio Desktop for macOS (.dmg file). Check that your macOS version is supported on that page.\nOpen the .dmg file and drag the RStudio icon into the Applications folder.\nOpen RStudio from Applications. The first time, macOS may ask you to confirm that you want to open an app downloaded from the internet."
+    "objectID": "blogs/RStudio/rstudio.html#projects-keep-each-piece-of-work-in-its-own-folder",
+    "href": "blogs/RStudio/rstudio.html#projects-keep-each-piece-of-work-in-its-own-folder",
+    "title": "Getting Started with RStudio",
+    "section": "3. Projects: keep each piece of work in its own folder",
+    "text": "3. Projects: keep each piece of work in its own folder\nAn RStudio project is a folder that holds everything for one piece of work: scripts, data and outputs. Projects are the single most useful habit to build early.\nWhen you open a project, RStudio:\n\nsets the working directory to the project folder, so you never need setwd()\nreopens the scripts you had open last time\nkeeps each project’s history separate\n\n\nCreate a project\n\nGo to File → New Project…\nChoose New Directory → New Project.\nEnter a folder name, for example my_first_project, and choose where to save it.\nClick Create Project.\n\nRStudio creates the folder and a file ending in .Rproj. To reopen the project later, double-click the .Rproj file, or use File → Recent Projects. The current project’s name is shown in the top-right corner of RStudio.\n\n\n\n\n\n\nTipA simple project layout\n\n\n\nInside your project folder, create subfolders such as data, programs and output. Then refer to files with relative paths, such as read.csv(\"data/adsl.csv\"). Your code will then work on any computer, as long as the project folder is copied as a whole."
   },
   {
-    "objectID": "blogs/Install/install.html#linux-quick-note",
-    "href": "blogs/Install/install.html#linux-quick-note",
-    "title": "How to Install R and RStudio on Windows and Mac",
-    "section": "Linux (quick note)",
-    "text": "Linux (quick note)\nOn Ubuntu, R is installed from the CRAN software repository using apt. Follow the copy-and-paste commands on https://cran.r-project.org/bin/linux/ubuntu/, then download the RStudio .deb file from the Posit download page."
+    "objectID": "blogs/RStudio/rstudio.html#writing-and-running-scripts",
+    "href": "blogs/RStudio/rstudio.html#writing-and-running-scripts",
+    "title": "Getting Started with RStudio",
+    "section": "4. Writing and running scripts",
+    "text": "4. Writing and running scripts\n\nCreate a script\nGo to File → New File → R Script (or press Ctrl + Shift + N). Type:\n# My first RStudio script\nages &lt;- c(45, 62, 38, 51, 70)\nmean(ages)\nsummary(ages)\nhist(ages, main = \"Age distribution\", xlab = \"Age (years)\")\n\n\nRun code\n\n\n\n\n\n\n\n\nTo run…\nWindows\nMac\n\n\n\n\nThe current line, or the lines you’ve selected\nCtrl + Enter\nCmd + Return\n\n\nThe whole script\nCtrl + Alt + R\nCmd + Option + R\n\n\nThe whole script, using the Source button\nCtrl + Shift + S\nCmd + Shift + S\n\n\n\nYou can also click the Run button at the top of the Source pane.\nAfter running the script above, you’ll see the results in the Console, ages listed in the Environment tab, and a histogram in the Plots tab: all four panes working together.\n\n\nSave the script\nPress Ctrl + S (Cmd + S on a Mac) and give it a name, for example first_script.R. An unsaved script shows its name in red with an asterisk in the tab.\n\n\nHelpful editor features\n\nCode completion: start typing a function or object name and press Tab to see suggestions. Inside a function’s brackets, Tab lists its arguments.\nInstant help: put your cursor on a function name and press F1 to open its help page.\nBracket matching: RStudio adds closing brackets and quotes for you, and highlights matching pairs.\nError markers: a red cross in the margin warns you about a syntax error before you run the code.\nSection headings: a comment ending in four dashes, such as # Load data ----, creates a section you can jump to from the outline (the ≡ button at the top right of the Source pane)."
   },
   {
-    "objectID": "blogs/Install/install.html#check-that-everything-works",
-    "href": "blogs/Install/install.html#check-that-everything-works",
-    "title": "How to Install R and RStudio on Windows and Mac",
-    "section": "Check that everything works",
-    "text": "Check that everything works\nOpen RStudio (not R). Click in the Console pane, type the following and press Enter:\n2 + 2\nR.version.string\nYou should see:\n[1] 4\n[1] \"R version x.y.z (...)\"\nIf you see this, R and RStudio are installed and working together.\n\n\n\n\n\n\nWarning“R not found” message?\n\n\n\nIf RStudio says it can’t find R, R either didn’t install or was installed after RStudio was opened. Reinstall R, then restart RStudio."
+    "objectID": "blogs/RStudio/rstudio.html#importing-data-without-code",
+    "href": "blogs/RStudio/rstudio.html#importing-data-without-code",
+    "title": "Getting Started with RStudio",
+    "section": "5. Importing data without code",
+    "text": "5. Importing data without code\nThe Environment tab has an Import Dataset button. It can read:\n\nFrom Text (base) or From Text (readr): CSV and other text files\nFrom Excel: .xls and .xlsx files\nFrom SAS, From SPSS and From Stata: statistical software files\n\nA preview window lets you check the data and the column types. The Code Preview box at the bottom shows the R code that does the import. Copy it into your script, so the import is saved and can be rerun.\nFor example, importing a SAS dataset generates code like this:\nlibrary(haven)\nadsl &lt;- read_sas(\"data/adsl.sas7bdat\")\nView(adsl)"
   },
   {
-    "objectID": "blogs/Install/install.html#tips",
-    "href": "blogs/Install/install.html#tips",
-    "title": "How to Install R and RStudio on Windows and Mac",
-    "section": "Tips",
-    "text": "Tips\n\nKeep your computer’s operating system up to date to avoid compatibility problems.\nUpdate R about once a year. A new R version (x.y.0) comes out each spring. After moving to a new x.y version, you need to reinstall your packages.\nPackage dependencies: some packages need extra system libraries. R normally tells you what’s missing when you install the package.\n\n\n\n\n\n\n\nImportantWorking in pharma? Don’t always upgrade to the latest version\n\n\n\nIn regulated work (for example, clinical trial analysis), teams usually work in a validated environment with fixed versions of R and its packages, so results can be reproduced exactly. Don’t upgrade R or packages on a project without checking your company’s process. For your own projects, the renv package records the exact package versions a project uses so you can rebuild the same setup later."
+    "objectID": "blogs/RStudio/rstudio.html#settings-to-change-on-day-one",
+    "href": "blogs/RStudio/rstudio.html#settings-to-change-on-day-one",
+    "title": "Getting Started with RStudio",
+    "section": "6. Settings to change on day one",
+    "text": "6. Settings to change on day one\nOpen Tools → Global Options… (on a Mac, also under RStudio → Settings…).\n\nDon’t save your workspace\nGo to General → Basic and:\n\nuntick “Restore .RData into workspace at startup”\nset “Save workspace to .RData on exit” to Never\n\nEach session then starts clean, and everything you need comes from your saved scripts. This is the same advice as in the RGui post: it makes your work reproducible, which is essential in regulated pharma work.\n\n\nOther useful settings\n\n\n\n\n\n\n\n\nWhere\nSetting\nWhy\n\n\n\n\nAppearance\nEditor theme and font size\nA dark theme such as Tomorrow Night is easier on the eyes for long sessions\n\n\nCode → Editing\nUse native pipe operator\nMakes the pipe shortcut insert R’s built-in pipe instead of %&gt;% (needs R 4.1 or later)\n\n\nCode → Display\nUse rainbow parentheses\nGives each pair of brackets its own colour, which makes nested code easier to read\n\n\nPane Layout\nChoose what goes in each pane\nMove panes and tabs to suit the way you work"
   },
   {
-    "objectID": "blogs/Install/install.html#next-steps",
-    "href": "blogs/Install/install.html#next-steps",
-    "title": "How to Install R and RStudio on Windows and Mac",
+    "objectID": "blogs/RStudio/rstudio.html#keyboard-shortcuts-worth-learning",
+    "href": "blogs/RStudio/rstudio.html#keyboard-shortcuts-worth-learning",
+    "title": "Getting Started with RStudio",
+    "section": "7. Keyboard shortcuts worth learning",
+    "text": "7. Keyboard shortcuts worth learning\n\n\n\n\n\n\n\n\nAction\nWindows\nMac\n\n\n\n\nRun current line or selection\nCtrl + Enter\nCmd + Return\n\n\nRun whole script\nCtrl + Alt + R\nCmd + Option + R\n\n\nNew R script\nCtrl + Shift + N\nCmd + Shift + N\n\n\nSave\nCtrl + S\nCmd + S\n\n\nInsert assignment arrow &lt;-\nAlt + -\nOption + -\n\n\nInsert pipe\nCtrl + Shift + M\nCmd + Shift + M\n\n\nComment or uncomment lines\nCtrl + Shift + C\nCmd + Shift + C\n\n\nReformat selected code\nCtrl + Shift + A\nCmd + Shift + A\n\n\nClear the console\nCtrl + L\nCtrl + L\n\n\nMove cursor to Source / Console\nCtrl + 1 / Ctrl + 2\nCtrl + 1 / Ctrl + 2\n\n\nHelp for function under cursor\nF1\nF1\n\n\nShow all shortcuts\nAlt + Shift + K\nOption + Shift + K"
+  },
+  {
+    "objectID": "blogs/RStudio/rstudio.html#beyond-scripts-quarto-documents",
+    "href": "blogs/RStudio/rstudio.html#beyond-scripts-quarto-documents",
+    "title": "Getting Started with RStudio",
+    "section": "8. Beyond scripts: Quarto documents",
+    "text": "8. Beyond scripts: Quarto documents\nRStudio can also create Quarto documents (.qmd), which mix text and R code to produce reports in HTML, Word or PDF. Go to File → New File → Quarto Document…, write your text and code, and click Render.\nThis blog is itself written in Quarto documents. Reports like this are a great way to share an analysis with its code and results together. We’ll cover Quarto in a future post."
+  },
+  {
+    "objectID": "blogs/RStudio/rstudio.html#rgui-and-rstudio-compared",
+    "href": "blogs/RStudio/rstudio.html#rgui-and-rstudio-compared",
+    "title": "Getting Started with RStudio",
+    "section": "9. RGui and RStudio compared",
+    "text": "9. RGui and RStudio compared\n\n\n\n\n\n\n\n\nTask\nRGui\nRStudio\n\n\n\n\nRun code\nConsole or script window\nConsole or Source pane\n\n\nRun current line\nCtrl + R\nCtrl + Enter\n\n\nSee your objects\nls()\nEnvironment tab\n\n\nView a data frame\nView() in a separate window\nClick its name in Environment\n\n\nPlots\nSeparate graphics window\nPlots tab, with history and Export\n\n\nInstall packages\nPackages menu\nPackages tab, or install.packages()\n\n\nOrganise work\nSet the working folder by hand\nProjects set it automatically\n\n\nCode completion and error checking\nBasic\nBuilt in"
+  },
+  {
+    "objectID": "blogs/RStudio/rstudio.html#try-it-yourself",
+    "href": "blogs/RStudio/rstudio.html#try-it-yourself",
+    "title": "Getting Started with RStudio",
+    "section": "10. Try it yourself",
+    "text": "10. Try it yourself\n\nCreate a new project called rstudio_practice.\nIn the Files tab, create a folder called programs.\nCreate a new R script and enter:\n\nadsl &lt;- data.frame(\n  USUBJID = c(\"01-001\", \"01-002\", \"01-003\", \"01-004\"),\n  TRT01A  = c(\"Placebo\", \"Drug A\", \"Placebo\", \"Drug A\"),\n  AGE     = c(45, 62, 38, 51)\n)\n\nsummary(adsl$AGE)\ntable(adsl$TRT01A)\nbarplot(table(adsl$TRT01A), main = \"Subjects per treatment\")\n\nSave it as programs/practice.R and run the whole script.\nFind adsl in the Environment tab and click its name to view it.\nExport the bar chart from the Plots tab as a PNG file.\nClose RStudio, reopen the project from its .Rproj file, and check that your script reopens."
+  },
+  {
+    "objectID": "blogs/RStudio/rstudio.html#summary",
+    "href": "blogs/RStudio/rstudio.html#summary",
+    "title": "Getting Started with RStudio",
+    "section": "Summary",
+    "text": "Summary\n\nRStudio has four panes: Source, Console, Environment and Files/Plots/Packages/Help.\nUse a project for each piece of work, so the working folder is always set correctly.\nWrite code in scripts and run it with Ctrl + Enter.\nTurn off saving and restoring .RData, so every session starts clean.\nLearn a few shortcuts: Ctrl + Enter, Alt + -, Ctrl + Shift + M and F1."
+  },
+  {
+    "objectID": "blogs/RStudio/rstudio.html#next-steps",
+    "href": "blogs/RStudio/rstudio.html#next-steps",
+    "title": "Getting Started with RStudio",
     "section": "Next steps",
-    "text": "Next steps\nNow that R and RStudio are installed, read Getting Started with RGui: R’s Built-in Console to write your first R code."
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "PharmaTechHub",
-    "section": "",
-    "text": "Welcome to [PharmaTechHub], a space dedicated to Science and Technology Whether you’re just starting your journey in entry-level, mid-level, or an experienced-level and looking for new insights, this website is designed to provide you with easy-to-follow tutorials and real-world examples to help you guide and improve your programming skills.\nHere, you’ll find:\n\nStep-by-step tutorials for beginners, intermediates and advanced users alike, covering everything from data manipulation and visualization to machine learning and statistical analysis.\nIn-depth guides from base to advanced programming skills along with some of the popular languages like SAS, R, Python and more…. with hands-on examples that you can apply in your day to day life.\nTips and tricks to help you solve common problems, optimize your coding skills, and make the most powerful features in programming languages.\n\nWhether you’re using any language for\n\n\n\n\n\n\nTip\n\n\n\n\nData analysis\nVisualization\nAutomation\nBuilding interactive dashboards\n\n\n\nthis blog is here to make your experience more efficient and enjoyable. I believe in learning by doing, so every post is filled with code examples and practical applications that you can test and implement on your own.\nFeel free to explore, share your feedback, and suggest topics that you’d like to see covered in future posts. My goal is to build a community where Pharma Tech enthusiasts of all levels can learn, grow, and share their knowledge.\nLet’s code and explore the world of data together with all languages which are using in Pharma industry!"
-  },
-  {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About Me",
-    "section": "",
-    "text": "Hi, I’m Arun Kumar Mahesh, working as a statistical programmer with overall 10+ years of experience in pharma domain. I have a passion for solving complex problems through coding and data analysis, which has led me to explore the power of R programming. My goal is to share valuable insights and practical knowledge with others in this field and helping them to improve their skills and achieve their goals."
+    "text": "Next steps\nNow that your workspace is set up, the next post covers the building blocks of R: objects, vectors, data types and missing values."
   },
   {
     "objectID": "blogs/R_program/R.html",
@@ -263,13 +284,83 @@
     "href": "blogs/R_program/R.html#next-steps",
     "title": "Getting Started with RGui: R’s Built-in Console",
     "section": "Next steps",
-    "text": "Next steps\nWhen you’re comfortable with RGui, move on to RStudio, which puts your script, console, data and plots in one window and adds many time-saving features. Everything you learned here works the same way in RStudio."
+    "text": "Next steps\nWhen you’re comfortable with RGui, move on to Getting Started with RStudio, which puts your script, console, data and plots in one window and adds many time-saving features. Everything you learned here works the same way in RStudio."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About Me",
+    "section": "",
+    "text": "Hi, I’m Arun Kumar Mahesh, working as a statistical programmer with overall 10+ years of experience in pharma domain. I have a passion for solving complex problems through coding and data analysis, which has led me to explore the power of R programming. My goal is to share valuable insights and practical knowledge with others in this field and helping them to improve their skills and achieve their goals."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "PharmaTechHub",
+    "section": "",
+    "text": "Welcome to [PharmaTechHub], a space dedicated to Science and Technology Whether you’re just starting your journey in entry-level, mid-level, or an experienced-level and looking for new insights, this website is designed to provide you with easy-to-follow tutorials and real-world examples to help you guide and improve your programming skills.\nHere, you’ll find:\n\nStep-by-step tutorials for beginners, intermediates and advanced users alike, covering everything from data manipulation and visualization to machine learning and statistical analysis.\nIn-depth guides from base to advanced programming skills along with some of the popular languages like SAS, R, Python and more…. with hands-on examples that you can apply in your day to day life.\nTips and tricks to help you solve common problems, optimize your coding skills, and make the most powerful features in programming languages.\n\nWhether you’re using any language for\n\n\n\n\n\n\nTip\n\n\n\n\nData analysis\nVisualization\nAutomation\nBuilding interactive dashboards\n\n\n\nthis blog is here to make your experience more efficient and enjoyable. I believe in learning by doing, so every post is filled with code examples and practical applications that you can test and implement on your own.\nFeel free to explore, share your feedback, and suggest topics that you’d like to see covered in future posts. My goal is to build a community where Pharma Tech enthusiasts of all levels can learn, grow, and share their knowledge.\nLet’s code and explore the world of data together with all languages which are using in Pharma industry!"
+  },
+  {
+    "objectID": "blogs/Install/install.html",
+    "href": "blogs/Install/install.html",
+    "title": "How to Install R and RStudio on Windows and Mac",
+    "section": "",
+    "text": "R and RStudio are two separate programs, and you need both:\n\nR is the language itself. It does all the calculations.\nRStudio is the editor you write R code in. It gives you a script window, a console, a list of your data objects and a plot window in one place.\n\nRStudio does not include R, so always install R first, then RStudio. Both are free.\n\n\n\n\n\n\nNote\n\n\n\nRStudio is made by Posit (the company changed its name from RStudio to Posit in 2022). The software is still called RStudio, but you download it from posit.co.\n\n\n\n\n\n\n\n\nTipCan’t install software on your work laptop?\n\n\n\nPosit Cloud (posit.cloud) runs RStudio in your web browser with nothing to install. The free plan is enough for working through tutorials."
+  },
+  {
+    "objectID": "blogs/Install/install.html#before-you-start",
+    "href": "blogs/Install/install.html#before-you-start",
+    "title": "How to Install R and RStudio on Windows and Mac",
+    "section": "",
+    "text": "R and RStudio are two separate programs, and you need both:\n\nR is the language itself. It does all the calculations.\nRStudio is the editor you write R code in. It gives you a script window, a console, a list of your data objects and a plot window in one place.\n\nRStudio does not include R, so always install R first, then RStudio. Both are free.\n\n\n\n\n\n\nNote\n\n\n\nRStudio is made by Posit (the company changed its name from RStudio to Posit in 2022). The software is still called RStudio, but you download it from posit.co.\n\n\n\n\n\n\n\n\nTipCan’t install software on your work laptop?\n\n\n\nPosit Cloud (posit.cloud) runs RStudio in your web browser with nothing to install. The free plan is enough for working through tutorials."
+  },
+  {
+    "objectID": "blogs/Install/install.html#windows",
+    "href": "blogs/Install/install.html#windows",
+    "title": "How to Install R and RStudio on Windows and Mac",
+    "section": "Windows",
+    "text": "Windows\n\nStep 1: Download R\n\nGo to the CRAN website: https://cran.r-project.org\nClick Download R for Windows.\nClick base (CRAN describes this as the option to use if you are installing R for the first time).\nClick Download R x.y.z for Windows. The page always shows the latest version.\n\n\n\nStep 2: Install R\n\nOpen the downloaded .exe file.\nChoose your installation language.\nKeep the default options unless you have a specific reason to change them, then click Finish.\n\n\n\n\n\n\n\nNote\n\n\n\nYou don’t need administrator rights. Without them, R installs into your own user folder.\n\n\n\n\nStep 3 (optional): Install Rtools\nMost packages install from ready-made Windows versions and don’t need this step. A few packages, and packages installed from GitHub, need to be built from source code, and that needs Rtools.\n\nGo to https://cran.r-project.org/bin/windows/Rtools/\nDownload the Rtools version that matches your R version (for example, Rtools 4.5 for R 4.5.x).\nRun the installer with the default options.\n\n\n\nStep 4: Download and install RStudio\n\nGo to https://posit.co/download/rstudio-desktop/\nDownload RStudio Desktop for Windows. Check that your version of Windows is supported on that page.\nOpen the downloaded .exe file and keep the default options."
+  },
+  {
+    "objectID": "blogs/Install/install.html#macos",
+    "href": "blogs/Install/install.html#macos",
+    "title": "How to Install R and RStudio on Windows and Mac",
+    "section": "macOS",
+    "text": "macOS\n\nStep 1: Check which type of Mac you have\nClick the Apple menu → About This Mac:\n\nChip: Apple M1, M2, M3… means you have an Apple silicon Mac. You need the arm64 installer.\nProcessor: Intel… means you have an Intel Mac. You need the x86_64 installer.\n\n\n\nStep 2: Download and install R\n\nGo to https://cran.r-project.org and click Download R for macOS.\nDownload the .pkg file that matches your Mac: R-x.y.z-arm64.pkg (Apple silicon) or R-x.y.z-x86_64.pkg (Intel).\nOpen the .pkg file and follow the prompts. Click Continue, then Install, and enter your Mac password when asked.\n\n\n\nStep 3 (optional): Install developer tools\nLike Rtools on Windows, this is only needed for packages that must be built from source code. Most users can skip it.\nOpen Terminal and run:\nxcode-select --install\nFollow the on-screen instructions. Some packages also need XQuartz (graphics) or GNU Fortran. The CRAN macOS page links to both if you need them.\n\n\nStep 4: Download and install RStudio\n\nGo to https://posit.co/download/rstudio-desktop/ and download RStudio Desktop for macOS (.dmg file). Check that your macOS version is supported on that page.\nOpen the .dmg file and drag the RStudio icon into the Applications folder.\nOpen RStudio from Applications. The first time, macOS may ask you to confirm that you want to open an app downloaded from the internet."
+  },
+  {
+    "objectID": "blogs/Install/install.html#linux-quick-note",
+    "href": "blogs/Install/install.html#linux-quick-note",
+    "title": "How to Install R and RStudio on Windows and Mac",
+    "section": "Linux (quick note)",
+    "text": "Linux (quick note)\nOn Ubuntu, R is installed from the CRAN software repository using apt. Follow the copy-and-paste commands on https://cran.r-project.org/bin/linux/ubuntu/, then download the RStudio .deb file from the Posit download page."
+  },
+  {
+    "objectID": "blogs/Install/install.html#check-that-everything-works",
+    "href": "blogs/Install/install.html#check-that-everything-works",
+    "title": "How to Install R and RStudio on Windows and Mac",
+    "section": "Check that everything works",
+    "text": "Check that everything works\nOpen RStudio (not R). Click in the Console pane, type the following and press Enter:\n2 + 2\nR.version.string\nYou should see:\n[1] 4\n[1] \"R version x.y.z (...)\"\nIf you see this, R and RStudio are installed and working together.\n\n\n\n\n\n\nWarning“R not found” message?\n\n\n\nIf RStudio says it can’t find R, R either didn’t install or was installed after RStudio was opened. Reinstall R, then restart RStudio."
+  },
+  {
+    "objectID": "blogs/Install/install.html#tips",
+    "href": "blogs/Install/install.html#tips",
+    "title": "How to Install R and RStudio on Windows and Mac",
+    "section": "Tips",
+    "text": "Tips\n\nKeep your computer’s operating system up to date to avoid compatibility problems.\nUpdate R about once a year. A new R version (x.y.0) comes out each spring. After moving to a new x.y version, you need to reinstall your packages.\nPackage dependencies: some packages need extra system libraries. R normally tells you what’s missing when you install the package.\n\n\n\n\n\n\n\nImportantWorking in pharma? Don’t always upgrade to the latest version\n\n\n\nIn regulated work (for example, clinical trial analysis), teams usually work in a validated environment with fixed versions of R and its packages, so results can be reproduced exactly. Don’t upgrade R or packages on a project without checking your company’s process. For your own projects, the renv package records the exact package versions a project uses so you can rebuild the same setup later."
+  },
+  {
+    "objectID": "blogs/Install/install.html#next-steps",
+    "href": "blogs/Install/install.html#next-steps",
+    "title": "How to Install R and RStudio on Windows and Mac",
+    "section": "Next steps",
+    "text": "Next steps\nNow that R and RStudio are installed, read Getting Started with RGui: R’s Built-in Console to write your first R code."
   },
   {
     "objectID": "blogs/index.html",
     "href": "blogs/index.html",
     "title": "R Blogging",
     "section": "",
-    "text": "Getting Started with RGui: R’s Built-in Console\n\n\n\nR Basics\n\nSoftware\n\n\n\n\nA complete beginner’s tour of RGui, the window that comes with R on Windows: opening it, running code, writing scripts, every menu and toolbar button, packages, data, plots, help and shortcuts.\n\n\n\n\n\n\nOct 20, 2024\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nHow to Install R and RStudio on Windows and Mac\n\n\n\nSetup\n\nR Basics\n\n\n\n\nA step-by-step guide to installing R and RStudio on Windows and macOS, checking the installation works, and the extra tools some packages need.\n\n\n\n\n\n\nSep 29, 2024\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nThe History of the R Language: From S to the Pharma Industry\n\n\n\nHistory\n\nR Basics\n\nPharma\n\n\n\n\nHow R grew from a university teaching project into one of the main languages for statistics and data science, and why the pharma industry is now adopting it.\n\n\n\n\n\n\nSep 18, 2024\n\n\nArun Kumar Mahesh\n\n\n\n\n\nNo matching items"
+    "text": "Getting Started with RGui: R’s Built-in Console\n\n\n\nR Basics\n\nSoftware\n\n\n\n\nA complete beginner’s tour of RGui, the window that comes with R on Windows: opening it, running code, writing scripts, every menu and toolbar button, packages, data, plots, help and shortcuts.\n\n\n\n\n\n\nOct 20, 2024\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nGetting Started with RStudio\n\n\n\nR Basics\n\nSoftware\n\nSetup\n\n\n\n\nA beginner’s tour of RStudio: the four panes, projects, writing and running scripts, the most useful tabs, settings worth changing on day one, and the keyboard shortcuts that save the most time.\n\n\n\n\n\n\nDec 6, 2026\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nHow to Install R and RStudio on Windows and Mac\n\n\n\nSetup\n\nR Basics\n\n\n\n\nA step-by-step guide to installing R and RStudio on Windows and macOS, checking the installation works, and the extra tools some packages need.\n\n\n\n\n\n\nSep 29, 2024\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nThe History of the R Language: From S to the Pharma Industry\n\n\n\nHistory\n\nR Basics\n\nPharma\n\n\n\n\nHow R grew from a university teaching project into one of the main languages for statistics and data science, and why the pharma industry is now adopting it.\n\n\n\n\n\n\nSep 18, 2024\n\n\nArun Kumar Mahesh\n\n\n\n\n\nNo matching items"
   }
 ]
