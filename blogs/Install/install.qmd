@@ -132,4 +132,4 @@ In regulated work (for example, clinical trial analysis), teams usually work in 
 
 ## Next steps
 
-Now that R and RStudio are installed, read **Getting Started with R Programming** to write your first R code.
+Now that R and RStudio are installed, read [Getting Started with RGui: R's Built-in Console](../R_program/R.qmd) to write your first R code.
