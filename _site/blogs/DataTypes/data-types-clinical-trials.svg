@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">R data types in a clinical trial</title>
+  <description id="description">A clinical data table and six R data type cards for subject IDs, measurements, counts, flags, categories, and dates.</description>
+  <rect width="1200" height="675" fill="#f4f8fb"/>
+  <rect x="44" y="44" width="1112" height="587" rx="28" fill="#ffffff" stroke="#b8d3df" stroke-width="3"/>
+  <text x="94" y="112" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" fill="#17324d">R Data Types</text>
+  <text x="94" y="151" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#557180">Clinical trial example</text>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="94" y="190" width="1012" height="74" rx="12" fill="#dfeaf1"/>
+    <text x="122" y="218" font-size="17" font-weight="700" fill="#557180">SUBJECT</text>
+    <text x="122" y="244" font-size="25" font-weight="700" fill="#17324d">P001</text>
+    <text x="270" y="218" font-size="17" font-weight="700" fill="#557180">AGE</text>
+    <text x="270" y="244" font-size="25" font-weight="700" fill="#17324d">42</text>
+    <text x="380" y="218" font-size="17" font-weight="700" fill="#557180">DOSE</text>
+    <text x="380" y="244" font-size="25" font-weight="700" fill="#17324d">10L</text>
+    <text x="505" y="218" font-size="17" font-weight="700" fill="#557180">AE FLAG</text>
+    <text x="505" y="244" font-size="25" font-weight="700" fill="#17324d">FALSE</text>
+    <text x="655" y="218" font-size="17" font-weight="700" fill="#557180">ARM</text>
+    <text x="655" y="244" font-size="25" font-weight="700" fill="#17324d">Placebo</text>
+    <text x="815" y="218" font-size="17" font-weight="700" fill="#557180">VISIT</text>
+    <text x="815" y="244" font-size="25" font-weight="700" fill="#17324d">2026-01-10</text>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="94" y="302" width="310" height="112" rx="16" fill="#edf6f3" stroke="#83b8a6" stroke-width="2"/>
+    <text x="120" y="340" font-size="20" font-weight="700" fill="#21665a">Character</text>
+    <text x="120" y="375" font-size="19" fill="#17324d">P001 · Placebo</text>
+
+    <rect x="445" y="302" width="310" height="112" rx="16" fill="#fff3df" stroke="#ddb45f" stroke-width="2"/>
+    <text x="471" y="340" font-size="20" font-weight="700" fill="#8a5b10">Numeric / Integer</text>
+    <text x="471" y="375" font-size="19" fill="#17324d">42 · 10L</text>
+
+    <rect x="796" y="302" width="310" height="112" rx="16" fill="#edf0fb" stroke="#9aa9d7" stroke-width="2"/>
+    <text x="822" y="340" font-size="20" font-weight="700" fill="#4b578f">Logical</text>
+    <text x="822" y="375" font-size="19" fill="#17324d">TRUE · FALSE</text>
+
+    <rect x="94" y="444" width="310" height="112" rx="16" fill="#f8eaf2" stroke="#d19ab8" stroke-width="2"/>
+    <text x="120" y="482" font-size="20" font-weight="700" fill="#88486a">Factor</text>
+    <text x="120" y="517" font-size="19" fill="#17324d">Placebo · Active</text>
+
+    <rect x="445" y="444" width="310" height="112" rx="16" fill="#e8f3fa" stroke="#80b2d1" stroke-width="2"/>
+    <text x="471" y="482" font-size="20" font-weight="700" fill="#2e6685">Date</text>
+    <text x="471" y="517" font-size="19" fill="#17324d">2026-01-10</text>
+
+    <rect x="796" y="444" width="310" height="112" rx="16" fill="#eff3e7" stroke="#aebd86" stroke-width="2"/>
+    <text x="822" y="482" font-size="20" font-weight="700" fill="#627341">Data frame</text>
+    <text x="822" y="517" font-size="19" fill="#17324d">Rows × columns</text>
+  </g>
+</svg>

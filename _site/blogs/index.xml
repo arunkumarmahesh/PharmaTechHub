@@ -1820,5 +1820,861 @@ font-style: inherit;">2</span></span>
   <pubDate>Wed, 18 Sep 2024 00:00:00 GMT</pubDate>
   <media:content url="https://pharmatechhub.com/blogs/history/R.jpeg" medium="image" type="image/jpeg" height="87" width="144"/>
 </item>
+<item>
+  <title>Understanding Data Types in R Using Clinical Trial Data</title>
+  <link>https://pharmatechhub.com/blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p>This is Phase 1, Blog 5 of the R Fresher series. Before creating charts or running a statistical model, we need to understand how R represents clinical trial data. The data type of each variable determines whether R can calculate it, sort it, compare it, or store it with a meaningful label.</p>
+<p>In this blog, we will use a small clinical trial dataset and inspect the R data types used in a typical study workflow.</p>
+<section id="a-small-clinical-trial-dataset" class="level2">
+<h2 class="anchored" data-anchor-id="a-small-clinical-trial-dataset">A small clinical trial dataset</h2>
+<p>Consider a blinded, first-in-human study with six participants. The dataset contains the subject identifier, age, dose number, adverse-event status, treatment arm, reference start date, and systolic blood pressure.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Create a clinical trial dataset</span></span>
+<span id="cb1-2">clinical_trial <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">data.frame</span>(</span>
+<span id="cb1-3">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">subject_id =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"P001"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"P002"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"P003"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"P004"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"P005"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"P006"</span>),</span>
+<span id="cb1-4">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">age =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">42</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">57</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">63</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">48</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">55</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">71</span>),</span>
+<span id="cb1-5">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">dose_mg =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10</span>L, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10</span>L, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">20</span>L, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">20</span>L, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">40</span>L, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">40</span>L),</span>
+<span id="cb1-6">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">adverse_event =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">FALSE</span>, <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>, <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">FALSE</span>, <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>, <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>, <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">FALSE</span>),</span>
+<span id="cb1-7">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">treatment =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Placebo"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Active"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Placebo"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Active"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Placebo"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Active"</span>),</span>
+<span id="cb1-8">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">RFSTDTC =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(</span>
+<span id="cb1-9">    <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"2026-01-10"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"2026-01-10"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"2026-01-11"</span>,</span>
+<span id="cb1-10">    <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"2026-01-11"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"2026-01-12"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"2026-01-12"</span></span>
+<span id="cb1-11">  ),</span>
+<span id="cb1-12">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">systolic_bp =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">118</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">126</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">132</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">124</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">129</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">136</span>),</span>
+<span id="cb1-13">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">stringsAsFactors =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">FALSE</span></span>
+<span id="cb1-14">)</span>
+<span id="cb1-15"></span>
+<span id="cb1-16">clinical_trial</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  subject_id age dose_mg adverse_event treatment    RFSTDTC systolic_bp
+1       P001  42      10         FALSE   Placebo 2026-01-10         118
+2       P002  57      10          TRUE    Active 2026-01-10         126
+3       P003  63      20         FALSE   Placebo 2026-01-11         132
+4       P004  48      20          TRUE    Active 2026-01-11         124
+5       P005  55      40          TRUE   Placebo 2026-01-12         129
+6       P006  71      40         FALSE    Active 2026-01-12         136</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A real clinical trial data set would contain many more participants and variables. We are using a small example so that each R data type is easy to inspect.</p>
+</div>
+</div>
+</section>
+<section id="character-participant-ids-and-text-values" class="level2">
+<h2 class="anchored" data-anchor-id="character-participant-ids-and-text-values">Character: participant IDs and text values</h2>
+<p>Character values are text strings. In R, they are created with quotes and are often identified by the class <code>"character"</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1">clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>subject_id</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "P001" "P002" "P003" "P004" "P005" "P006"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">typeof</span>(clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>subject_id)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "character"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">class</span>(clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>subject_id)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "character"</code></pre>
+</div>
+</div>
+<p>For this dataset, <code>subject_id</code> is a character vector containing values such <code>P001</code> and <code>P002</code>. Keeping subject identifiers as character values is usually important because identifiers are labels, not quantities. A calculation such as <code>P001 + P002</code> should not be attempted.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1">treatment_labels <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Placebo"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Active"</span>)</span>
+<span id="cb9-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">typeof</span>(treatment_labels)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "character"</code></pre>
+</div>
+</div>
+<p>Free-text medical-history values may also be character values, but categorical variables should be checked before they are converted to factors.</p>
+</section>
+<section id="numeric-measured-values" class="level2">
+<h2 class="anchored" data-anchor-id="numeric-measured-values">Numeric: measured values</h2>
+<p>Numeric values can contain whole numbers or decimal values. R stores decimal measurements in a double-precision numeric format and also treats some whole-number values as numeric when they are created with <code>c()</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1">clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>systolic_bp</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 118 126 132 124 129 136</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">typeof</span>(clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>systolic_bp)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "double"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">class</span>(clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>systolic_bp)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "numeric"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mean</span>(clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>systolic_bp)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 127.5</code></pre>
+</div>
+</div>
+<p>The systolic blood pressure and age columns are numeric or double vectors, so functions such as <code>mean()</code>, <code>min()</code>, <code>max()</code>, and <code>sd()</code> can operate on them.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mean</span>(clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>age)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 56</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">range</span>(clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>systolic_bp)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 118 136</code></pre>
+</div>
+</div>
+</section>
+<section id="integer-exact-whole-number-values" class="level2">
+<h2 class="anchored" data-anchor-id="integer-exact-whole-number-values">Integer: exact whole-number values</h2>
+<p>An integer is a whole-number vector stored explicitly with the <code>L</code> suffix.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1">clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>dose_mg</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 10 10 20 20 40 40</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">typeof</span>(clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>dose_mg)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "integer"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">class</span>(clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>dose_mg)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "integer"</code></pre>
+</div>
+</div>
+<p>In R:</p>
+<ul>
+<li><code>10</code> is normally a numeric/double value.</li>
+<li><code>10L</code> is an integer value.</li>
+<li><code>1:6</code> creates an integer sequence.</li>
+</ul>
+<p>Integer storage is useful for dose levels or counts, although a numeric/double representation is often sufficient for beginner calculations.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">20</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">40</span>)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 10 20 40</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10</span>L, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">20</span>L, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">40</span>L)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 10 20 40</code></pre>
+</div>
+</div>
+<p>The difference can be subtle in everyday work, but <code>typeof()</code> lets us inspect the underlying storage.</p>
+</section>
+<section id="logical-true-or-false" class="level2">
+<h2 class="anchored" data-anchor-id="logical-true-or-false">Logical: TRUE or FALSE</h2>
+<p>Logical values represent Boolean states: <code>TRUE</code> or <code>FALSE</code>. They are useful for flags in clinical data, such as whether an adverse event occurred.</p>
+<p>The logical <code>adverse_event</code> column is a teaching representation in this example. In ADaM, analysis flags such as <code>SAFFL</code> are commonly character values <code>"Y"</code> and <code>"N"</code>; flags in other clinical source datasets may also be character. Imported values do not automatically become logical just because they look like yes/no flags, so check the metadata and observed values before choosing or converting a representation.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1">clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>adverse_event</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] FALSE  TRUE FALSE  TRUE  TRUE FALSE</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">typeof</span>(clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>adverse_event)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "logical"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">class</span>(clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>adverse_event)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "logical"</code></pre>
+</div>
+</div>
+<p>Logical columns can be used directly for filtering and counting.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Participants with an adverse event</span></span>
+<span id="cb39-2">clinical_trial[clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>adverse_event <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>, ]</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  subject_id age dose_mg adverse_event treatment    RFSTDTC systolic_bp
+2       P002  57      10          TRUE    Active 2026-01-10         126
+4       P004  48      20          TRUE    Active 2026-01-11         124
+5       P005  55      40          TRUE   Placebo 2026-01-12         129</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Number of participants with an adverse event</span></span>
+<span id="cb41-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sum</span>(clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>adverse_event)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3</code></pre>
+</div>
+</div>
+<p>R returns a logical vector when we compare a measurement:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1">clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>systolic_bp <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&gt;=</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">130</span></span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] FALSE FALSE  TRUE FALSE FALSE  TRUE</code></pre>
+</div>
+</div>
+</section>
+<section id="factor-a-finite-set-of-clinical-categories" class="level2">
+<h2 class="anchored" data-anchor-id="factor-a-finite-set-of-clinical-categories">Factor: a finite set of clinical categories</h2>
+<p>A factor represents a categorical variable with a fixed set of levels. Treatment arm is a clear clinical example.</p>
+<p>Clinical source categories are often imported as character values. A factor is an R analysis representation you may choose after checking the metadata, controlled terminology, and values; it is not necessarily the physical type in the source dataset. Here, <code>treatment</code> starts as character and is intentionally converted to a factor with explicitly ordered levels.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1">clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>treatment <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">factor</span>(</span>
+<span id="cb45-2">  clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>treatment,</span>
+<span id="cb45-3">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">levels =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Placebo"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Active"</span>)</span>
+<span id="cb45-4">)</span>
+<span id="cb45-5"></span>
+<span id="cb45-6">clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>treatment</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] Placebo Active  Placebo Active  Placebo Active 
+Levels: Placebo Active</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">class</span>(clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>treatment)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "factor"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">levels</span>(clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>treatment)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Placebo" "Active" </code></pre>
+</div>
+</div>
+<p>The levels tell R the categories that can occur, even if a category is absent from the current subset. Factors are often useful for statistical models and grouped tables because R can create category-specific contrasts or counts.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">table</span>(clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>treatment)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Placebo  Active 
+      3       3 </code></pre>
+</div>
+</div>
+<p>By contrast, an ordinary character variable has no fixed clinical category list. Choose factors deliberately:</p>
+<ul>
+<li>Use a factor for treatment arm, visit category, sex category, or disease stage.</li>
+<li>Use a character column for participant IDs, site names, or free text.</li>
+</ul>
+<p>When factor labels are not in the intended order, specify the levels explicitly.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Do not convert every text column to a factor automatically. Subject identifiers and free-text notes should remain character values.</p>
+</div>
+</div>
+</section>
+<section id="date-calendar-information" class="level2">
+<h2 class="anchored" data-anchor-id="date-calendar-information">Date: calendar information</h2>
+<p>Clinical date variables such as <code>RFSTDTC</code> are commonly stored in source data as ISO 8601 character values, for example <code>"2026-01-10"</code>. Keep the source value as character, then create a separate R <code>Date</code> variable when you need date arithmetic. <code>Date</code> is an R class layered on an underlying numeric representation.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1">clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>RFSTDTC</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "2026-01-10" "2026-01-10" "2026-01-11" "2026-01-11" "2026-01-12"
+[6] "2026-01-12"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">typeof</span>(clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>RFSTDTC)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "character"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">class</span>(clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>RFSTDTC)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "character"</code></pre>
+</div>
+</div>
+<p>Convert the ISO 8601 character values to a separate <code>Date</code> vector with <code>as.Date()</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1">rfstdtc_date <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">as.Date</span>(clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>RFSTDTC)</span>
+<span id="cb59-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">class</span>(rfstdtc_date)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Date"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">typeof</span>(rfstdtc_date)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "double"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1">rfstdtc_date <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> rfstdtc_date[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>]</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Time differences in days
+[1] 0 0 1 1 2 2</code></pre>
+</div>
+</div>
+<p>The subtraction returns the number of days from the first reference date. The original <code>clinical_trial$RFSTDTC</code> column remains character, while <code>rfstdtc_date</code> is the separate <code>Date</code> representation used for calculations.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb65-1">rfstdtc_date <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">7</span></span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "2026-01-17" "2026-01-17" "2026-01-18" "2026-01-18" "2026-01-19"
+[6] "2026-01-19"</code></pre>
+</div>
+</div>
+<p>For date-time values that include clocks and time zones, use a package such as <code>lubridate</code> or R’s POSIXct/POSIXlt classes. This blog will remain focused on the base <code>Date</code> class.</p>
+</section>
+<section id="distinguishing-the-data-frame-structure" class="level2">
+<h2 class="anchored" data-anchor-id="distinguishing-the-data-frame-structure">Distinguishing the data-frame structure</h2>
+<p>A data frame is an R data structure that organizes vectors into rows and columns. Each column is a vector with one data type, while the data frame combines the columns for tabular analysis.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb67-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">class</span>(clinical_trial)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "data.frame"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb69-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">dim</span>(clinical_trial)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 6 7</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb71-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">str</span>(clinical_trial)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   6 obs. of  7 variables:
+ $ subject_id   : chr  "P001" "P002" "P003" "P004" ...
+ $ age          : num  42 57 63 48 55 71
+ $ dose_mg      : int  10 10 20 20 40 40
+ $ adverse_event: logi  FALSE TRUE FALSE TRUE TRUE FALSE
+ $ treatment    : Factor w/ 2 levels "Placebo","Active": 1 2 1 2 1 2
+ $ RFSTDTC      : chr  "2026-01-10" "2026-01-10" "2026-01-11" "2026-01-11" ...
+ $ systolic_bp  : num  118 126 132 124 129 136</code></pre>
+</div>
+</div>
+<p>The output of <code>str()</code> is especially useful for beginners. It shows the number of observations, the number of variables, and the type of every clinical trial column.</p>
+<p>We can access one column with <code>$</code> or <code>[[ ]]</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1">clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>systolic_bp</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 118 126 132 124 129 136</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb75-1">clinical_trial[[<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"treatment"</span>]]</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] Placebo Active  Placebo Active  Placebo Active 
+Levels: Placebo Active</code></pre>
+</div>
+</div>
+<p>We can access rows and columns with <code>[row, column]</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb77-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># First three participants and selected columns</span></span>
+<span id="cb77-2">clinical_trial[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"subject_id"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"treatment"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"systolic_bp"</span>)]</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  subject_id treatment systolic_bp
+1       P001   Placebo         118
+2       P002    Active         126
+3       P003   Placebo         132</code></pre>
+</div>
+</div>
+</section>
+<section id="missing-clinical-values" class="level2">
+<h2 class="anchored" data-anchor-id="missing-clinical-values">Missing clinical values</h2>
+<p>Missing values are represented by <code>NA</code>, but <code>NA</code> must be handled correctly. It is not the character text <code>"NA"</code> and not the number zero.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1">clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>weight_kg <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">68.2</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">74.5</span>, <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">NA</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">71.1</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">80.3</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">77.8</span>)</span>
+<span id="cb79-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mean</span>(clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>weight_kg)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] NA</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb81-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mean</span>(clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>weight_kg, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">na.rm =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 74.38</code></pre>
+</div>
+</div>
+<p>Using <code>na.rm = TRUE</code> tells R to remove missing values only for that calculation. Before analysis, decide whether missing data should be excluded, retained for missingness reporting, or handled through an approved statistical method.</p>
+</section>
+<section id="reading-the-type-of-a-variable" class="level2">
+<h2 class="anchored" data-anchor-id="reading-the-type-of-a-variable">Reading the type of a variable</h2>
+<p>Use these checks to diagnose the representation of a clinical variable:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb83-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">typeof</span>(clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>systolic_bp)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "double"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb85" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb85-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">class</span>(clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>RFSTDTC)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "character"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb87" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb87-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">class</span>(rfstdtc_date)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Date"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb89" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb89-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">class</span>(clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>treatment)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "factor"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb91" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb91-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">is.numeric</span>(clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>age)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] TRUE</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb93" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb93-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">is.logical</span>(clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>adverse_event)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] TRUE</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb95" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb95-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">is.factor</span>(clinical_trial<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>treatment)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] TRUE</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb97" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb97-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">is.data.frame</span>(clinical_trial)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] TRUE</code></pre>
+</div>
+</div>
+<p>Remember:</p>
+<ul>
+<li><code>typeof()</code> describes an object’s underlying R storage type.</li>
+<li><code>class()</code> describes the object’s broader R behavior and may include classes such as <code>"Date"</code> or <code>"factor"</code>.</li>
+<li><code>is.numeric()</code> and similar functions test whether a value can behave in a particular way.</li>
+</ul>
+</section>
+<section id="clinical-type-checking-checklist" class="level2">
+<h2 class="anchored" data-anchor-id="clinical-type-checking-checklist">Clinical type-checking checklist</h2>
+<p>Before moving to later steps such as importing, cleaning, or modeling clinical trial data:</p>
+<ol type="1">
+<li>Are subject identifiers stored as character values?</li>
+<li>Are laboratory measurements and vital signs numeric?</li>
+<li>Are counts and dose levels integer or numeric?</li>
+<li>Are adverse-event flags logical?</li>
+<li>Are treatment arms and visit categories factors?</li>
+<li>Are source dates such as <code>RFSTDTC</code> retained as ISO 8601 character values, with separate <code>Date</code> conversions created when needed?</li>
+<li>Is the study table a data frame or a data-frame-compatible structure?</li>
+<li>Is missing information consistently represented as <code>NA</code>?</li>
+</ol>
+</section>
+<section id="summary" class="level2">
+<h2 class="anchored" data-anchor-id="summary">Summary</h2>
+<p>R classes can differ from their underlying storage types. For example, a factor has integer storage codes plus its category levels, while a <code>Date</code> has numeric storage but date-specific class behavior. Use <code>class()</code> to check the R class and <code>typeof()</code> to inspect underlying storage; factor codes are not clinical measurements.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>R class or representation</th>
+<th>Typical underlying storage</th>
+<th>Clinical example</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Character</td>
+<td>Character</td>
+<td>Subject ID, source <code>RFSTDTC</code></td>
+<td>Labels, text, and ISO 8601 source values</td>
+</tr>
+<tr class="even">
+<td>Numeric/double</td>
+<td>Double</td>
+<td>Age, systolic blood pressure</td>
+<td>Measurements and calculations</td>
+</tr>
+<tr class="odd">
+<td>Integer</td>
+<td>Integer</td>
+<td>Dose count, event count</td>
+<td>Whole-number values</td>
+</tr>
+<tr class="even">
+<td>Logical</td>
+<td>Logical</td>
+<td>Teaching example: adverse-event flag</td>
+<td>TRUE/FALSE filtering</td>
+</tr>
+<tr class="odd">
+<td>Factor</td>
+<td>Integer codes with levels</td>
+<td>Treatment arm, visit type</td>
+<td>Finite clinical categories</td>
+</tr>
+<tr class="even">
+<td><code>Date</code> class</td>
+<td>Double (days from 1970-01-01)</td>
+<td>Converted <code>rfstdtc_date</code></td>
+<td>Calendar dates and date arithmetic</td>
+</tr>
+<tr class="odd">
+<td>Data frame</td>
+<td>List of equal-length columns</td>
+<td>Clinical trial table</td>
+<td>Rows of participants and column variables</td>
+</tr>
+</tbody>
+</table>
+<p>Correct data types make the next R steps safer and more meaningful. A numeric laboratory result can be summarized, a factor can be modeled as a category, a Date can support visit analysis, and a data frame keeps the clinical observations together in a tabular structure.</p>
+</section>
+<section id="up-next" class="level2">
+<h2 class="anchored" data-anchor-id="up-next">Up next</h2>
+<p><strong>Variables and Assignment Operators</strong></p>
+
+
+</section>
+
+ ]]></description>
+  <category>R</category>
+  <category>Data Types</category>
+  <category>Clinical Trials</category>
+  <guid>https://pharmatechhub.com/blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html</guid>
+  <pubDate>Sat, 12 Dec 2026 11:18:14 GMT</pubDate>
+  <media:content url="https://pharmatechhub.com/blogs/DataTypes/data-types-clinical-trials.svg" medium="image" type="image/svg+xml"/>
+</item>
 </channel>
 </rss>

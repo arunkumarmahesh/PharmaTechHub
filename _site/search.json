@@ -1,171 +1,178 @@
 [
   {
-    "objectID": "blogs/history/history.html",
-    "href": "blogs/history/history.html",
-    "title": "The History of the R Language: From S to the Pharma Industry",
+    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html",
+    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html",
+    "title": "Understanding Data Types in R Using Clinical Trial Data",
     "section": "",
-    "text": "R is a free programming language and environment for statistical computing and graphics. Today it is used across universities, healthcare, finance, government and, increasingly, the pharmaceutical industry. Here is how it got there."
+    "text": "This is Phase 1, Blog 5 of the R Fresher series. Before creating charts or running a statistical model, we need to understand how R represents clinical trial data. The data type of each variable determines whether R can calculate it, sort it, compare it, or store it with a meaningful label.\nIn this blog, we will use a small clinical trial dataset and inspect the R data types used in a typical study workflow."
   },
   {
-    "objectID": "blogs/history/history.html#at-a-glance",
-    "href": "blogs/history/history.html#at-a-glance",
-    "title": "The History of the R Language: From S to the Pharma Industry",
-    "section": "At a glance",
-    "text": "At a glance\n\n\n\n\n\n\n\nYear\nMilestone\n\n\n\n\n1976\nWork on the S language begins at Bell Labs\n\n\n1993\nRoss Ihaka and Robert Gentleman announce R\n\n\n1995\nR’s source code is released under the GNU GPL licence\n\n\n1997\nThe R Core Team is formed and CRAN is set up\n\n\n2000\nR 1.0.0, the first stable release\n\n\n2007\nggplot2 is released on CRAN\n\n\n2011\nThe RStudio editor is released\n\n\n2012\nShiny is released\n\n\n2016\nThe tidyverse brings together a set of packages for data work\n\n\n2021\nAn R-based test submission is sent to the US FDA by an industry working group\n\n\n2022\nRStudio the company renames itself Posit"
+    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#a-small-clinical-trial-dataset",
+    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#a-small-clinical-trial-dataset",
+    "title": "Understanding Data Types in R Using Clinical Trial Data",
+    "section": "A small clinical trial dataset",
+    "text": "A small clinical trial dataset\nConsider a blinded, first-in-human study with six participants. The dataset contains the subject identifier, age, dose number, adverse-event status, treatment arm, reference start date, and systolic blood pressure.\n\n# Create a clinical trial dataset\nclinical_trial &lt;- data.frame(\n  subject_id = c(\"P001\", \"P002\", \"P003\", \"P004\", \"P005\", \"P006\"),\n  age = c(42, 57, 63, 48, 55, 71),\n  dose_mg = c(10L, 10L, 20L, 20L, 40L, 40L),\n  adverse_event = c(FALSE, TRUE, FALSE, TRUE, TRUE, FALSE),\n  treatment = c(\"Placebo\", \"Active\", \"Placebo\", \"Active\", \"Placebo\", \"Active\"),\n  RFSTDTC = c(\n    \"2026-01-10\", \"2026-01-10\", \"2026-01-11\",\n    \"2026-01-11\", \"2026-01-12\", \"2026-01-12\"\n  ),\n  systolic_bp = c(118, 126, 132, 124, 129, 136),\n  stringsAsFactors = FALSE\n)\n\nclinical_trial\n\n  subject_id age dose_mg adverse_event treatment    RFSTDTC systolic_bp\n1       P001  42      10         FALSE   Placebo 2026-01-10         118\n2       P002  57      10          TRUE    Active 2026-01-10         126\n3       P003  63      20         FALSE   Placebo 2026-01-11         132\n4       P004  48      20          TRUE    Active 2026-01-11         124\n5       P005  55      40          TRUE   Placebo 2026-01-12         129\n6       P006  71      40         FALSE    Active 2026-01-12         136\n\n\n\n\n\n\n\n\nNote\n\n\n\nA real clinical trial data set would contain many more participants and variables. We are using a small example so that each R data type is easy to inspect."
   },
   {
-    "objectID": "blogs/history/history.html#where-r-came-from-the-s-language-1970s1990s",
-    "href": "blogs/history/history.html#where-r-came-from-the-s-language-1970s1990s",
-    "title": "The History of the R Language: From S to the Pharma Industry",
-    "section": "1. Where R came from: the S language (1970s–1990s)",
-    "text": "1. Where R came from: the S language (1970s–1990s)\nR’s roots go back to S, a language developed at Bell Labs from 1976 by John Chambers and colleagues. S was designed so that statisticians could explore and analyse data interactively, rather than writing long programs in general-purpose languages.\nA commercial version, S-PLUS, became widely used in the late 1980s and 1990s. It was powerful but expensive."
+    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#character-participant-ids-and-text-values",
+    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#character-participant-ids-and-text-values",
+    "title": "Understanding Data Types in R Using Clinical Trial Data",
+    "section": "Character: participant IDs and text values",
+    "text": "Character: participant IDs and text values\nCharacter values are text strings. In R, they are created with quotes and are often identified by the class \"character\".\n\nclinical_trial$subject_id\n\n[1] \"P001\" \"P002\" \"P003\" \"P004\" \"P005\" \"P006\"\n\ntypeof(clinical_trial$subject_id)\n\n[1] \"character\"\n\nclass(clinical_trial$subject_id)\n\n[1] \"character\"\n\n\nFor this dataset, subject_id is a character vector containing values such P001 and P002. Keeping subject identifiers as character values is usually important because identifiers are labels, not quantities. A calculation such as P001 + P002 should not be attempted.\n\ntreatment_labels &lt;- c(\"Placebo\", \"Active\")\ntypeof(treatment_labels)\n\n[1] \"character\"\n\n\nFree-text medical-history values may also be character values, but categorical variables should be checked before they are converted to factors."
   },
   {
-    "objectID": "blogs/history/history.html#the-birth-of-r-19931995",
-    "href": "blogs/history/history.html#the-birth-of-r-19931995",
-    "title": "The History of the R Language: From S to the Pharma Industry",
-    "section": "2. The birth of R (1993–1995)",
-    "text": "2. The birth of R (1993–1995)\nAt the University of Auckland in New Zealand, statisticians Ross Ihaka and Robert Gentleman started building a language similar to S that they could use for teaching. They named it R, partly after their own first names and partly as a nod to S.\n\n1993: R was first announced publicly.\n1995: the source code was released under the GNU General Public License (GPL), making R free and open source. Anyone could use, change and share it.\n1996: Ihaka and Gentleman described R in the paper “R: A Language for Data Analysis and Graphics” (Journal of Computational and Graphical Statistics)."
+    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#numeric-measured-values",
+    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#numeric-measured-values",
+    "title": "Understanding Data Types in R Using Clinical Trial Data",
+    "section": "Numeric: measured values",
+    "text": "Numeric: measured values\nNumeric values can contain whole numbers or decimal values. R stores decimal measurements in a double-precision numeric format and also treats some whole-number values as numeric when they are created with c().\n\nclinical_trial$systolic_bp\n\n[1] 118 126 132 124 129 136\n\ntypeof(clinical_trial$systolic_bp)\n\n[1] \"double\"\n\nclass(clinical_trial$systolic_bp)\n\n[1] \"numeric\"\n\nmean(clinical_trial$systolic_bp)\n\n[1] 127.5\n\n\nThe systolic blood pressure and age columns are numeric or double vectors, so functions such as mean(), min(), max(), and sd() can operate on them.\n\nmean(clinical_trial$age)\n\n[1] 56\n\nrange(clinical_trial$systolic_bp)\n\n[1] 118 136"
   },
   {
-    "objectID": "blogs/history/history.html#growing-a-community-19972000s",
-    "href": "blogs/history/history.html#growing-a-community-19972000s",
-    "title": "The History of the R Language: From S to the Pharma Industry",
-    "section": "3. Growing a community (1997–2000s)",
-    "text": "3. Growing a community (1997–2000s)\n\n1997: the R Core Team was formed, a group of developers from around the world with permission to change R’s source code.\n1997: CRAN (the Comprehensive R Archive Network) was set up as a central place to download R and share add-on packages.\n2000: R 1.0.0 was released, the first version considered stable enough for production use.\n\nPackages are what made R grow so quickly. Instead of waiting for the core team, anyone could publish a package for a specialist method, from survival analysis to genomics. Today CRAN hosts more than 20,000 packages.\nDuring the 2000s, R became the standard tool in many university statistics departments, helped by its zero cost and the speed at which new methods appeared as packages. Books such as Modern Applied Statistics with S by W. N. Venables and B. D. Ripley, whose MASS package still ships with R, helped many statisticians learn the S and R way of working."
+    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#integer-exact-whole-number-values",
+    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#integer-exact-whole-number-values",
+    "title": "Understanding Data Types in R Using Clinical Trial Data",
+    "section": "Integer: exact whole-number values",
+    "text": "Integer: exact whole-number values\nAn integer is a whole-number vector stored explicitly with the L suffix.\n\nclinical_trial$dose_mg\n\n[1] 10 10 20 20 40 40\n\ntypeof(clinical_trial$dose_mg)\n\n[1] \"integer\"\n\nclass(clinical_trial$dose_mg)\n\n[1] \"integer\"\n\n\nIn R:\n\n10 is normally a numeric/double value.\n10L is an integer value.\n1:6 creates an integer sequence.\n\nInteger storage is useful for dose levels or counts, although a numeric/double representation is often sufficient for beginner calculations.\n\nc(10, 20, 40)\n\n[1] 10 20 40\n\nc(10L, 20L, 40L)\n\n[1] 10 20 40\n\n\nThe difference can be subtle in everyday work, but typeof() lets us inspect the underlying storage."
   },
   {
-    "objectID": "blogs/history/history.html#easier-to-use-ggplot2-rstudio-and-shiny-20072012",
-    "href": "blogs/history/history.html#easier-to-use-ggplot2-rstudio-and-shiny-20072012",
-    "title": "The History of the R Language: From S to the Pharma Industry",
-    "section": "4. Easier to use: ggplot2, RStudio and Shiny (2007–2012)",
-    "text": "4. Easier to use: ggplot2, RStudio and Shiny (2007–2012)\n\nggplot2 (2007): Hadley Wickham’s package for building charts in layers became one of the most popular ways to visualise data in any language.\nRStudio (2011): a free editor that put scripts, the console, data and plots in one window. It made R far easier for beginners.\nShiny (2012): a package for building interactive web apps and dashboards using only R code, without needing to write HTML or JavaScript."
+    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#logical-true-or-false",
+    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#logical-true-or-false",
+    "title": "Understanding Data Types in R Using Clinical Trial Data",
+    "section": "Logical: TRUE or FALSE",
+    "text": "Logical: TRUE or FALSE\nLogical values represent Boolean states: TRUE or FALSE. They are useful for flags in clinical data, such as whether an adverse event occurred.\nThe logical adverse_event column is a teaching representation in this example. In ADaM, analysis flags such as SAFFL are commonly character values \"Y\" and \"N\"; flags in other clinical source datasets may also be character. Imported values do not automatically become logical just because they look like yes/no flags, so check the metadata and observed values before choosing or converting a representation.\n\nclinical_trial$adverse_event\n\n[1] FALSE  TRUE FALSE  TRUE  TRUE FALSE\n\ntypeof(clinical_trial$adverse_event)\n\n[1] \"logical\"\n\nclass(clinical_trial$adverse_event)\n\n[1] \"logical\"\n\n\nLogical columns can be used directly for filtering and counting.\n\n# Participants with an adverse event\nclinical_trial[clinical_trial$adverse_event == TRUE, ]\n\n  subject_id age dose_mg adverse_event treatment    RFSTDTC systolic_bp\n2       P002  57      10          TRUE    Active 2026-01-10         126\n4       P004  48      20          TRUE    Active 2026-01-11         124\n5       P005  55      40          TRUE   Placebo 2026-01-12         129\n\n# Number of participants with an adverse event\nsum(clinical_trial$adverse_event)\n\n[1] 3\n\n\nR returns a logical vector when we compare a measurement:\n\nclinical_trial$systolic_bp &gt;= 130\n\n[1] FALSE FALSE  TRUE FALSE FALSE  TRUE"
   },
   {
-    "objectID": "blogs/history/history.html#the-tidyverse-20142016",
-    "href": "blogs/history/history.html#the-tidyverse-20142016",
-    "title": "The History of the R Language: From S to the Pharma Industry",
-    "section": "5. The tidyverse (2014–2016)",
-    "text": "5. The tidyverse (2014–2016)\nPackages such as dplyr (2014) and tidyr introduced a consistent, readable way to clean and reshape data. In 2016 they were brought together, with ggplot2 and others, as the tidyverse. Most modern R tutorials now teach this style."
+    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#factor-a-finite-set-of-clinical-categories",
+    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#factor-a-finite-set-of-clinical-categories",
+    "title": "Understanding Data Types in R Using Clinical Trial Data",
+    "section": "Factor: a finite set of clinical categories",
+    "text": "Factor: a finite set of clinical categories\nA factor represents a categorical variable with a fixed set of levels. Treatment arm is a clear clinical example.\nClinical source categories are often imported as character values. A factor is an R analysis representation you may choose after checking the metadata, controlled terminology, and values; it is not necessarily the physical type in the source dataset. Here, treatment starts as character and is intentionally converted to a factor with explicitly ordered levels.\n\nclinical_trial$treatment &lt;- factor(\n  clinical_trial$treatment,\n  levels = c(\"Placebo\", \"Active\")\n)\n\nclinical_trial$treatment\n\n[1] Placebo Active  Placebo Active  Placebo Active \nLevels: Placebo Active\n\nclass(clinical_trial$treatment)\n\n[1] \"factor\"\n\nlevels(clinical_trial$treatment)\n\n[1] \"Placebo\" \"Active\" \n\n\nThe levels tell R the categories that can occur, even if a category is absent from the current subset. Factors are often useful for statistical models and grouped tables because R can create category-specific contrasts or counts.\n\ntable(clinical_trial$treatment)\n\n\nPlacebo  Active \n      3       3 \n\n\nBy contrast, an ordinary character variable has no fixed clinical category list. Choose factors deliberately:\n\nUse a factor for treatment arm, visit category, sex category, or disease stage.\nUse a character column for participant IDs, site names, or free text.\n\nWhen factor labels are not in the intended order, specify the levels explicitly.\n\n\n\n\n\n\nImportant\n\n\n\nDo not convert every text column to a factor automatically. Subject identifiers and free-text notes should remain character values."
   },
   {
-    "objectID": "blogs/history/history.html#r-in-the-pharma-industry",
-    "href": "blogs/history/history.html#r-in-the-pharma-industry",
-    "title": "The History of the R Language: From S to the Pharma Industry",
-    "section": "6. R in the pharma industry",
-    "text": "6. R in the pharma industry\nFor decades, SAS has been the standard for clinical trial analysis and regulatory submissions. Since the late 2010s, the industry has been adopting R alongside it:\n\nIndustry collaboration: pharma companies now build open-source R packages together. The pharmaverse brings together packages for clinical reporting, such as admiral (creating ADaM datasets), metacore/metatools (working with dataset specifications) and rtables/tern (building tables).\nRegulatory submissions: the R Consortium R Submissions Working Group has sent the US FDA test submissions built using R, starting with a pilot in 2021, to show that R-based work can go through the regulatory review process.\nValidation: groups such as the R Validation Hub publish guidance on how companies can show that R packages are reliable enough for regulated work.\n\nFor statistical programmers, this means R is becoming a core skill alongside SAS."
+    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#date-calendar-information",
+    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#date-calendar-information",
+    "title": "Understanding Data Types in R Using Clinical Trial Data",
+    "section": "Date: calendar information",
+    "text": "Date: calendar information\nClinical date variables such as RFSTDTC are commonly stored in source data as ISO 8601 character values, for example \"2026-01-10\". Keep the source value as character, then create a separate R Date variable when you need date arithmetic. Date is an R class layered on an underlying numeric representation.\n\nclinical_trial$RFSTDTC\n\n[1] \"2026-01-10\" \"2026-01-10\" \"2026-01-11\" \"2026-01-11\" \"2026-01-12\"\n[6] \"2026-01-12\"\n\ntypeof(clinical_trial$RFSTDTC)\n\n[1] \"character\"\n\nclass(clinical_trial$RFSTDTC)\n\n[1] \"character\"\n\n\nConvert the ISO 8601 character values to a separate Date vector with as.Date():\n\nrfstdtc_date &lt;- as.Date(clinical_trial$RFSTDTC)\nclass(rfstdtc_date)\n\n[1] \"Date\"\n\ntypeof(rfstdtc_date)\n\n[1] \"double\"\n\nrfstdtc_date - rfstdtc_date[1]\n\nTime differences in days\n[1] 0 0 1 1 2 2\n\n\nThe subtraction returns the number of days from the first reference date. The original clinical_trial$RFSTDTC column remains character, while rfstdtc_date is the separate Date representation used for calculations.\n\nrfstdtc_date + 7\n\n[1] \"2026-01-17\" \"2026-01-17\" \"2026-01-18\" \"2026-01-18\" \"2026-01-19\"\n[6] \"2026-01-19\"\n\n\nFor date-time values that include clocks and time zones, use a package such as lubridate or R’s POSIXct/POSIXlt classes. This blog will remain focused on the base Date class."
   },
   {
-    "objectID": "blogs/history/history.html#r-today",
-    "href": "blogs/history/history.html#r-today",
-    "title": "The History of the R Language: From S to the Pharma Industry",
-    "section": "7. R today",
-    "text": "7. R today\n\nPosit: in 2022, RStudio the company renamed itself Posit to reflect its support for Python as well as R. The RStudio editor keeps its name.\nModelling and machine learning: the tidymodels packages are the modern way to build models in R, replacing the older caret package.\nWorking with other languages: R works with Python (through reticulate), SQL databases and C++ (through Rcpp), and Quarto creates reports, websites and books from R code. This website is built with Quarto."
+    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#distinguishing-the-data-frame-structure",
+    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#distinguishing-the-data-frame-structure",
+    "title": "Understanding Data Types in R Using Clinical Trial Data",
+    "section": "Distinguishing the data-frame structure",
+    "text": "Distinguishing the data-frame structure\nA data frame is an R data structure that organizes vectors into rows and columns. Each column is a vector with one data type, while the data frame combines the columns for tabular analysis.\n\nclass(clinical_trial)\n\n[1] \"data.frame\"\n\ndim(clinical_trial)\n\n[1] 6 7\n\nstr(clinical_trial)\n\n'data.frame':   6 obs. of  7 variables:\n $ subject_id   : chr  \"P001\" \"P002\" \"P003\" \"P004\" ...\n $ age          : num  42 57 63 48 55 71\n $ dose_mg      : int  10 10 20 20 40 40\n $ adverse_event: logi  FALSE TRUE FALSE TRUE TRUE FALSE\n $ treatment    : Factor w/ 2 levels \"Placebo\",\"Active\": 1 2 1 2 1 2\n $ RFSTDTC      : chr  \"2026-01-10\" \"2026-01-10\" \"2026-01-11\" \"2026-01-11\" ...\n $ systolic_bp  : num  118 126 132 124 129 136\n\n\nThe output of str() is especially useful for beginners. It shows the number of observations, the number of variables, and the type of every clinical trial column.\nWe can access one column with $ or [[ ]]:\n\nclinical_trial$systolic_bp\n\n[1] 118 126 132 124 129 136\n\nclinical_trial[[\"treatment\"]]\n\n[1] Placebo Active  Placebo Active  Placebo Active \nLevels: Placebo Active\n\n\nWe can access rows and columns with [row, column]:\n\n# First three participants and selected columns\nclinical_trial[1:3, c(\"subject_id\", \"treatment\", \"systolic_bp\")]\n\n  subject_id treatment systolic_bp\n1       P001   Placebo         118\n2       P002    Active         126\n3       P003   Placebo         132"
   },
   {
-    "objectID": "blogs/history/history.html#conclusion",
-    "href": "blogs/history/history.html#conclusion",
-    "title": "The History of the R Language: From S to the Pharma Industry",
-    "section": "Conclusion",
-    "text": "Conclusion\nR started as a teaching project in New Zealand and became one of the most widely used languages for statistics and data science. Its free licence, huge package library and active community made it popular in universities. Industry collaboration and regulatory pilots are now making it a mainstream tool in pharma."
+    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#missing-clinical-values",
+    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#missing-clinical-values",
+    "title": "Understanding Data Types in R Using Clinical Trial Data",
+    "section": "Missing clinical values",
+    "text": "Missing clinical values\nMissing values are represented by NA, but NA must be handled correctly. It is not the character text \"NA\" and not the number zero.\n\nclinical_trial$weight_kg &lt;- c(68.2, 74.5, NA, 71.1, 80.3, 77.8)\nmean(clinical_trial$weight_kg)\n\n[1] NA\n\nmean(clinical_trial$weight_kg, na.rm = TRUE)\n\n[1] 74.38\n\n\nUsing na.rm = TRUE tells R to remove missing values only for that calculation. Before analysis, decide whether missing data should be excluded, retained for missingness reporting, or handled through an approved statistical method."
   },
   {
-    "objectID": "blogs/history/history.html#references",
-    "href": "blogs/history/history.html#references",
-    "title": "The History of the R Language: From S to the Pharma Industry",
-    "section": "References",
-    "text": "References\n\nR Project: What is R? https://www.r-project.org/about.html\nIhaka R., Gentleman R. (1996). R: A Language for Data Analysis and Graphics. Journal of Computational and Graphical Statistics, 5(3), 299–314.\nCRAN: https://cran.r-project.org\npharmaverse: https://pharmaverse.org\nR Consortium R Submissions Working Group: https://rconsortium.github.io/submissions-wg/"
+    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#reading-the-type-of-a-variable",
+    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#reading-the-type-of-a-variable",
+    "title": "Understanding Data Types in R Using Clinical Trial Data",
+    "section": "Reading the type of a variable",
+    "text": "Reading the type of a variable\nUse these checks to diagnose the representation of a clinical variable:\n\ntypeof(clinical_trial$systolic_bp)\n\n[1] \"double\"\n\nclass(clinical_trial$RFSTDTC)\n\n[1] \"character\"\n\nclass(rfstdtc_date)\n\n[1] \"Date\"\n\nclass(clinical_trial$treatment)\n\n[1] \"factor\"\n\nis.numeric(clinical_trial$age)\n\n[1] TRUE\n\nis.logical(clinical_trial$adverse_event)\n\n[1] TRUE\n\nis.factor(clinical_trial$treatment)\n\n[1] TRUE\n\nis.data.frame(clinical_trial)\n\n[1] TRUE\n\n\nRemember:\n\ntypeof() describes an object’s underlying R storage type.\nclass() describes the object’s broader R behavior and may include classes such as \"Date\" or \"factor\".\nis.numeric() and similar functions test whether a value can behave in a particular way."
   },
   {
-    "objectID": "blogs/RStudio/rstudio.html",
-    "href": "blogs/RStudio/rstudio.html",
-    "title": "Getting Started with RStudio",
-    "section": "",
-    "text": "In the RGui post you learned how R itself works: typing code at the prompt, running scripts and installing packages. RStudio does all of that too, but puts everything you need in one window and adds many time-saving features. It’s the editor most R programmers use every day, in pharma and elsewhere.\nBy the end of this post you’ll be able to:"
+    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#clinical-type-checking-checklist",
+    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#clinical-type-checking-checklist",
+    "title": "Understanding Data Types in R Using Clinical Trial Data",
+    "section": "Clinical type-checking checklist",
+    "text": "Clinical type-checking checklist\nBefore moving to later steps such as importing, cleaning, or modeling clinical trial data:\n\nAre subject identifiers stored as character values?\nAre laboratory measurements and vital signs numeric?\nAre counts and dose levels integer or numeric?\nAre adverse-event flags logical?\nAre treatment arms and visit categories factors?\nAre source dates such as RFSTDTC retained as ISO 8601 character values, with separate Date conversions created when needed?\nIs the study table a data frame or a data-frame-compatible structure?\nIs missing information consistently represented as NA?"
   },
   {
-    "objectID": "blogs/RStudio/rstudio.html#opening-rstudio",
-    "href": "blogs/RStudio/rstudio.html#opening-rstudio",
-    "title": "Getting Started with RStudio",
-    "section": "1. Opening RStudio",
-    "text": "1. Opening RStudio\nOpen RStudio, not R. On Windows, find it in the Start menu. On a Mac, open it from Applications.\nRStudio finds your R installation automatically. The Console shows the same R version message you saw in RGui, which confirms R is running inside RStudio."
-  },
-  {
-    "objectID": "blogs/RStudio/rstudio.html#the-four-panes",
-    "href": "blogs/RStudio/rstudio.html#the-four-panes",
-    "title": "Getting Started with RStudio",
-    "section": "2. The four panes",
-    "text": "2. The four panes\nRStudio’s window is split into four areas, called panes:\n\n\n\n\n\n\n\n\n\nLeft\nRight\n\n\n\n\nTop\nSource: your scripts and documents\nEnvironment: your data and objects\n\n\nBottom\nConsole: where R runs code\nFiles / Plots / Packages / Help / Viewer\n\n\n\n\n\n\nThe four panes of the RStudio window and what each one is for\n\n\n\n\n\n\n\n\nTip\n\n\n\nThe Source pane only appears once you open or create a file. If you see just three panes, go to File → New File → R Script.\n\n\n\nSource (top left)\nThis is where you write and save code. Each open file gets its own tab. Besides R scripts (.R), you can open Quarto documents (.qmd), CSV files and many other text files here.\n\n\nConsole (bottom left)\nThis is the same R console you used in RGui. Code you run from a script is sent here, and the results appear here. You can also type quick commands directly at the &gt; prompt.\nNext to it are two more tabs:\n\nTerminal: a command line for your computer, useful for Git or Quarto commands.\nBackground Jobs: runs long scripts in the background while you keep working.\n\n\n\nEnvironment (top right)\nThe Environment tab lists every object you’ve created in your session: data frames, vectors, functions and so on. For a data frame it shows the number of rows (obs.) and columns (variables).\n\nClick the blue arrow beside a data frame to see its columns.\nClick its name to open it in a spreadsheet-style viewer.\nClick the broom icon to remove all objects.\n\nThe same pane also has:\n\nHistory: every command you’ve run. Select one and click To Console or To Source to reuse it.\nConnections: connect to databases.\nGit: appears when your project uses Git version control.\n\n\n\nFiles, Plots, Packages, Help and Viewer (bottom right)\n\n\n\n\n\n\n\nTab\nWhat it’s for\n\n\n\n\nFiles\nBrowse, open, create, rename and delete files and folders in your project\n\n\nPlots\nShows charts you create. Use the arrows to move between plots and Export to save one as an image or PDF\n\n\nPackages\nLists installed packages. Tick a box to load a package, or click Install or Update\n\n\nHelp\nShows help pages for functions\n\n\nViewer\nShows web content such as interactive tables, HTML reports and Shiny apps"
-  },
-  {
-    "objectID": "blogs/RStudio/rstudio.html#projects-keep-each-piece-of-work-in-its-own-folder",
-    "href": "blogs/RStudio/rstudio.html#projects-keep-each-piece-of-work-in-its-own-folder",
-    "title": "Getting Started with RStudio",
-    "section": "3. Projects: keep each piece of work in its own folder",
-    "text": "3. Projects: keep each piece of work in its own folder\nAn RStudio project is a folder that holds everything for one piece of work: scripts, data and outputs. Projects are the single most useful habit to build early.\nWhen you open a project, RStudio:\n\nsets the working directory to the project folder, so you never need setwd()\nreopens the scripts you had open last time\nkeeps each project’s history separate\n\n\nCreate a project\n\nGo to File → New Project…\nChoose New Directory → New Project.\nEnter a folder name, for example my_first_project, and choose where to save it.\nClick Create Project.\n\nRStudio creates the folder and a file ending in .Rproj. To reopen the project later, double-click the .Rproj file, or use File → Recent Projects. The current project’s name is shown in the top-right corner of RStudio.\n\n\n\nA simple project layout\n\n\n\n\n\n\n\n\nTipA simple project layout\n\n\n\nInside your project folder, create subfolders such as data, programs and output. Then refer to files with relative paths, such as read.csv(\"data/adsl.csv\"). Your code will then work on any computer, as long as the project folder is copied as a whole."
-  },
-  {
-    "objectID": "blogs/RStudio/rstudio.html#writing-and-running-scripts",
-    "href": "blogs/RStudio/rstudio.html#writing-and-running-scripts",
-    "title": "Getting Started with RStudio",
-    "section": "4. Writing and running scripts",
-    "text": "4. Writing and running scripts\n\nCreate a script\nGo to File → New File → R Script (or press Ctrl + Shift + N). Type:\n# My first RStudio script\nages &lt;- c(45, 62, 38, 51, 70)\nmean(ages)\nsummary(ages)\nhist(ages, main = \"Age distribution\", xlab = \"Age (years)\")\n\n\nRun code\n\n\n\n\n\n\n\n\nTo run…\nWindows\nMac\n\n\n\n\nThe current line, or the lines you’ve selected\nCtrl + Enter\nCmd + Return\n\n\nThe whole script\nCtrl + Alt + R\nCmd + Option + R\n\n\nThe whole script, using the Source button\nCtrl + Shift + S\nCmd + Shift + S\n\n\n\nYou can also click the Run button at the top of the Source pane.\nAfter running the script above, you’ll see the results in the Console, ages listed in the Environment tab, and a histogram in the Plots tab: all four panes working together.\n\n\nSave the script\nPress Ctrl + S (Cmd + S on a Mac) and give it a name, for example first_script.R. An unsaved script shows its name in red with an asterisk in the tab.\n\n\nHelpful editor features\n\nCode completion: start typing a function or object name and press Tab to see suggestions. Inside a function’s brackets, Tab lists its arguments.\nInstant help: put your cursor on a function name and press F1 to open its help page.\nBracket matching: RStudio adds closing brackets and quotes for you, and highlights matching pairs.\nError markers: a red cross in the margin warns you about a syntax error before you run the code.\nSection headings: a comment ending in four dashes, such as # Load data ----, creates a section you can jump to from the outline (the ≡ button at the top right of the Source pane)."
-  },
-  {
-    "objectID": "blogs/RStudio/rstudio.html#importing-data-without-code",
-    "href": "blogs/RStudio/rstudio.html#importing-data-without-code",
-    "title": "Getting Started with RStudio",
-    "section": "5. Importing data without code",
-    "text": "5. Importing data without code\nThe Environment tab has an Import Dataset button. It can read:\n\nFrom Text (base) or From Text (readr): CSV and other text files\nFrom Excel: .xls and .xlsx files\nFrom SAS, From SPSS and From Stata: statistical software files\n\nA preview window lets you check the data and the column types. The Code Preview box at the bottom shows the R code that does the import. Copy it into your script, so the import is saved and can be rerun.\nFor example, importing a SAS dataset generates code like this:\nlibrary(haven)\nadsl &lt;- read_sas(\"data/adsl.sas7bdat\")\nView(adsl)"
-  },
-  {
-    "objectID": "blogs/RStudio/rstudio.html#settings-to-change-on-day-one",
-    "href": "blogs/RStudio/rstudio.html#settings-to-change-on-day-one",
-    "title": "Getting Started with RStudio",
-    "section": "6. Settings to change on day one",
-    "text": "6. Settings to change on day one\nOpen Tools → Global Options… (on a Mac, also under RStudio → Settings…).\n\nDon’t save your workspace\nGo to General → Basic and:\n\nuntick “Restore .RData into workspace at startup”\nset “Save workspace to .RData on exit” to Never\n\nEach session then starts clean, and everything you need comes from your saved scripts. This is the same advice as in the RGui post: it makes your work reproducible, which is essential in regulated pharma work.\n\n\nOther useful settings\n\n\n\n\n\n\n\n\nWhere\nSetting\nWhy\n\n\n\n\nAppearance\nEditor theme and font size\nA dark theme such as Tomorrow Night is easier on the eyes for long sessions\n\n\nCode → Editing\nUse native pipe operator\nMakes the pipe shortcut insert R’s built-in pipe instead of %&gt;% (needs R 4.1 or later)\n\n\nCode → Display\nUse rainbow parentheses\nGives each pair of brackets its own colour, which makes nested code easier to read\n\n\nPane Layout\nChoose what goes in each pane\nMove panes and tabs to suit the way you work"
-  },
-  {
-    "objectID": "blogs/RStudio/rstudio.html#keyboard-shortcuts-worth-learning",
-    "href": "blogs/RStudio/rstudio.html#keyboard-shortcuts-worth-learning",
-    "title": "Getting Started with RStudio",
-    "section": "7. Keyboard shortcuts worth learning",
-    "text": "7. Keyboard shortcuts worth learning\n\n\n\n\n\n\n\n\nAction\nWindows\nMac\n\n\n\n\nRun current line or selection\nCtrl + Enter\nCmd + Return\n\n\nRun whole script\nCtrl + Alt + R\nCmd + Option + R\n\n\nNew R script\nCtrl + Shift + N\nCmd + Shift + N\n\n\nSave\nCtrl + S\nCmd + S\n\n\nInsert assignment arrow &lt;-\nAlt + -\nOption + -\n\n\nInsert pipe\nCtrl + Shift + M\nCmd + Shift + M\n\n\nComment or uncomment lines\nCtrl + Shift + C\nCmd + Shift + C\n\n\nReformat selected code\nCtrl + Shift + A\nCmd + Shift + A\n\n\nClear the console\nCtrl + L\nCtrl + L\n\n\nMove cursor to Source / Console\nCtrl + 1 / Ctrl + 2\nCtrl + 1 / Ctrl + 2\n\n\nHelp for function under cursor\nF1\nF1\n\n\nShow all shortcuts\nAlt + Shift + K\nOption + Shift + K"
-  },
-  {
-    "objectID": "blogs/RStudio/rstudio.html#beyond-scripts-quarto-documents",
-    "href": "blogs/RStudio/rstudio.html#beyond-scripts-quarto-documents",
-    "title": "Getting Started with RStudio",
-    "section": "8. Beyond scripts: Quarto documents",
-    "text": "8. Beyond scripts: Quarto documents\nRStudio can also create Quarto documents (.qmd), which mix text and R code to produce reports in HTML, Word or PDF. Go to File → New File → Quarto Document…, write your text and code, and click Render.\nThis blog is itself written in Quarto documents. Reports like this are a great way to share an analysis with its code and results together. We’ll cover Quarto in a future post."
-  },
-  {
-    "objectID": "blogs/RStudio/rstudio.html#rgui-and-rstudio-compared",
-    "href": "blogs/RStudio/rstudio.html#rgui-and-rstudio-compared",
-    "title": "Getting Started with RStudio",
-    "section": "9. RGui and RStudio compared",
-    "text": "9. RGui and RStudio compared\n\n\n\n\n\n\n\n\nTask\nRGui\nRStudio\n\n\n\n\nRun code\nConsole or script window\nConsole or Source pane\n\n\nRun current line\nCtrl + R\nCtrl + Enter\n\n\nSee your objects\nls()\nEnvironment tab\n\n\nView a data frame\nView() in a separate window\nClick its name in Environment\n\n\nPlots\nSeparate graphics window\nPlots tab, with history and Export\n\n\nInstall packages\nPackages menu\nPackages tab, or install.packages()\n\n\nOrganise work\nSet the working folder by hand\nProjects set it automatically\n\n\nCode completion and error checking\nBasic\nBuilt in"
-  },
-  {
-    "objectID": "blogs/RStudio/rstudio.html#try-it-yourself",
-    "href": "blogs/RStudio/rstudio.html#try-it-yourself",
-    "title": "Getting Started with RStudio",
-    "section": "10. Try it yourself",
-    "text": "10. Try it yourself\n\nCreate a new project called rstudio_practice.\nIn the Files tab, create a folder called programs.\nCreate a new R script and enter:\n\nadsl &lt;- data.frame(\n  USUBJID = c(\"01-001\", \"01-002\", \"01-003\", \"01-004\"),\n  TRT01A  = c(\"Placebo\", \"Drug A\", \"Placebo\", \"Drug A\"),\n  AGE     = c(45, 62, 38, 51)\n)\n\nsummary(adsl$AGE)\ntable(adsl$TRT01A)\nbarplot(table(adsl$TRT01A), main = \"Subjects per treatment\")\n\nSave it as programs/practice.R and run the whole script.\nFind adsl in the Environment tab and click its name to view it.\nExport the bar chart from the Plots tab as a PNG file.\nClose RStudio, reopen the project from its .Rproj file, and check that your script reopens."
-  },
-  {
-    "objectID": "blogs/RStudio/rstudio.html#summary",
-    "href": "blogs/RStudio/rstudio.html#summary",
-    "title": "Getting Started with RStudio",
+    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#summary",
+    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#summary",
+    "title": "Understanding Data Types in R Using Clinical Trial Data",
     "section": "Summary",
-    "text": "Summary\n\nRStudio has four panes: Source, Console, Environment and Files/Plots/Packages/Help.\nUse a project for each piece of work, so the working folder is always set correctly.\nWrite code in scripts and run it with Ctrl + Enter.\nTurn off saving and restoring .RData, so every session starts clean.\nLearn a few shortcuts: Ctrl + Enter, Alt + -, Ctrl + Shift + M and F1."
+    "text": "Summary\nR classes can differ from their underlying storage types. For example, a factor has integer storage codes plus its category levels, while a Date has numeric storage but date-specific class behavior. Use class() to check the R class and typeof() to inspect underlying storage; factor codes are not clinical measurements.\n\n\n\n\n\n\n\n\n\nR class or representation\nTypical underlying storage\nClinical example\nTypical use\n\n\n\n\nCharacter\nCharacter\nSubject ID, source RFSTDTC\nLabels, text, and ISO 8601 source values\n\n\nNumeric/double\nDouble\nAge, systolic blood pressure\nMeasurements and calculations\n\n\nInteger\nInteger\nDose count, event count\nWhole-number values\n\n\nLogical\nLogical\nTeaching example: adverse-event flag\nTRUE/FALSE filtering\n\n\nFactor\nInteger codes with levels\nTreatment arm, visit type\nFinite clinical categories\n\n\nDate class\nDouble (days from 1970-01-01)\nConverted rfstdtc_date\nCalendar dates and date arithmetic\n\n\nData frame\nList of equal-length columns\nClinical trial table\nRows of participants and column variables\n\n\n\nCorrect data types make the next R steps safer and more meaningful. A numeric laboratory result can be summarized, a factor can be modeled as a category, a Date can support visit analysis, and a data frame keeps the clinical observations together in a tabular structure."
   },
   {
-    "objectID": "blogs/RStudio/rstudio.html#next-steps",
-    "href": "blogs/RStudio/rstudio.html#next-steps",
-    "title": "Getting Started with RStudio",
+    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#up-next",
+    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#up-next",
+    "title": "Understanding Data Types in R Using Clinical Trial Data",
+    "section": "Up next",
+    "text": "Up next\nVariables and Assignment Operators"
+  },
+  {
+    "objectID": "blogs/index.html",
+    "href": "blogs/index.html",
+    "title": "R Blogging",
+    "section": "",
+    "text": "Getting Started with RGui: R’s Built-in Console\n\n\n\nR Basics\n\nSoftware\n\n\n\n\nA complete beginner’s tour of RGui, the window that comes with R on Windows: opening it, running code, writing scripts, every menu and toolbar button, packages, data, plots, help and shortcuts.\n\n\n\n\n\n\nOct 20, 2024\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nGetting Started with RStudio\n\n\n\nR Basics\n\nSoftware\n\nSetup\n\n\n\n\nA beginner’s tour of RStudio: the four panes, projects, writing and running scripts, the most useful tabs, settings worth changing on day one, and the keyboard shortcuts that save the most time.\n\n\n\n\n\n\nDec 6, 2026\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nHow to Install R and RStudio on Windows and Mac\n\n\n\nSetup\n\nR Basics\n\n\n\n\nA step-by-step guide to installing R and RStudio on Windows and macOS, checking the installation works, and the extra tools some packages need.\n\n\n\n\n\n\nSep 29, 2024\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nThe History of the R Language: From S to the Pharma Industry\n\n\n\nHistory\n\nR Basics\n\nPharma\n\n\n\n\nHow R grew from a university teaching project into one of the main languages for statistics and data science, and why the pharma industry is now adopting it.\n\n\n\n\n\n\nSep 18, 2024\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nUnderstanding Data Types in R Using Clinical Trial Data\n\n\n\nR\n\nData Types\n\nClinical Trials\n\n\n\n\n\n\n\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "blogs/Install/install.html",
+    "href": "blogs/Install/install.html",
+    "title": "How to Install R and RStudio on Windows and Mac",
+    "section": "",
+    "text": "R and RStudio are two separate programs, and you need both:\n\nR is the language itself. It does all the calculations.\nRStudio is the editor you write R code in. It gives you a script window, a console, a list of your data objects and a plot window in one place.\n\nRStudio does not include R, so always install R first, then RStudio. Both are free.\n\n\n\n\n\n\nNote\n\n\n\nRStudio is made by Posit (the company changed its name from RStudio to Posit in 2022). The software is still called RStudio, but you download it from posit.co.\n\n\n\n\n\n\n\n\nTipCan’t install software on your work laptop?\n\n\n\nPosit Cloud (posit.cloud) runs RStudio in your web browser with nothing to install. The free plan is enough for working through tutorials."
+  },
+  {
+    "objectID": "blogs/Install/install.html#before-you-start",
+    "href": "blogs/Install/install.html#before-you-start",
+    "title": "How to Install R and RStudio on Windows and Mac",
+    "section": "",
+    "text": "R and RStudio are two separate programs, and you need both:\n\nR is the language itself. It does all the calculations.\nRStudio is the editor you write R code in. It gives you a script window, a console, a list of your data objects and a plot window in one place.\n\nRStudio does not include R, so always install R first, then RStudio. Both are free.\n\n\n\n\n\n\nNote\n\n\n\nRStudio is made by Posit (the company changed its name from RStudio to Posit in 2022). The software is still called RStudio, but you download it from posit.co.\n\n\n\n\n\n\n\n\nTipCan’t install software on your work laptop?\n\n\n\nPosit Cloud (posit.cloud) runs RStudio in your web browser with nothing to install. The free plan is enough for working through tutorials."
+  },
+  {
+    "objectID": "blogs/Install/install.html#windows",
+    "href": "blogs/Install/install.html#windows",
+    "title": "How to Install R and RStudio on Windows and Mac",
+    "section": "Windows",
+    "text": "Windows\n\nStep 1: Download R\n\nGo to the CRAN website: https://cran.r-project.org\nClick Download R for Windows.\nClick base (CRAN describes this as the option to use if you are installing R for the first time).\nClick Download R x.y.z for Windows. The page always shows the latest version.\n\n\n\nStep 2: Install R\n\nOpen the downloaded .exe file.\nChoose your installation language.\nKeep the default options unless you have a specific reason to change them, then click Finish.\n\n\n\n\n\n\n\nNote\n\n\n\nYou don’t need administrator rights. Without them, R installs into your own user folder.\n\n\n\n\nStep 3 (optional): Install Rtools\nMost packages install from ready-made Windows versions and don’t need this step. A few packages, and packages installed from GitHub, need to be built from source code, and that needs Rtools.\n\nGo to https://cran.r-project.org/bin/windows/Rtools/\nDownload the Rtools version that matches your R version (for example, Rtools 4.5 for R 4.5.x).\nRun the installer with the default options.\n\n\n\nStep 4: Download and install RStudio\n\nGo to https://posit.co/download/rstudio-desktop/\nDownload RStudio Desktop for Windows. Check that your version of Windows is supported on that page.\nOpen the downloaded .exe file and keep the default options."
+  },
+  {
+    "objectID": "blogs/Install/install.html#macos",
+    "href": "blogs/Install/install.html#macos",
+    "title": "How to Install R and RStudio on Windows and Mac",
+    "section": "macOS",
+    "text": "macOS\n\nStep 1: Check which type of Mac you have\nClick the Apple menu → About This Mac:\n\nChip: Apple M1, M2, M3… means you have an Apple silicon Mac. You need the arm64 installer.\nProcessor: Intel… means you have an Intel Mac. You need the x86_64 installer.\n\n\n\nStep 2: Download and install R\n\nGo to https://cran.r-project.org and click Download R for macOS.\nDownload the .pkg file that matches your Mac: R-x.y.z-arm64.pkg (Apple silicon) or R-x.y.z-x86_64.pkg (Intel).\nOpen the .pkg file and follow the prompts. Click Continue, then Install, and enter your Mac password when asked.\n\n\n\nStep 3 (optional): Install developer tools\nLike Rtools on Windows, this is only needed for packages that must be built from source code. Most users can skip it.\nOpen Terminal and run:\nxcode-select --install\nFollow the on-screen instructions. Some packages also need XQuartz (graphics) or GNU Fortran. The CRAN macOS page links to both if you need them.\n\n\nStep 4: Download and install RStudio\n\nGo to https://posit.co/download/rstudio-desktop/ and download RStudio Desktop for macOS (.dmg file). Check that your macOS version is supported on that page.\nOpen the .dmg file and drag the RStudio icon into the Applications folder.\nOpen RStudio from Applications. The first time, macOS may ask you to confirm that you want to open an app downloaded from the internet."
+  },
+  {
+    "objectID": "blogs/Install/install.html#linux-quick-note",
+    "href": "blogs/Install/install.html#linux-quick-note",
+    "title": "How to Install R and RStudio on Windows and Mac",
+    "section": "Linux (quick note)",
+    "text": "Linux (quick note)\nOn Ubuntu, R is installed from the CRAN software repository using apt. Follow the copy-and-paste commands on https://cran.r-project.org/bin/linux/ubuntu/, then download the RStudio .deb file from the Posit download page."
+  },
+  {
+    "objectID": "blogs/Install/install.html#check-that-everything-works",
+    "href": "blogs/Install/install.html#check-that-everything-works",
+    "title": "How to Install R and RStudio on Windows and Mac",
+    "section": "Check that everything works",
+    "text": "Check that everything works\nOpen RStudio (not R). Click in the Console pane, type the following and press Enter:\n2 + 2\nR.version.string\nYou should see:\n[1] 4\n[1] \"R version x.y.z (...)\"\nIf you see this, R and RStudio are installed and working together.\n\n\n\n\n\n\nWarning“R not found” message?\n\n\n\nIf RStudio says it can’t find R, R either didn’t install or was installed after RStudio was opened. Reinstall R, then restart RStudio."
+  },
+  {
+    "objectID": "blogs/Install/install.html#tips",
+    "href": "blogs/Install/install.html#tips",
+    "title": "How to Install R and RStudio on Windows and Mac",
+    "section": "Tips",
+    "text": "Tips\n\nKeep your computer’s operating system up to date to avoid compatibility problems.\nUpdate R about once a year. A new R version (x.y.0) comes out each spring. After moving to a new x.y version, you need to reinstall your packages.\nPackage dependencies: some packages need extra system libraries. R normally tells you what’s missing when you install the package.\n\n\n\n\n\n\n\nImportantWorking in pharma? Don’t always upgrade to the latest version\n\n\n\nIn regulated work (for example, clinical trial analysis), teams usually work in a validated environment with fixed versions of R and its packages, so results can be reproduced exactly. Don’t upgrade R or packages on a project without checking your company’s process. For your own projects, the renv package records the exact package versions a project uses so you can rebuild the same setup later."
+  },
+  {
+    "objectID": "blogs/Install/install.html#next-steps",
+    "href": "blogs/Install/install.html#next-steps",
+    "title": "How to Install R and RStudio on Windows and Mac",
     "section": "Next steps",
-    "text": "Next steps\nNow that your workspace is set up, the next post covers the building blocks of R: objects, vectors, data types and missing values."
+    "text": "Next steps\nNow that R and RStudio are installed, read Getting Started with RGui: R’s Built-in Console to write your first R code."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "PharmaTechHub",
+    "section": "",
+    "text": "Welcome to [PharmaTechHub], a space dedicated to Science and Technology Whether you’re just starting your journey in entry-level, mid-level, or an experienced-level and looking for new insights, this website is designed to provide you with easy-to-follow tutorials and real-world examples to help you guide and improve your programming skills.\nHere, you’ll find:\n\nStep-by-step tutorials for beginners, intermediates and advanced users alike, covering everything from data manipulation and visualization to machine learning and statistical analysis.\nIn-depth guides from base to advanced programming skills along with some of the popular languages like SAS, R, Python and more…. with hands-on examples that you can apply in your day to day life.\nTips and tricks to help you solve common problems, optimize your coding skills, and make the most powerful features in programming languages.\n\nWhether you’re using any language for\n\n\n\n\n\n\nTip\n\n\n\n\nData analysis\nVisualization\nAutomation\nBuilding interactive dashboards\n\n\n\nthis blog is here to make your experience more efficient and enjoyable. I believe in learning by doing, so every post is filled with code examples and practical applications that you can test and implement on your own.\nFeel free to explore, share your feedback, and suggest topics that you’d like to see covered in future posts. My goal is to build a community where Pharma Tech enthusiasts of all levels can learn, grow, and share their knowledge.\nLet’s code and explore the world of data together with all languages which are using in Pharma industry!"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About Me",
+    "section": "",
+    "text": "Hi, I’m Arun Kumar Mahesh, working as a statistical programmer with overall 10+ years of experience in pharma domain. I have a passion for solving complex problems through coding and data analysis, which has led me to explore the power of R programming. My goal is to share valuable insights and practical knowledge with others in this field and helping them to improve their skills and achieve their goals."
   },
   {
     "objectID": "blogs/R_program/R.html",
@@ -287,80 +294,171 @@
     "text": "Next steps\nWhen you’re comfortable with RGui, move on to Getting Started with RStudio, which puts your script, console, data and plots in one window and adds many time-saving features. Everything you learned here works the same way in RStudio."
   },
   {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About Me",
+    "objectID": "blogs/RStudio/rstudio.html",
+    "href": "blogs/RStudio/rstudio.html",
+    "title": "Getting Started with RStudio",
     "section": "",
-    "text": "Hi, I’m Arun Kumar Mahesh, working as a statistical programmer with overall 10+ years of experience in pharma domain. I have a passion for solving complex problems through coding and data analysis, which has led me to explore the power of R programming. My goal is to share valuable insights and practical knowledge with others in this field and helping them to improve their skills and achieve their goals."
+    "text": "In the RGui post you learned how R itself works: typing code at the prompt, running scripts and installing packages. RStudio does all of that too, but puts everything you need in one window and adds many time-saving features. It’s the editor most R programmers use every day, in pharma and elsewhere.\nBy the end of this post you’ll be able to:"
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "PharmaTechHub",
-    "section": "",
-    "text": "Welcome to [PharmaTechHub], a space dedicated to Science and Technology Whether you’re just starting your journey in entry-level, mid-level, or an experienced-level and looking for new insights, this website is designed to provide you with easy-to-follow tutorials and real-world examples to help you guide and improve your programming skills.\nHere, you’ll find:\n\nStep-by-step tutorials for beginners, intermediates and advanced users alike, covering everything from data manipulation and visualization to machine learning and statistical analysis.\nIn-depth guides from base to advanced programming skills along with some of the popular languages like SAS, R, Python and more…. with hands-on examples that you can apply in your day to day life.\nTips and tricks to help you solve common problems, optimize your coding skills, and make the most powerful features in programming languages.\n\nWhether you’re using any language for\n\n\n\n\n\n\nTip\n\n\n\n\nData analysis\nVisualization\nAutomation\nBuilding interactive dashboards\n\n\n\nthis blog is here to make your experience more efficient and enjoyable. I believe in learning by doing, so every post is filled with code examples and practical applications that you can test and implement on your own.\nFeel free to explore, share your feedback, and suggest topics that you’d like to see covered in future posts. My goal is to build a community where Pharma Tech enthusiasts of all levels can learn, grow, and share their knowledge.\nLet’s code and explore the world of data together with all languages which are using in Pharma industry!"
+    "objectID": "blogs/RStudio/rstudio.html#opening-rstudio",
+    "href": "blogs/RStudio/rstudio.html#opening-rstudio",
+    "title": "Getting Started with RStudio",
+    "section": "1. Opening RStudio",
+    "text": "1. Opening RStudio\nOpen RStudio, not R. On Windows, find it in the Start menu. On a Mac, open it from Applications.\nRStudio finds your R installation automatically. The Console shows the same R version message you saw in RGui, which confirms R is running inside RStudio."
   },
   {
-    "objectID": "blogs/Install/install.html",
-    "href": "blogs/Install/install.html",
-    "title": "How to Install R and RStudio on Windows and Mac",
-    "section": "",
-    "text": "R and RStudio are two separate programs, and you need both:\n\nR is the language itself. It does all the calculations.\nRStudio is the editor you write R code in. It gives you a script window, a console, a list of your data objects and a plot window in one place.\n\nRStudio does not include R, so always install R first, then RStudio. Both are free.\n\n\n\n\n\n\nNote\n\n\n\nRStudio is made by Posit (the company changed its name from RStudio to Posit in 2022). The software is still called RStudio, but you download it from posit.co.\n\n\n\n\n\n\n\n\nTipCan’t install software on your work laptop?\n\n\n\nPosit Cloud (posit.cloud) runs RStudio in your web browser with nothing to install. The free plan is enough for working through tutorials."
+    "objectID": "blogs/RStudio/rstudio.html#the-four-panes",
+    "href": "blogs/RStudio/rstudio.html#the-four-panes",
+    "title": "Getting Started with RStudio",
+    "section": "2. The four panes",
+    "text": "2. The four panes\nRStudio’s window is split into four areas, called panes:\n\n\n\n\n\n\n\n\n\nLeft\nRight\n\n\n\n\nTop\nSource: your scripts and documents\nEnvironment: your data and objects\n\n\nBottom\nConsole: where R runs code\nFiles / Plots / Packages / Help / Viewer\n\n\n\n\n\n\nThe four panes of the RStudio window and what each one is for\n\n\n\n\n\n\n\n\nTip\n\n\n\nThe Source pane only appears once you open or create a file. If you see just three panes, go to File → New File → R Script.\n\n\n\nSource (top left)\nThis is where you write and save code. Each open file gets its own tab. Besides R scripts (.R), you can open Quarto documents (.qmd), CSV files and many other text files here.\n\n\nConsole (bottom left)\nThis is the same R console you used in RGui. Code you run from a script is sent here, and the results appear here. You can also type quick commands directly at the &gt; prompt.\nNext to it are two more tabs:\n\nTerminal: a command line for your computer, useful for Git or Quarto commands.\nBackground Jobs: runs long scripts in the background while you keep working.\n\n\n\nEnvironment (top right)\nThe Environment tab lists every object you’ve created in your session: data frames, vectors, functions and so on. For a data frame it shows the number of rows (obs.) and columns (variables).\n\nClick the blue arrow beside a data frame to see its columns.\nClick its name to open it in a spreadsheet-style viewer.\nClick the broom icon to remove all objects.\n\nThe same pane also has:\n\nHistory: every command you’ve run. Select one and click To Console or To Source to reuse it.\nConnections: connect to databases.\nGit: appears when your project uses Git version control.\n\n\n\nFiles, Plots, Packages, Help and Viewer (bottom right)\n\n\n\n\n\n\n\nTab\nWhat it’s for\n\n\n\n\nFiles\nBrowse, open, create, rename and delete files and folders in your project\n\n\nPlots\nShows charts you create. Use the arrows to move between plots and Export to save one as an image or PDF\n\n\nPackages\nLists installed packages. Tick a box to load a package, or click Install or Update\n\n\nHelp\nShows help pages for functions\n\n\nViewer\nShows web content such as interactive tables, HTML reports and Shiny apps"
   },
   {
-    "objectID": "blogs/Install/install.html#before-you-start",
-    "href": "blogs/Install/install.html#before-you-start",
-    "title": "How to Install R and RStudio on Windows and Mac",
-    "section": "",
-    "text": "R and RStudio are two separate programs, and you need both:\n\nR is the language itself. It does all the calculations.\nRStudio is the editor you write R code in. It gives you a script window, a console, a list of your data objects and a plot window in one place.\n\nRStudio does not include R, so always install R first, then RStudio. Both are free.\n\n\n\n\n\n\nNote\n\n\n\nRStudio is made by Posit (the company changed its name from RStudio to Posit in 2022). The software is still called RStudio, but you download it from posit.co.\n\n\n\n\n\n\n\n\nTipCan’t install software on your work laptop?\n\n\n\nPosit Cloud (posit.cloud) runs RStudio in your web browser with nothing to install. The free plan is enough for working through tutorials."
+    "objectID": "blogs/RStudio/rstudio.html#projects-keep-each-piece-of-work-in-its-own-folder",
+    "href": "blogs/RStudio/rstudio.html#projects-keep-each-piece-of-work-in-its-own-folder",
+    "title": "Getting Started with RStudio",
+    "section": "3. Projects: keep each piece of work in its own folder",
+    "text": "3. Projects: keep each piece of work in its own folder\nAn RStudio project is a folder that holds everything for one piece of work: scripts, data and outputs. Projects are the single most useful habit to build early.\nWhen you open a project, RStudio:\n\nsets the working directory to the project folder, so you never need setwd()\nreopens the scripts you had open last time\nkeeps each project’s history separate\n\n\nCreate a project\n\nGo to File → New Project…\nChoose New Directory → New Project.\nEnter a folder name, for example my_first_project, and choose where to save it.\nClick Create Project.\n\nRStudio creates the folder and a file ending in .Rproj. To reopen the project later, double-click the .Rproj file, or use File → Recent Projects. The current project’s name is shown in the top-right corner of RStudio.\n\n\n\nA simple project layout\n\n\n\n\n\n\n\n\nTipA simple project layout\n\n\n\nInside your project folder, create subfolders such as data, programs and output. Then refer to files with relative paths, such as read.csv(\"data/adsl.csv\"). Your code will then work on any computer, as long as the project folder is copied as a whole."
   },
   {
-    "objectID": "blogs/Install/install.html#windows",
-    "href": "blogs/Install/install.html#windows",
-    "title": "How to Install R and RStudio on Windows and Mac",
-    "section": "Windows",
-    "text": "Windows\n\nStep 1: Download R\n\nGo to the CRAN website: https://cran.r-project.org\nClick Download R for Windows.\nClick base (CRAN describes this as the option to use if you are installing R for the first time).\nClick Download R x.y.z for Windows. The page always shows the latest version.\n\n\n\nStep 2: Install R\n\nOpen the downloaded .exe file.\nChoose your installation language.\nKeep the default options unless you have a specific reason to change them, then click Finish.\n\n\n\n\n\n\n\nNote\n\n\n\nYou don’t need administrator rights. Without them, R installs into your own user folder.\n\n\n\n\nStep 3 (optional): Install Rtools\nMost packages install from ready-made Windows versions and don’t need this step. A few packages, and packages installed from GitHub, need to be built from source code, and that needs Rtools.\n\nGo to https://cran.r-project.org/bin/windows/Rtools/\nDownload the Rtools version that matches your R version (for example, Rtools 4.5 for R 4.5.x).\nRun the installer with the default options.\n\n\n\nStep 4: Download and install RStudio\n\nGo to https://posit.co/download/rstudio-desktop/\nDownload RStudio Desktop for Windows. Check that your version of Windows is supported on that page.\nOpen the downloaded .exe file and keep the default options."
+    "objectID": "blogs/RStudio/rstudio.html#writing-and-running-scripts",
+    "href": "blogs/RStudio/rstudio.html#writing-and-running-scripts",
+    "title": "Getting Started with RStudio",
+    "section": "4. Writing and running scripts",
+    "text": "4. Writing and running scripts\n\nCreate a script\nGo to File → New File → R Script (or press Ctrl + Shift + N). Type:\n# My first RStudio script\nages &lt;- c(45, 62, 38, 51, 70)\nmean(ages)\nsummary(ages)\nhist(ages, main = \"Age distribution\", xlab = \"Age (years)\")\n\n\nRun code\n\n\n\n\n\n\n\n\nTo run…\nWindows\nMac\n\n\n\n\nThe current line, or the lines you’ve selected\nCtrl + Enter\nCmd + Return\n\n\nThe whole script\nCtrl + Alt + R\nCmd + Option + R\n\n\nThe whole script, using the Source button\nCtrl + Shift + S\nCmd + Shift + S\n\n\n\nYou can also click the Run button at the top of the Source pane.\nAfter running the script above, you’ll see the results in the Console, ages listed in the Environment tab, and a histogram in the Plots tab: all four panes working together.\n\n\nSave the script\nPress Ctrl + S (Cmd + S on a Mac) and give it a name, for example first_script.R. An unsaved script shows its name in red with an asterisk in the tab.\n\n\nHelpful editor features\n\nCode completion: start typing a function or object name and press Tab to see suggestions. Inside a function’s brackets, Tab lists its arguments.\nInstant help: put your cursor on a function name and press F1 to open its help page.\nBracket matching: RStudio adds closing brackets and quotes for you, and highlights matching pairs.\nError markers: a red cross in the margin warns you about a syntax error before you run the code.\nSection headings: a comment ending in four dashes, such as # Load data ----, creates a section you can jump to from the outline (the ≡ button at the top right of the Source pane)."
   },
   {
-    "objectID": "blogs/Install/install.html#macos",
-    "href": "blogs/Install/install.html#macos",
-    "title": "How to Install R and RStudio on Windows and Mac",
-    "section": "macOS",
-    "text": "macOS\n\nStep 1: Check which type of Mac you have\nClick the Apple menu → About This Mac:\n\nChip: Apple M1, M2, M3… means you have an Apple silicon Mac. You need the arm64 installer.\nProcessor: Intel… means you have an Intel Mac. You need the x86_64 installer.\n\n\n\nStep 2: Download and install R\n\nGo to https://cran.r-project.org and click Download R for macOS.\nDownload the .pkg file that matches your Mac: R-x.y.z-arm64.pkg (Apple silicon) or R-x.y.z-x86_64.pkg (Intel).\nOpen the .pkg file and follow the prompts. Click Continue, then Install, and enter your Mac password when asked.\n\n\n\nStep 3 (optional): Install developer tools\nLike Rtools on Windows, this is only needed for packages that must be built from source code. Most users can skip it.\nOpen Terminal and run:\nxcode-select --install\nFollow the on-screen instructions. Some packages also need XQuartz (graphics) or GNU Fortran. The CRAN macOS page links to both if you need them.\n\n\nStep 4: Download and install RStudio\n\nGo to https://posit.co/download/rstudio-desktop/ and download RStudio Desktop for macOS (.dmg file). Check that your macOS version is supported on that page.\nOpen the .dmg file and drag the RStudio icon into the Applications folder.\nOpen RStudio from Applications. The first time, macOS may ask you to confirm that you want to open an app downloaded from the internet."
+    "objectID": "blogs/RStudio/rstudio.html#importing-data-without-code",
+    "href": "blogs/RStudio/rstudio.html#importing-data-without-code",
+    "title": "Getting Started with RStudio",
+    "section": "5. Importing data without code",
+    "text": "5. Importing data without code\nThe Environment tab has an Import Dataset button. It can read:\n\nFrom Text (base) or From Text (readr): CSV and other text files\nFrom Excel: .xls and .xlsx files\nFrom SAS, From SPSS and From Stata: statistical software files\n\nA preview window lets you check the data and the column types. The Code Preview box at the bottom shows the R code that does the import. Copy it into your script, so the import is saved and can be rerun.\nFor example, importing a SAS dataset generates code like this:\nlibrary(haven)\nadsl &lt;- read_sas(\"data/adsl.sas7bdat\")\nView(adsl)"
   },
   {
-    "objectID": "blogs/Install/install.html#linux-quick-note",
-    "href": "blogs/Install/install.html#linux-quick-note",
-    "title": "How to Install R and RStudio on Windows and Mac",
-    "section": "Linux (quick note)",
-    "text": "Linux (quick note)\nOn Ubuntu, R is installed from the CRAN software repository using apt. Follow the copy-and-paste commands on https://cran.r-project.org/bin/linux/ubuntu/, then download the RStudio .deb file from the Posit download page."
+    "objectID": "blogs/RStudio/rstudio.html#settings-to-change-on-day-one",
+    "href": "blogs/RStudio/rstudio.html#settings-to-change-on-day-one",
+    "title": "Getting Started with RStudio",
+    "section": "6. Settings to change on day one",
+    "text": "6. Settings to change on day one\nOpen Tools → Global Options… (on a Mac, also under RStudio → Settings…).\n\nDon’t save your workspace\nGo to General → Basic and:\n\nuntick “Restore .RData into workspace at startup”\nset “Save workspace to .RData on exit” to Never\n\nEach session then starts clean, and everything you need comes from your saved scripts. This is the same advice as in the RGui post: it makes your work reproducible, which is essential in regulated pharma work.\n\n\nOther useful settings\n\n\n\n\n\n\n\n\nWhere\nSetting\nWhy\n\n\n\n\nAppearance\nEditor theme and font size\nA dark theme such as Tomorrow Night is easier on the eyes for long sessions\n\n\nCode → Editing\nUse native pipe operator\nMakes the pipe shortcut insert R’s built-in pipe instead of %&gt;% (needs R 4.1 or later)\n\n\nCode → Display\nUse rainbow parentheses\nGives each pair of brackets its own colour, which makes nested code easier to read\n\n\nPane Layout\nChoose what goes in each pane\nMove panes and tabs to suit the way you work"
   },
   {
-    "objectID": "blogs/Install/install.html#check-that-everything-works",
-    "href": "blogs/Install/install.html#check-that-everything-works",
-    "title": "How to Install R and RStudio on Windows and Mac",
-    "section": "Check that everything works",
-    "text": "Check that everything works\nOpen RStudio (not R). Click in the Console pane, type the following and press Enter:\n2 + 2\nR.version.string\nYou should see:\n[1] 4\n[1] \"R version x.y.z (...)\"\nIf you see this, R and RStudio are installed and working together.\n\n\n\n\n\n\nWarning“R not found” message?\n\n\n\nIf RStudio says it can’t find R, R either didn’t install or was installed after RStudio was opened. Reinstall R, then restart RStudio."
+    "objectID": "blogs/RStudio/rstudio.html#keyboard-shortcuts-worth-learning",
+    "href": "blogs/RStudio/rstudio.html#keyboard-shortcuts-worth-learning",
+    "title": "Getting Started with RStudio",
+    "section": "7. Keyboard shortcuts worth learning",
+    "text": "7. Keyboard shortcuts worth learning\n\n\n\n\n\n\n\n\nAction\nWindows\nMac\n\n\n\n\nRun current line or selection\nCtrl + Enter\nCmd + Return\n\n\nRun whole script\nCtrl + Alt + R\nCmd + Option + R\n\n\nNew R script\nCtrl + Shift + N\nCmd + Shift + N\n\n\nSave\nCtrl + S\nCmd + S\n\n\nInsert assignment arrow &lt;-\nAlt + -\nOption + -\n\n\nInsert pipe\nCtrl + Shift + M\nCmd + Shift + M\n\n\nComment or uncomment lines\nCtrl + Shift + C\nCmd + Shift + C\n\n\nReformat selected code\nCtrl + Shift + A\nCmd + Shift + A\n\n\nClear the console\nCtrl + L\nCtrl + L\n\n\nMove cursor to Source / Console\nCtrl + 1 / Ctrl + 2\nCtrl + 1 / Ctrl + 2\n\n\nHelp for function under cursor\nF1\nF1\n\n\nShow all shortcuts\nAlt + Shift + K\nOption + Shift + K"
   },
   {
-    "objectID": "blogs/Install/install.html#tips",
-    "href": "blogs/Install/install.html#tips",
-    "title": "How to Install R and RStudio on Windows and Mac",
-    "section": "Tips",
-    "text": "Tips\n\nKeep your computer’s operating system up to date to avoid compatibility problems.\nUpdate R about once a year. A new R version (x.y.0) comes out each spring. After moving to a new x.y version, you need to reinstall your packages.\nPackage dependencies: some packages need extra system libraries. R normally tells you what’s missing when you install the package.\n\n\n\n\n\n\n\nImportantWorking in pharma? Don’t always upgrade to the latest version\n\n\n\nIn regulated work (for example, clinical trial analysis), teams usually work in a validated environment with fixed versions of R and its packages, so results can be reproduced exactly. Don’t upgrade R or packages on a project without checking your company’s process. For your own projects, the renv package records the exact package versions a project uses so you can rebuild the same setup later."
+    "objectID": "blogs/RStudio/rstudio.html#beyond-scripts-quarto-documents",
+    "href": "blogs/RStudio/rstudio.html#beyond-scripts-quarto-documents",
+    "title": "Getting Started with RStudio",
+    "section": "8. Beyond scripts: Quarto documents",
+    "text": "8. Beyond scripts: Quarto documents\nRStudio can also create Quarto documents (.qmd), which mix text and R code to produce reports in HTML, Word or PDF. Go to File → New File → Quarto Document…, write your text and code, and click Render.\nThis blog is itself written in Quarto documents. Reports like this are a great way to share an analysis with its code and results together. We’ll cover Quarto in a future post."
   },
   {
-    "objectID": "blogs/Install/install.html#next-steps",
-    "href": "blogs/Install/install.html#next-steps",
-    "title": "How to Install R and RStudio on Windows and Mac",
+    "objectID": "blogs/RStudio/rstudio.html#rgui-and-rstudio-compared",
+    "href": "blogs/RStudio/rstudio.html#rgui-and-rstudio-compared",
+    "title": "Getting Started with RStudio",
+    "section": "9. RGui and RStudio compared",
+    "text": "9. RGui and RStudio compared\n\n\n\n\n\n\n\n\nTask\nRGui\nRStudio\n\n\n\n\nRun code\nConsole or script window\nConsole or Source pane\n\n\nRun current line\nCtrl + R\nCtrl + Enter\n\n\nSee your objects\nls()\nEnvironment tab\n\n\nView a data frame\nView() in a separate window\nClick its name in Environment\n\n\nPlots\nSeparate graphics window\nPlots tab, with history and Export\n\n\nInstall packages\nPackages menu\nPackages tab, or install.packages()\n\n\nOrganise work\nSet the working folder by hand\nProjects set it automatically\n\n\nCode completion and error checking\nBasic\nBuilt in"
+  },
+  {
+    "objectID": "blogs/RStudio/rstudio.html#try-it-yourself",
+    "href": "blogs/RStudio/rstudio.html#try-it-yourself",
+    "title": "Getting Started with RStudio",
+    "section": "10. Try it yourself",
+    "text": "10. Try it yourself\n\nCreate a new project called rstudio_practice.\nIn the Files tab, create a folder called programs.\nCreate a new R script and enter:\n\nadsl &lt;- data.frame(\n  USUBJID = c(\"01-001\", \"01-002\", \"01-003\", \"01-004\"),\n  TRT01A  = c(\"Placebo\", \"Drug A\", \"Placebo\", \"Drug A\"),\n  AGE     = c(45, 62, 38, 51)\n)\n\nsummary(adsl$AGE)\ntable(adsl$TRT01A)\nbarplot(table(adsl$TRT01A), main = \"Subjects per treatment\")\n\nSave it as programs/practice.R and run the whole script.\nFind adsl in the Environment tab and click its name to view it.\nExport the bar chart from the Plots tab as a PNG file.\nClose RStudio, reopen the project from its .Rproj file, and check that your script reopens."
+  },
+  {
+    "objectID": "blogs/RStudio/rstudio.html#summary",
+    "href": "blogs/RStudio/rstudio.html#summary",
+    "title": "Getting Started with RStudio",
+    "section": "Summary",
+    "text": "Summary\n\nRStudio has four panes: Source, Console, Environment and Files/Plots/Packages/Help.\nUse a project for each piece of work, so the working folder is always set correctly.\nWrite code in scripts and run it with Ctrl + Enter.\nTurn off saving and restoring .RData, so every session starts clean.\nLearn a few shortcuts: Ctrl + Enter, Alt + -, Ctrl + Shift + M and F1."
+  },
+  {
+    "objectID": "blogs/RStudio/rstudio.html#next-steps",
+    "href": "blogs/RStudio/rstudio.html#next-steps",
+    "title": "Getting Started with RStudio",
     "section": "Next steps",
-    "text": "Next steps\nNow that R and RStudio are installed, read Getting Started with RGui: R’s Built-in Console to write your first R code."
+    "text": "Next steps\nNow that your workspace is set up, the next post covers the building blocks of R: objects, vectors, data types and missing values."
   },
   {
-    "objectID": "blogs/index.html",
-    "href": "blogs/index.html",
-    "title": "R Blogging",
+    "objectID": "blogs/history/history.html",
+    "href": "blogs/history/history.html",
+    "title": "The History of the R Language: From S to the Pharma Industry",
     "section": "",
-    "text": "Getting Started with RGui: R’s Built-in Console\n\n\n\nR Basics\n\nSoftware\n\n\n\n\nA complete beginner’s tour of RGui, the window that comes with R on Windows: opening it, running code, writing scripts, every menu and toolbar button, packages, data, plots, help and shortcuts.\n\n\n\n\n\n\nOct 20, 2024\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nGetting Started with RStudio\n\n\n\nR Basics\n\nSoftware\n\nSetup\n\n\n\n\nA beginner’s tour of RStudio: the four panes, projects, writing and running scripts, the most useful tabs, settings worth changing on day one, and the keyboard shortcuts that save the most time.\n\n\n\n\n\n\nDec 6, 2026\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nHow to Install R and RStudio on Windows and Mac\n\n\n\nSetup\n\nR Basics\n\n\n\n\nA step-by-step guide to installing R and RStudio on Windows and macOS, checking the installation works, and the extra tools some packages need.\n\n\n\n\n\n\nSep 29, 2024\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nThe History of the R Language: From S to the Pharma Industry\n\n\n\nHistory\n\nR Basics\n\nPharma\n\n\n\n\nHow R grew from a university teaching project into one of the main languages for statistics and data science, and why the pharma industry is now adopting it.\n\n\n\n\n\n\nSep 18, 2024\n\n\nArun Kumar Mahesh\n\n\n\n\n\nNo matching items"
+    "text": "R is a free programming language and environment for statistical computing and graphics. Today it is used across universities, healthcare, finance, government and, increasingly, the pharmaceutical industry. Here is how it got there."
+  },
+  {
+    "objectID": "blogs/history/history.html#at-a-glance",
+    "href": "blogs/history/history.html#at-a-glance",
+    "title": "The History of the R Language: From S to the Pharma Industry",
+    "section": "At a glance",
+    "text": "At a glance\n\n\n\n\n\n\n\nYear\nMilestone\n\n\n\n\n1976\nWork on the S language begins at Bell Labs\n\n\n1993\nRoss Ihaka and Robert Gentleman announce R\n\n\n1995\nR’s source code is released under the GNU GPL licence\n\n\n1997\nThe R Core Team is formed and CRAN is set up\n\n\n2000\nR 1.0.0, the first stable release\n\n\n2007\nggplot2 is released on CRAN\n\n\n2011\nThe RStudio editor is released\n\n\n2012\nShiny is released\n\n\n2016\nThe tidyverse brings together a set of packages for data work\n\n\n2021\nAn R-based test submission is sent to the US FDA by an industry working group\n\n\n2022\nRStudio the company renames itself Posit"
+  },
+  {
+    "objectID": "blogs/history/history.html#where-r-came-from-the-s-language-1970s1990s",
+    "href": "blogs/history/history.html#where-r-came-from-the-s-language-1970s1990s",
+    "title": "The History of the R Language: From S to the Pharma Industry",
+    "section": "1. Where R came from: the S language (1970s–1990s)",
+    "text": "1. Where R came from: the S language (1970s–1990s)\nR’s roots go back to S, a language developed at Bell Labs from 1976 by John Chambers and colleagues. S was designed so that statisticians could explore and analyse data interactively, rather than writing long programs in general-purpose languages.\nA commercial version, S-PLUS, became widely used in the late 1980s and 1990s. It was powerful but expensive."
+  },
+  {
+    "objectID": "blogs/history/history.html#the-birth-of-r-19931995",
+    "href": "blogs/history/history.html#the-birth-of-r-19931995",
+    "title": "The History of the R Language: From S to the Pharma Industry",
+    "section": "2. The birth of R (1993–1995)",
+    "text": "2. The birth of R (1993–1995)\nAt the University of Auckland in New Zealand, statisticians Ross Ihaka and Robert Gentleman started building a language similar to S that they could use for teaching. They named it R, partly after their own first names and partly as a nod to S.\n\n1993: R was first announced publicly.\n1995: the source code was released under the GNU General Public License (GPL), making R free and open source. Anyone could use, change and share it.\n1996: Ihaka and Gentleman described R in the paper “R: A Language for Data Analysis and Graphics” (Journal of Computational and Graphical Statistics)."
+  },
+  {
+    "objectID": "blogs/history/history.html#growing-a-community-19972000s",
+    "href": "blogs/history/history.html#growing-a-community-19972000s",
+    "title": "The History of the R Language: From S to the Pharma Industry",
+    "section": "3. Growing a community (1997–2000s)",
+    "text": "3. Growing a community (1997–2000s)\n\n1997: the R Core Team was formed, a group of developers from around the world with permission to change R’s source code.\n1997: CRAN (the Comprehensive R Archive Network) was set up as a central place to download R and share add-on packages.\n2000: R 1.0.0 was released, the first version considered stable enough for production use.\n\nPackages are what made R grow so quickly. Instead of waiting for the core team, anyone could publish a package for a specialist method, from survival analysis to genomics. Today CRAN hosts more than 20,000 packages.\nDuring the 2000s, R became the standard tool in many university statistics departments, helped by its zero cost and the speed at which new methods appeared as packages. Books such as Modern Applied Statistics with S by W. N. Venables and B. D. Ripley, whose MASS package still ships with R, helped many statisticians learn the S and R way of working."
+  },
+  {
+    "objectID": "blogs/history/history.html#easier-to-use-ggplot2-rstudio-and-shiny-20072012",
+    "href": "blogs/history/history.html#easier-to-use-ggplot2-rstudio-and-shiny-20072012",
+    "title": "The History of the R Language: From S to the Pharma Industry",
+    "section": "4. Easier to use: ggplot2, RStudio and Shiny (2007–2012)",
+    "text": "4. Easier to use: ggplot2, RStudio and Shiny (2007–2012)\n\nggplot2 (2007): Hadley Wickham’s package for building charts in layers became one of the most popular ways to visualise data in any language.\nRStudio (2011): a free editor that put scripts, the console, data and plots in one window. It made R far easier for beginners.\nShiny (2012): a package for building interactive web apps and dashboards using only R code, without needing to write HTML or JavaScript."
+  },
+  {
+    "objectID": "blogs/history/history.html#the-tidyverse-20142016",
+    "href": "blogs/history/history.html#the-tidyverse-20142016",
+    "title": "The History of the R Language: From S to the Pharma Industry",
+    "section": "5. The tidyverse (2014–2016)",
+    "text": "5. The tidyverse (2014–2016)\nPackages such as dplyr (2014) and tidyr introduced a consistent, readable way to clean and reshape data. In 2016 they were brought together, with ggplot2 and others, as the tidyverse. Most modern R tutorials now teach this style."
+  },
+  {
+    "objectID": "blogs/history/history.html#r-in-the-pharma-industry",
+    "href": "blogs/history/history.html#r-in-the-pharma-industry",
+    "title": "The History of the R Language: From S to the Pharma Industry",
+    "section": "6. R in the pharma industry",
+    "text": "6. R in the pharma industry\nFor decades, SAS has been the standard for clinical trial analysis and regulatory submissions. Since the late 2010s, the industry has been adopting R alongside it:\n\nIndustry collaboration: pharma companies now build open-source R packages together. The pharmaverse brings together packages for clinical reporting, such as admiral (creating ADaM datasets), metacore/metatools (working with dataset specifications) and rtables/tern (building tables).\nRegulatory submissions: the R Consortium R Submissions Working Group has sent the US FDA test submissions built using R, starting with a pilot in 2021, to show that R-based work can go through the regulatory review process.\nValidation: groups such as the R Validation Hub publish guidance on how companies can show that R packages are reliable enough for regulated work.\n\nFor statistical programmers, this means R is becoming a core skill alongside SAS."
+  },
+  {
+    "objectID": "blogs/history/history.html#r-today",
+    "href": "blogs/history/history.html#r-today",
+    "title": "The History of the R Language: From S to the Pharma Industry",
+    "section": "7. R today",
+    "text": "7. R today\n\nPosit: in 2022, RStudio the company renamed itself Posit to reflect its support for Python as well as R. The RStudio editor keeps its name.\nModelling and machine learning: the tidymodels packages are the modern way to build models in R, replacing the older caret package.\nWorking with other languages: R works with Python (through reticulate), SQL databases and C++ (through Rcpp), and Quarto creates reports, websites and books from R code. This website is built with Quarto."
+  },
+  {
+    "objectID": "blogs/history/history.html#conclusion",
+    "href": "blogs/history/history.html#conclusion",
+    "title": "The History of the R Language: From S to the Pharma Industry",
+    "section": "Conclusion",
+    "text": "Conclusion\nR started as a teaching project in New Zealand and became one of the most widely used languages for statistics and data science. Its free licence, huge package library and active community made it popular in universities. Industry collaboration and regulatory pilots are now making it a mainstream tool in pharma."
+  },
+  {
+    "objectID": "blogs/history/history.html#references",
+    "href": "blogs/history/history.html#references",
+    "title": "The History of the R Language: From S to the Pharma Industry",
+    "section": "References",
+    "text": "References\n\nR Project: What is R? https://www.r-project.org/about.html\nIhaka R., Gentleman R. (1996). R: A Language for Data Analysis and Graphics. Journal of Computational and Graphical Statistics, 5(3), 299–314.\nCRAN: https://cran.r-project.org\npharmaverse: https://pharmaverse.org\nR Consortium R Submissions Working Group: https://rconsortium.github.io/submissions-wg/"
   }
 ]
