@@ -1,0 +1,283 @@
+---
+title: "Understanding Data Types in R Using Clinical Trial Data"
+categories:
+- R
+- Data Types
+- Clinical Trials
+image: data-types-clinical-trials.svg
+---
+
+This is Phase 1, Blog 5 of the R Fresher series. Before creating charts or running a statistical model, we need to understand how R represents clinical trial data. The data type of each variable determines whether R can calculate it, sort it, compare it, or store it with a meaningful label.
+
+In this blog, we will use a small clinical trial dataset and inspect the R data types used in a typical study workflow.
+
+## A small clinical trial dataset
+
+Consider a blinded, first-in-human study with six participants. The dataset contains the subject identifier, age, dose number, adverse-event status, treatment arm, reference start date, and systolic blood pressure.
+
+```{r}
+# Create a clinical trial dataset
+clinical_trial <- data.frame(
+  subject_id = c("P001", "P002", "P003", "P004", "P005", "P006"),
+  age = c(42, 57, 63, 48, 55, 71),
+  dose_mg = c(10L, 10L, 20L, 20L, 40L, 40L),
+  adverse_event = c(FALSE, TRUE, FALSE, TRUE, TRUE, FALSE),
+  treatment = c("Placebo", "Active", "Placebo", "Active", "Placebo", "Active"),
+  RFSTDTC = c(
+    "2026-01-10", "2026-01-10", "2026-01-11",
+    "2026-01-11", "2026-01-12", "2026-01-12"
+  ),
+  systolic_bp = c(118, 126, 132, 124, 129, 136),
+  stringsAsFactors = FALSE
+)
+
+clinical_trial
+```
+
+::: callout-note
+A real clinical trial data set would contain many more participants and variables. We are using a small example so that each R data type is easy to inspect.
+:::
+
+## Character: participant IDs and text values
+
+Character values are text strings. In R, they are created with quotes and are often identified by the class `"character"`.
+
+```{r}
+clinical_trial$subject_id
+typeof(clinical_trial$subject_id)
+class(clinical_trial$subject_id)
+```
+
+For this dataset, `subject_id` is a character vector containing values such `P001` and `P002`. Keeping subject identifiers as character values is usually important because identifiers are labels, not quantities. A calculation such as `P001 + P002` should not be attempted.
+
+```{r}
+treatment_labels <- c("Placebo", "Active")
+typeof(treatment_labels)
+```
+
+Free-text medical-history values may also be character values, but categorical variables should be checked before they are converted to factors.
+
+## Numeric: measured values
+
+Numeric values can contain whole numbers or decimal values. R stores decimal measurements in a double-precision numeric format and also treats some whole-number values as numeric when they are created with `c()`.
+
+```{r}
+clinical_trial$systolic_bp
+typeof(clinical_trial$systolic_bp)
+class(clinical_trial$systolic_bp)
+
+mean(clinical_trial$systolic_bp)
+```
+
+The systolic blood pressure and age columns are numeric or double vectors, so functions such as `mean()`, `min()`, `max()`, and `sd()` can operate on them.
+
+```{r}
+mean(clinical_trial$age)
+range(clinical_trial$systolic_bp)
+```
+
+## Integer: exact whole-number values
+
+An integer is a whole-number vector stored explicitly with the `L` suffix.
+
+```{r}
+clinical_trial$dose_mg
+typeof(clinical_trial$dose_mg)
+class(clinical_trial$dose_mg)
+```
+
+In R:
+
+- `10` is normally a numeric/double value.
+- `10L` is an integer value.
+- `1:6` creates an integer sequence.
+
+Integer storage is useful for dose levels or counts, although a numeric/double representation is often sufficient for beginner calculations.
+
+```{r}
+c(10, 20, 40)
+c(10L, 20L, 40L)
+```
+
+The difference can be subtle in everyday work, but `typeof()` lets us inspect the underlying storage.
+
+## Logical: TRUE or FALSE
+
+Logical values represent Boolean states: `TRUE` or `FALSE`. They are useful for flags in clinical data, such as whether an adverse event occurred.
+
+The logical `adverse_event` column is a teaching representation in this example. In ADaM, analysis flags such as `SAFFL` are commonly character values `"Y"` and `"N"`; flags in other clinical source datasets may also be character. Imported values do not automatically become logical just because they look like yes/no flags, so check the metadata and observed values before choosing or converting a representation.
+
+```{r}
+clinical_trial$adverse_event
+typeof(clinical_trial$adverse_event)
+class(clinical_trial$adverse_event)
+```
+
+Logical columns can be used directly for filtering and counting.
+
+```{r}
+# Participants with an adverse event
+clinical_trial[clinical_trial$adverse_event == TRUE, ]
+
+# Number of participants with an adverse event
+sum(clinical_trial$adverse_event)
+```
+
+R returns a logical vector when we compare a measurement:
+
+```{r}
+clinical_trial$systolic_bp >= 130
+```
+
+## Factor: a finite set of clinical categories
+
+A factor represents a categorical variable with a fixed set of levels. Treatment arm is a clear clinical example.
+
+Clinical source categories are often imported as character values. A factor is an R analysis representation you may choose after checking the metadata, controlled terminology, and values; it is not necessarily the physical type in the source dataset. Here, `treatment` starts as character and is intentionally converted to a factor with explicitly ordered levels.
+
+```{r}
+clinical_trial$treatment <- factor(
+  clinical_trial$treatment,
+  levels = c("Placebo", "Active")
+)
+
+clinical_trial$treatment
+class(clinical_trial$treatment)
+levels(clinical_trial$treatment)
+```
+
+The levels tell R the categories that can occur, even if a category is absent from the current subset. Factors are often useful for statistical models and grouped tables because R can create category-specific contrasts or counts.
+
+```{r}
+table(clinical_trial$treatment)
+```
+
+By contrast, an ordinary character variable has no fixed clinical category list. Choose factors deliberately:
+
+- Use a factor for treatment arm, visit category, sex category, or disease stage.
+- Use a character column for participant IDs, site names, or free text.
+
+When factor labels are not in the intended order, specify the levels explicitly.
+
+::: callout-important
+Do not convert every text column to a factor automatically. Subject identifiers and free-text notes should remain character values.
+:::
+
+## Date: calendar information
+
+Clinical date variables such as `RFSTDTC` are commonly stored in source data as ISO 8601 character values, for example `"2026-01-10"`. Keep the source value as character, then create a separate R `Date` variable when you need date arithmetic. `Date` is an R class layered on an underlying numeric representation.
+
+```{r}
+clinical_trial$RFSTDTC
+typeof(clinical_trial$RFSTDTC)
+class(clinical_trial$RFSTDTC)
+```
+
+Convert the ISO 8601 character values to a separate `Date` vector with `as.Date()`:
+
+```{r}
+rfstdtc_date <- as.Date(clinical_trial$RFSTDTC)
+class(rfstdtc_date)
+typeof(rfstdtc_date)
+rfstdtc_date - rfstdtc_date[1]
+```
+
+The subtraction returns the number of days from the first reference date. The original `clinical_trial$RFSTDTC` column remains character, while `rfstdtc_date` is the separate `Date` representation used for calculations.
+
+```{r}
+rfstdtc_date + 7
+```
+
+For date-time values that include clocks and time zones, use a package such as `lubridate` or R's POSIXct/POSIXlt classes. This blog will remain focused on the base `Date` class.
+
+## Distinguishing the data-frame structure
+
+A data frame is an R data structure that organizes vectors into rows and columns. Each column is a vector with one data type, while the data frame combines the columns for tabular analysis.
+
+```{r}
+class(clinical_trial)
+dim(clinical_trial)
+str(clinical_trial)
+```
+
+The output of `str()` is especially useful for beginners. It shows the number of observations, the number of variables, and the type of every clinical trial column.
+
+We can access one column with `$` or `[[ ]]`:
+
+```{r}
+clinical_trial$systolic_bp
+clinical_trial[["treatment"]]
+```
+
+We can access rows and columns with `[row, column]`:
+
+```{r}
+# First three participants and selected columns
+clinical_trial[1:3, c("subject_id", "treatment", "systolic_bp")]
+```
+
+## Missing clinical values
+
+Missing values are represented by `NA`, but `NA` must be handled correctly. It is not the character text `"NA"` and not the number zero.
+
+```{r}
+clinical_trial$weight_kg <- c(68.2, 74.5, NA, 71.1, 80.3, 77.8)
+mean(clinical_trial$weight_kg)
+mean(clinical_trial$weight_kg, na.rm = TRUE)
+```
+
+Using `na.rm = TRUE` tells R to remove missing values only for that calculation. Before analysis, decide whether missing data should be excluded, retained for missingness reporting, or handled through an approved statistical method.
+
+## Reading the type of a variable
+
+Use these checks to diagnose the representation of a clinical variable:
+
+```{r}
+typeof(clinical_trial$systolic_bp)
+class(clinical_trial$RFSTDTC)
+class(rfstdtc_date)
+class(clinical_trial$treatment)
+is.numeric(clinical_trial$age)
+is.logical(clinical_trial$adverse_event)
+is.factor(clinical_trial$treatment)
+is.data.frame(clinical_trial)
+```
+
+Remember:
+
+- `typeof()` describes an object's underlying R storage type.
+- `class()` describes the object's broader R behavior and may include classes such as `"Date"` or `"factor"`.
+- `is.numeric()` and similar functions test whether a value can behave in a particular way.
+
+## Clinical type-checking checklist
+
+Before moving to later steps such as importing, cleaning, or modeling clinical trial data:
+
+1. Are subject identifiers stored as character values?
+2. Are laboratory measurements and vital signs numeric?
+3. Are counts and dose levels integer or numeric?
+4. Are adverse-event flags logical?
+5. Are treatment arms and visit categories factors?
+6. Are source dates such as `RFSTDTC` retained as ISO 8601 character values, with separate `Date` conversions created when needed?
+7. Is the study table a data frame or a data-frame-compatible structure?
+8. Is missing information consistently represented as `NA`?
+
+## Summary
+
+R classes can differ from their underlying storage types. For example, a factor has integer storage codes plus its category levels, while a `Date` has numeric storage but date-specific class behavior. Use `class()` to check the R class and `typeof()` to inspect underlying storage; factor codes are not clinical measurements.
+
+| R class or representation | Typical underlying storage | Clinical example | Typical use |
+|---|---|---|---|
+| Character | Character | Subject ID, source `RFSTDTC` | Labels, text, and ISO 8601 source values |
+| Numeric/double | Double | Age, systolic blood pressure | Measurements and calculations |
+| Integer | Integer | Dose count, event count | Whole-number values |
+| Logical | Logical | Teaching example: adverse-event flag | TRUE/FALSE filtering |
+| Factor | Integer codes with levels | Treatment arm, visit type | Finite clinical categories |
+| `Date` class | Double (days from 1970-01-01) | Converted `rfstdtc_date` | Calendar dates and date arithmetic |
+| Data frame | List of equal-length columns | Clinical trial table | Rows of participants and column variables |
+
+Correct data types make the next R steps safer and more meaningful. A numeric laboratory result can be summarized, a factor can be modeled as a category, a Date can support visit analysis, and a data frame keeps the clinical observations together in a tabular structure.
+
+## Up next
+
+**Variables and Assignment Operators**
