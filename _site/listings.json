@@ -2,11 +2,11 @@
   {
     "listing": "/blogs/index.html",
     "items": [
-      "/blogs/R_program/R.html",
+      "/blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html",
       "/blogs/RStudio/rstudio.html",
+      "/blogs/R_program/R.html",
       "/blogs/Install/install.html",
-      "/blogs/history/history.html",
-      "/blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html"
+      "/blogs/history/history.html"
     ]
   }
 ]
