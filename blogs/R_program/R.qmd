@@ -1,7 +1,6 @@
 ---
 title: "Getting Started with RGui: R's Built-in Console"
 description: "A complete beginner's tour of RGui, the window that comes with R on Windows: opening it, running code, writing scripts, every menu and toolbar button, packages, data, plots, help and shortcuts."
-author: "Arun Kumar Mahesh"
 date: 2024-10-20
 categories: [R Basics, Software]
 image: R.png

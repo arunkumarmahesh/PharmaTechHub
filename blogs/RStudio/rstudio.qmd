@@ -1,7 +1,6 @@
 ---
 title: "Getting Started with RStudio"
 description: "A beginner's tour of RStudio: the four panes, projects, writing and running scripts, the most useful tabs, settings worth changing on day one, and the keyboard shortcuts that save the most time."
-author: "Arun Kumar Mahesh"
 date: 2026-12-06
 categories: [R Basics, Software, Setup]
 image: rstudio-cover.jpg
