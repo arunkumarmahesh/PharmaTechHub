@@ -6,5 +6,6 @@ listing:
   contents:
   - '*.qmd'
   feed: true
+  sort: "date desc"
   type: default
 ---
