@@ -1,13 +1,12 @@
 ---
 title: "Understanding Data Types in R Using Clinical Trial Data"
+date: 2026-12-12
 categories:
 - R
 - Data Types
 - Clinical Trials
 image: data-types-clinical-trials.svg
 ---
-
-This is Phase 1, Blog 5 of the R Fresher series. Before creating charts or running a statistical model, we need to understand how R represents clinical trial data. The data type of each variable determines whether R can calculate it, sort it, compare it, or store it with a meaningful label.
 
 In this blog, we will use a small clinical trial dataset and inspect the R data types used in a typical study workflow.
 
