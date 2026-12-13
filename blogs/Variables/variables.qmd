@@ -1,0 +1,139 @@
+---
+title: "Variables and Assignment Operators"
+date: 2026-12-13
+description: "Learn how to create and assign R variables with synthetic clinical trial examples, from participant identifiers to derived vital-sign values."
+categories:
+- R
+- R Basics
+- Clinical Trials
+image: variables-assignment-clinical-trial.svg
+---
+
+In [the previous post](../DataTypes/understanding-data-types-in-r-clinical-trials.qmd), we looked at the kinds of values R can store. Now we will give those values names and assign them to variables, using synthetic clinical trial examples throughout.
+
+## What is a variable?
+
+A variable is a name that refers to a value stored in R. In a clinical analysis, useful variable names help us recognize what each value represents, such as a participant identifier, treatment arm, or blood-pressure measurement.
+
+The examples in this post are fictional and for learning only. They are not patient data, treatment guidance, or study instructions.
+
+## Create clinical variables with `<-`
+
+The left arrow, `<-`, is the most common assignment operator in R. Read the statement `subject_id <- "SYN-001"` as “assign the text value `"SYN-001"` to the name `subject_id`.”
+
+```{r}
+# Fictional values for one participant in a practice example
+subject_id <- "SYN-001"
+age_years <- 52
+treatment_arm <- "Active"
+planned_dose_mg <- 25
+baseline_systolic_bp <- 128
+week4_systolic_bp <- 134
+adverse_event_flag <- "Y"
+```
+
+R stores a value under each name in the current session. Names are case-sensitive, so `subject_id` and `Subject_id` are different names.
+
+```{r}
+subject_id
+treatment_arm
+planned_dose_mg
+```
+
+`adverse_event_flag` is deliberately assigned the character value `"Y"`. Clinical source datasets may encode flags with character values such as `"Y"` and `"N"`; do not assume that a clinical flag is automatically a logical `TRUE` or `FALSE`.
+
+::: callout-note
+When working with standardized clinical data, follow the dataset specification and metadata for variable names and values. The lower-case names in this beginner example are chosen for readability.
+:::
+
+## Other assignment operators
+
+R accepts `=` for assignment in a standalone expression, and the right arrow `->` assigns a value to the name on its right. They work, but `<-` is the convention used throughout this series.
+
+```{r}
+site_id = "SITE-01"
+"Active" -> treatment_arm
+
+site_id
+treatment_arm
+```
+
+Prefer one style consistently. Using `<-` makes assignment easy to distinguish from named arguments in function calls, where `=` is commonly used.
+
+## Assign a new value without changing the source value
+
+An assignment to a name that already exists replaces its current value. In clinical programming, retain source values and create a separate variable when deriving a new value.
+
+```{r}
+# Keep the two recorded measurements, then derive their difference
+systolic_bp_change <- week4_systolic_bp - baseline_systolic_bp
+systolic_bp_change
+```
+
+Here, the derived change is `6` mmHg. The two original measurements remain available in `baseline_systolic_bp` and `week4_systolic_bp`.
+
+## Choosing clear variable names
+
+R names can use letters, numbers, underscores, and periods, but a name should start with a letter or a period that is not followed by a number. For beginner code, descriptive names with underscores are easy to read:
+
+```{r}
+visit_day <- 28
+laboratory_result_value <- 4.7
+```
+
+Useful clinical programming habits include:
+
+- Choose names that describe the value and, where useful, its units, such as `age_years` or `planned_dose_mg`.
+- Use one capitalization and separator style consistently.
+- Avoid spaces and reserved R words such as `if` and `function`.
+- Follow the dataset specifications when using standardized variable names.
+- Keep original values distinct from derived values instead of overwriting them.
+
+## Inspect assigned values
+
+You can print a variable by entering its name, or check its class and underlying type with `class()` and `typeof()`.
+
+```{r}
+class(subject_id)
+typeof(subject_id)
+
+class(age_years)
+typeof(age_years)
+
+class(adverse_event_flag)
+typeof(adverse_event_flag)
+```
+
+The results show that `subject_id` and `adverse_event_flag` are character values, while `age_years` is numeric. Assignment gives a value a name; it does not by itself convert that value to another type.
+
+## Assignment is not comparison
+
+Assignment stores a value under a name. The comparison operator `==` asks whether two values are equal and returns `TRUE` or `FALSE`.
+
+```{r}
+treatment_arm == "Active"
+```
+
+This expression checks the treatment-arm value; it does not assign a new treatment arm. We will use arithmetic, comparison, and logical operators more fully in the next post.
+
+## Try it yourself
+
+Using the fictional participant values above:
+
+1. Assign a visit label such as `"Week 8"` to `visit_name`.
+2. Assign a fictional laboratory value to `lab_result_value`.
+3. Create `week8_systolic_bp` and derive its change from `baseline_systolic_bp` in a new variable.
+4. Use `class()` and `typeof()` to inspect each value.
+5. Check whether `treatment_arm` equals `"Active"` with `==`.
+
+## Summary
+
+- A variable is a name assigned to a value in R.
+- `<-` is the usual assignment operator; `=` and `->` can also assign values.
+- Variable names are case-sensitive, so choose clear and consistent names.
+- Use new names for derived clinical values so source values remain available.
+- Assignment and comparison are different: `<-` assigns, while `==` tests equality.
+
+## Up next
+
+**Arithmetic, Comparison and Logical Operators**
