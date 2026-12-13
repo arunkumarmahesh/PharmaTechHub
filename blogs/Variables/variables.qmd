@@ -72,21 +72,31 @@ systolic_bp_change
 
 Here, the derived change is `6` mmHg. The two original measurements remain available in `baseline_systolic_bp` and `week4_systolic_bp`.
 
-## Choosing clear variable names
+## Choosing valid clinical variable names
 
-R names can use letters, numbers, underscores, and periods, but a name should start with a letter or a period that is not followed by a number. For beginner code, descriptive names with underscores are easy to read:
+R's syntactic names must start with a letter or a dot that is not followed by a number. After the first character, they can contain letters, numbers, dots, and underscores. Use descriptive names and a consistent style in clinical analysis code.
 
-```{r}
-visit_day <- 28
-laboratory_result_value <- 4.7
-```
+| Name | Valid? | Clinical context |
+|---|---|---|
+| `subject_id` | Yes | Participant identifier; starts with a letter and uses an underscore. |
+| `age2` | Yes | A letter can be followed by a number. |
+| `baseline_bp` | Yes | Underscore separates parts of a measurement name. |
+| `visit.week` | Yes | A dot can separate a visit label. |
+| `.study_id` | Yes | A leading dot is allowed when the next character is not a number. |
+| `2visit` | No | A name cannot start with a number. |
+| `_age` | No | An underscore cannot start a syntactic name. |
+| `.1visit` | No | A leading dot cannot be followed by a number. |
+| `baseline BP` | No | Spaces are not allowed in a syntactic name. |
+| `week-4` | No | A hyphen is an operator, not part of a syntactic name. |
+| `if` or `function` | No | Reserved R words cannot be used as unquoted names. |
+
+R names are case-sensitive, so `subject_id` and `Subject_id` are different names. Although backticks can access names that are not syntactic, such as `` `baseline BP` ``, conventional names like `baseline_bp` are clearer for beginners and easier to use consistently.
 
 Useful clinical programming habits include:
 
 - Choose names that describe the value and, where useful, its units, such as `age_years` or `planned_dose_mg`.
 - Use one capitalization and separator style consistently.
-- Avoid spaces and reserved R words such as `if` and `function`.
-- Follow the dataset specifications when using standardized variable names.
+- Follow dataset specifications when using standardized variable names.
 - Keep original values distinct from derived values instead of overwriting them.
 
 ## Inspect assigned values
