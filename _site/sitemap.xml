@@ -1,39 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://pharmatechhub.com/blogs/history/history.html</loc>
+    <lastmod>2026-12-13T04:49:13.573Z</lastmod>
+  </url>
+  <url>
     <loc>https://pharmatechhub.com/blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html</loc>
-    <lastmod>2026-12-13T04:24:28.506Z</lastmod>
-  </url>
-  <url>
-    <loc>https://pharmatechhub.com/blogs/index.html</loc>
-    <lastmod>2026-12-13T04:24:28.511Z</lastmod>
-  </url>
-  <url>
-    <loc>https://pharmatechhub.com/blogs/Install/install.html</loc>
-    <lastmod>2026-12-13T04:24:28.506Z</lastmod>
-  </url>
-  <url>
-    <loc>https://pharmatechhub.com/blogs/R_program/R.html</loc>
-    <lastmod>2026-12-13T04:24:28.510Z</lastmod>
-  </url>
-  <url>
-    <loc>https://pharmatechhub.com/about.html</loc>
-    <lastmod>2026-12-13T04:24:28.505Z</lastmod>
-  </url>
-  <url>
-    <loc>https://pharmatechhub.com/index.html</loc>
-    <lastmod>2026-12-13T04:24:28.514Z</lastmod>
+    <lastmod>2026-12-13T04:49:13.568Z</lastmod>
   </url>
   <url>
     <loc>https://pharmatechhub.com/blogs/Variables/variables.html</loc>
-    <lastmod>2026-12-13T04:24:28.511Z</lastmod>
+    <lastmod>2026-12-13T04:49:13.572Z</lastmod>
+  </url>
+  <url>
+    <loc>https://pharmatechhub.com/blogs/Install/install.html</loc>
+    <lastmod>2026-12-13T04:49:13.569Z</lastmod>
+  </url>
+  <url>
+    <loc>https://pharmatechhub.com/about.html</loc>
+    <lastmod>2026-12-13T04:49:13.568Z</lastmod>
+  </url>
+  <url>
+    <loc>https://pharmatechhub.com/index.html</loc>
+    <lastmod>2026-12-13T04:49:13.575Z</lastmod>
   </url>
   <url>
     <loc>https://pharmatechhub.com/blogs/RStudio/rstudio.html</loc>
-    <lastmod>2026-12-13T04:24:28.507Z</lastmod>
+    <lastmod>2026-12-13T04:49:13.569Z</lastmod>
   </url>
   <url>
-    <loc>https://pharmatechhub.com/blogs/history/history.html</loc>
-    <lastmod>2026-12-13T04:24:28.511Z</lastmod>
+    <loc>https://pharmatechhub.com/blogs/index.html</loc>
+    <lastmod>2026-12-13T04:49:13.573Z</lastmod>
+  </url>
+  <url>
+    <loc>https://pharmatechhub.com/blogs/R_program/R.html</loc>
+    <lastmod>2026-12-13T04:49:13.572Z</lastmod>
   </url>
 </urlset>

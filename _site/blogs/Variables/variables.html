@@ -86,9 +86,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-ea5cf2a5e90c3ae677599e21642e315d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-b348d5b559a602027a1f18095d1d555f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-ea5cf2a5e90c3ae677599e21642e315d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-b895890281d6afa0552dc87b040ceaa3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-aa128eb8e4bdec0d89fb64aaefd07db4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-b895890281d6afa0552dc87b040ceaa3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -340,7 +340,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#create-clinical-variables-with--" id="toc-create-clinical-variables-with--" class="nav-link" data-scroll-target="#create-clinical-variables-with--">Create clinical variables with <code>&lt;-</code></a></li>
   <li><a href="#other-assignment-operators" id="toc-other-assignment-operators" class="nav-link" data-scroll-target="#other-assignment-operators">Other assignment operators</a></li>
   <li><a href="#assign-a-new-value-without-changing-the-source-value" id="toc-assign-a-new-value-without-changing-the-source-value" class="nav-link" data-scroll-target="#assign-a-new-value-without-changing-the-source-value">Assign a new value without changing the source value</a></li>
-  <li><a href="#choosing-clear-variable-names" id="toc-choosing-clear-variable-names" class="nav-link" data-scroll-target="#choosing-clear-variable-names">Choosing clear variable names</a></li>
+  <li><a href="#choosing-valid-clinical-variable-names" id="toc-choosing-valid-clinical-variable-names" class="nav-link" data-scroll-target="#choosing-valid-clinical-variable-names">Choosing valid clinical variable names</a></li>
   <li><a href="#inspect-assigned-values" id="toc-inspect-assigned-values" class="nav-link" data-scroll-target="#inspect-assigned-values">Inspect assigned values</a></li>
   <li><a href="#assignment-is-not-comparison" id="toc-assignment-is-not-comparison" class="nav-link" data-scroll-target="#assignment-is-not-comparison">Assignment is not comparison</a></li>
   <li><a href="#try-it-yourself" id="toc-try-it-yourself" class="nav-link" data-scroll-target="#try-it-yourself">Try it yourself</a></li>
@@ -470,19 +470,86 @@ Note
 </div>
 <p>Here, the derived change is <code>6</code> mmHg. The two original measurements remain available in <code>baseline_systolic_bp</code> and <code>week4_systolic_bp</code>.</p>
 </section>
-<section id="choosing-clear-variable-names" class="level2">
-<h2 class="anchored" data-anchor-id="choosing-clear-variable-names">Choosing clear variable names</h2>
-<p>R names can use letters, numbers, underscores, and periods, but a name should start with a letter or a period that is not followed by a number. For beginner code, descriptive names with underscores are easy to read:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>visit_day <span class="ot">&lt;-</span> <span class="dv">28</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>laboratory_result_value <span class="ot">&lt;-</span> <span class="fl">4.7</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
+<section id="choosing-valid-clinical-variable-names" class="level2">
+<h2 class="anchored" data-anchor-id="choosing-valid-clinical-variable-names">Choosing valid clinical variable names</h2>
+<p>R’s syntactic names must start with a letter or a dot that is not followed by a number. After the first character, they can contain letters, numbers, dots, and underscores. Use descriptive names and a consistent style in clinical analysis code.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Valid?</th>
+<th>Clinical context</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>subject_id</code></td>
+<td>Yes</td>
+<td>Participant identifier; starts with a letter and uses an underscore.</td>
+</tr>
+<tr class="even">
+<td><code>age2</code></td>
+<td>Yes</td>
+<td>A letter can be followed by a number.</td>
+</tr>
+<tr class="odd">
+<td><code>baseline_bp</code></td>
+<td>Yes</td>
+<td>Underscore separates parts of a measurement name.</td>
+</tr>
+<tr class="even">
+<td><code>visit.week</code></td>
+<td>Yes</td>
+<td>A dot can separate a visit label.</td>
+</tr>
+<tr class="odd">
+<td><code>.study_id</code></td>
+<td>Yes</td>
+<td>A leading dot is allowed when the next character is not a number.</td>
+</tr>
+<tr class="even">
+<td><code>2visit</code></td>
+<td>No</td>
+<td>A name cannot start with a number.</td>
+</tr>
+<tr class="odd">
+<td><code>_age</code></td>
+<td>No</td>
+<td>An underscore cannot start a syntactic name.</td>
+</tr>
+<tr class="even">
+<td><code>.1visit</code></td>
+<td>No</td>
+<td>A leading dot cannot be followed by a number.</td>
+</tr>
+<tr class="odd">
+<td><code>baseline BP</code></td>
+<td>No</td>
+<td>Spaces are not allowed in a syntactic name.</td>
+</tr>
+<tr class="even">
+<td><code>week-4</code></td>
+<td>No</td>
+<td>A hyphen is an operator, not part of a syntactic name.</td>
+</tr>
+<tr class="odd">
+<td><code>if</code> or <code>function</code></td>
+<td>No</td>
+<td>Reserved R words cannot be used as unquoted names.</td>
+</tr>
+</tbody>
+</table>
+<p>R names are case-sensitive, so <code>subject_id</code> and <code>Subject_id</code> are different names. Although backticks can access names that are not syntactic, such as <code>`baseline BP`</code>, conventional names like <code>baseline_bp</code> are clearer for beginners and easier to use consistently.</p>
 <p>Useful clinical programming habits include:</p>
 <ul>
 <li>Choose names that describe the value and, where useful, its units, such as <code>age_years</code> or <code>planned_dose_mg</code>.</li>
 <li>Use one capitalization and separator style consistently.</li>
-<li>Avoid spaces and reserved R words such as <code>if</code> and <code>function</code>.</li>
-<li>Follow the dataset specifications when using standardized variable names.</li>
+<li>Follow dataset specifications when using standardized variable names.</li>
 <li>Keep original values distinct from derived values instead of overwriting them.</li>
 </ul>
 </section>
@@ -490,27 +557,27 @@ Note
 <h2 class="anchored" data-anchor-id="inspect-assigned-values">Inspect assigned values</h2>
 <p>You can print a variable by entering its name, or check its class and underlying type with <code>class()</code> and <code>typeof()</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(subject_id)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(subject_id)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "character"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">typeof</span>(subject_id)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">typeof</span>(subject_id)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "character"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(age_years)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(age_years)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "numeric"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">typeof</span>(age_years)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">typeof</span>(age_years)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "double"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(adverse_event_flag)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(adverse_event_flag)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "character"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">typeof</span>(adverse_event_flag)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">typeof</span>(adverse_event_flag)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "character"</code></pre>
 </div>
@@ -521,7 +588,7 @@ Note
 <h2 class="anchored" data-anchor-id="assignment-is-not-comparison">Assignment is not comparison</h2>
 <p>Assignment stores a value under a name. The comparison operator <code>==</code> asks whether two values are equal and returns <code>TRUE</code> or <code>FALSE</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>treatment_arm <span class="sc">==</span> <span class="st">"Active"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>treatment_arm <span class="sc">==</span> <span class="st">"Active"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] TRUE</code></pre>
 </div>

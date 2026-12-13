@@ -144,27 +144,86 @@ font-style: inherit;">-</span> baseline_systolic_bp</span>
 </div>
 <p>Here, the derived change is <code>6</code> mmHg. The two original measurements remain available in <code>baseline_systolic_bp</code> and <code>week4_systolic_bp</code>.</p>
 </section>
-<section id="choosing-clear-variable-names" class="level2">
-<h2 class="anchored" data-anchor-id="choosing-clear-variable-names">Choosing clear variable names</h2>
-<p>R names can use letters, numbers, underscores, and periods, but a name should start with a letter or a period that is not followed by a number. For beginner code, descriptive names with underscores are easy to read:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1">visit_day <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">28</span></span>
-<span id="cb14-2">laboratory_result_value <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">4.7</span></span></code></pre></div></div>
-</div>
+<section id="choosing-valid-clinical-variable-names" class="level2">
+<h2 class="anchored" data-anchor-id="choosing-valid-clinical-variable-names">Choosing valid clinical variable names</h2>
+<p>R’s syntactic names must start with a letter or a dot that is not followed by a number. After the first character, they can contain letters, numbers, dots, and underscores. Use descriptive names and a consistent style in clinical analysis code.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Valid?</th>
+<th>Clinical context</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>subject_id</code></td>
+<td>Yes</td>
+<td>Participant identifier; starts with a letter and uses an underscore.</td>
+</tr>
+<tr class="even">
+<td><code>age2</code></td>
+<td>Yes</td>
+<td>A letter can be followed by a number.</td>
+</tr>
+<tr class="odd">
+<td><code>baseline_bp</code></td>
+<td>Yes</td>
+<td>Underscore separates parts of a measurement name.</td>
+</tr>
+<tr class="even">
+<td><code>visit.week</code></td>
+<td>Yes</td>
+<td>A dot can separate a visit label.</td>
+</tr>
+<tr class="odd">
+<td><code>.study_id</code></td>
+<td>Yes</td>
+<td>A leading dot is allowed when the next character is not a number.</td>
+</tr>
+<tr class="even">
+<td><code>2visit</code></td>
+<td>No</td>
+<td>A name cannot start with a number.</td>
+</tr>
+<tr class="odd">
+<td><code>_age</code></td>
+<td>No</td>
+<td>An underscore cannot start a syntactic name.</td>
+</tr>
+<tr class="even">
+<td><code>.1visit</code></td>
+<td>No</td>
+<td>A leading dot cannot be followed by a number.</td>
+</tr>
+<tr class="odd">
+<td><code>baseline BP</code></td>
+<td>No</td>
+<td>Spaces are not allowed in a syntactic name.</td>
+</tr>
+<tr class="even">
+<td><code>week-4</code></td>
+<td>No</td>
+<td>A hyphen is an operator, not part of a syntactic name.</td>
+</tr>
+<tr class="odd">
+<td><code>if</code> or <code>function</code></td>
+<td>No</td>
+<td>Reserved R words cannot be used as unquoted names.</td>
+</tr>
+</tbody>
+</table>
+<p>R names are case-sensitive, so <code>subject_id</code> and <code>Subject_id</code> are different names. Although backticks can access names that are not syntactic, such as <code>`baseline BP`</code>, conventional names like <code>baseline_bp</code> are clearer for beginners and easier to use consistently.</p>
 <p>Useful clinical programming habits include:</p>
 <ul>
 <li>Choose names that describe the value and, where useful, its units, such as <code>age_years</code> or <code>planned_dose_mg</code>.</li>
 <li>Use one capitalization and separator style consistently.</li>
-<li>Avoid spaces and reserved R words such as <code>if</code> and <code>function</code>.</li>
-<li>Follow the dataset specifications when using standardized variable names.</li>
+<li>Follow dataset specifications when using standardized variable names.</li>
 <li>Keep original values distinct from derived values instead of overwriting them.</li>
 </ul>
 </section>
@@ -172,37 +231,37 @@ font-style: inherit;">4.7</span></span></code></pre></div></div>
 <h2 class="anchored" data-anchor-id="inspect-assigned-values">Inspect assigned values</h2>
 <p>You can print a variable by entering its name, or check its class and underlying type with <code>class()</code> and <code>typeof()</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><span class="fu" style="color: #4758AB;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">class</span>(subject_id)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "character"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><span class="fu" style="color: #4758AB;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">typeof</span>(subject_id)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "character"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><span class="fu" style="color: #4758AB;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">class</span>(age_years)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "numeric"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><span class="fu" style="color: #4758AB;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">typeof</span>(age_years)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "double"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><span class="fu" style="color: #4758AB;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">class</span>(adverse_event_flag)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "character"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><span class="fu" style="color: #4758AB;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">typeof</span>(adverse_event_flag)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
@@ -215,7 +274,7 @@ font-style: inherit;">typeof</span>(adverse_event_flag)</span></code></pre></div
 <h2 class="anchored" data-anchor-id="assignment-is-not-comparison">Assignment is not comparison</h2>
 <p>Assignment stores a value under a name. The comparison operator <code>==</code> asks whether two values are equal and returns <code>TRUE</code> or <code>FALSE</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1">treatment_arm <span class="sc" style="color: #5E5E5E;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1">treatment_arm <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">==</span> <span class="st" style="color: #20794D;
 background-color: null;
