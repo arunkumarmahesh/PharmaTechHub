@@ -2,6 +2,7 @@
   {
     "listing": "/blogs/index.html",
     "items": [
+      "/blogs/Variables/variables.html",
       "/blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html",
       "/blogs/RStudio/rstudio.html",
       "/blogs/R_program/R.html",

@@ -10,7 +10,258 @@
 <atom:link href="https://pharmatechhub.com/blogs/index.xml" rel="self" type="application/rss+xml"/>
 <description></description>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Sat, 12 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Sun, 13 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>Variables and Assignment Operators</title>
+  <link>https://pharmatechhub.com/blogs/Variables/variables.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p>In <a href="../../blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html">the previous post</a>, we looked at the kinds of values R can store. Now we will give those values names and assign them to variables, using synthetic clinical trial examples throughout.</p>
+<section id="what-is-a-variable" class="level2">
+<h2 class="anchored" data-anchor-id="what-is-a-variable">What is a variable?</h2>
+<p>A variable is a name that refers to a value stored in R. In a clinical analysis, useful variable names help us recognize what each value represents, such as a participant identifier, treatment arm, or blood-pressure measurement.</p>
+<p>The examples in this post are fictional and for learning only. They are not patient data, treatment guidance, or study instructions.</p>
+</section>
+<section id="create-clinical-variables-with--" class="level2">
+<h2 class="anchored" data-anchor-id="create-clinical-variables-with--">Create clinical variables with <code>&lt;-</code></h2>
+<p>The left arrow, <code>&lt;-</code>, is the most common assignment operator in R. Read the statement <code>subject_id &lt;- "SYN-001"</code> as “assign the text value <code>"SYN-001"</code> to the name <code>subject_id</code>.”</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Fictional values for one participant in a practice example</span></span>
+<span id="cb1-2">subject_id <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"SYN-001"</span></span>
+<span id="cb1-3">age_years <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">52</span></span>
+<span id="cb1-4">treatment_arm <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Active"</span></span>
+<span id="cb1-5">planned_dose_mg <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">25</span></span>
+<span id="cb1-6">baseline_systolic_bp <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">128</span></span>
+<span id="cb1-7">week4_systolic_bp <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">134</span></span>
+<span id="cb1-8">adverse_event_flag <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Y"</span></span></code></pre></div></div>
+</div>
+<p>R stores a value under each name in the current session. Names are case-sensitive, so <code>subject_id</code> and <code>Subject_id</code> are different names.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1">subject_id</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "SYN-001"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1">treatment_arm</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Active"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1">planned_dose_mg</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 25</code></pre>
+</div>
+</div>
+<p><code>adverse_event_flag</code> is deliberately assigned the character value <code>"Y"</code>. Clinical source datasets may encode flags with character values such as <code>"Y"</code> and <code>"N"</code>; do not assume that a clinical flag is automatically a logical <code>TRUE</code> or <code>FALSE</code>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>When working with standardized clinical data, follow the dataset specification and metadata for variable names and values. The lower-case names in this beginner example are chosen for readability.</p>
+</div>
+</div>
+</section>
+<section id="other-assignment-operators" class="level2">
+<h2 class="anchored" data-anchor-id="other-assignment-operators">Other assignment operators</h2>
+<p>R accepts <code>=</code> for assignment in a standalone expression, and the right arrow <code>-&gt;</code> assigns a value to the name on its right. They work, but <code>&lt;-</code> is the convention used throughout this series.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1">site_id <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">=</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"SITE-01"</span></span>
+<span id="cb8-2"><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Active"</span> <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">-&gt;</span> treatment_arm</span>
+<span id="cb8-3"></span>
+<span id="cb8-4">site_id</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "SITE-01"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1">treatment_arm</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Active"</code></pre>
+</div>
+</div>
+<p>Prefer one style consistently. Using <code>&lt;-</code> makes assignment easy to distinguish from named arguments in function calls, where <code>=</code> is commonly used.</p>
+</section>
+<section id="assign-a-new-value-without-changing-the-source-value" class="level2">
+<h2 class="anchored" data-anchor-id="assign-a-new-value-without-changing-the-source-value">Assign a new value without changing the source value</h2>
+<p>An assignment to a name that already exists replaces its current value. In clinical programming, retain source values and create a separate variable when deriving a new value.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Keep the two recorded measurements, then derive their difference</span></span>
+<span id="cb12-2">systolic_bp_change <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> week4_systolic_bp <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> baseline_systolic_bp</span>
+<span id="cb12-3">systolic_bp_change</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 6</code></pre>
+</div>
+</div>
+<p>Here, the derived change is <code>6</code> mmHg. The two original measurements remain available in <code>baseline_systolic_bp</code> and <code>week4_systolic_bp</code>.</p>
+</section>
+<section id="choosing-clear-variable-names" class="level2">
+<h2 class="anchored" data-anchor-id="choosing-clear-variable-names">Choosing clear variable names</h2>
+<p>R names can use letters, numbers, underscores, and periods, but a name should start with a letter or a period that is not followed by a number. For beginner code, descriptive names with underscores are easy to read:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1">visit_day <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">28</span></span>
+<span id="cb14-2">laboratory_result_value <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4.7</span></span></code></pre></div></div>
+</div>
+<p>Useful clinical programming habits include:</p>
+<ul>
+<li>Choose names that describe the value and, where useful, its units, such as <code>age_years</code> or <code>planned_dose_mg</code>.</li>
+<li>Use one capitalization and separator style consistently.</li>
+<li>Avoid spaces and reserved R words such as <code>if</code> and <code>function</code>.</li>
+<li>Follow the dataset specifications when using standardized variable names.</li>
+<li>Keep original values distinct from derived values instead of overwriting them.</li>
+</ul>
+</section>
+<section id="inspect-assigned-values" class="level2">
+<h2 class="anchored" data-anchor-id="inspect-assigned-values">Inspect assigned values</h2>
+<p>You can print a variable by entering its name, or check its class and underlying type with <code>class()</code> and <code>typeof()</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">class</span>(subject_id)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "character"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">typeof</span>(subject_id)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "character"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">class</span>(age_years)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "numeric"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">typeof</span>(age_years)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "double"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">class</span>(adverse_event_flag)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "character"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">typeof</span>(adverse_event_flag)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "character"</code></pre>
+</div>
+</div>
+<p>The results show that <code>subject_id</code> and <code>adverse_event_flag</code> are character values, while <code>age_years</code> is numeric. Assignment gives a value a name; it does not by itself convert that value to another type.</p>
+</section>
+<section id="assignment-is-not-comparison" class="level2">
+<h2 class="anchored" data-anchor-id="assignment-is-not-comparison">Assignment is not comparison</h2>
+<p>Assignment stores a value under a name. The comparison operator <code>==</code> asks whether two values are equal and returns <code>TRUE</code> or <code>FALSE</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1">treatment_arm <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Active"</span></span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] TRUE</code></pre>
+</div>
+</div>
+<p>This expression checks the treatment-arm value; it does not assign a new treatment arm. We will use arithmetic, comparison, and logical operators more fully in the next post.</p>
+</section>
+<section id="try-it-yourself" class="level2">
+<h2 class="anchored" data-anchor-id="try-it-yourself">Try it yourself</h2>
+<p>Using the fictional participant values above:</p>
+<ol type="1">
+<li>Assign a visit label such as <code>"Week 8"</code> to <code>visit_name</code>.</li>
+<li>Assign a fictional laboratory value to <code>lab_result_value</code>.</li>
+<li>Create <code>week8_systolic_bp</code> and derive its change from <code>baseline_systolic_bp</code> in a new variable.</li>
+<li>Use <code>class()</code> and <code>typeof()</code> to inspect each value.</li>
+<li>Check whether <code>treatment_arm</code> equals <code>"Active"</code> with <code>==</code>.</li>
+</ol>
+</section>
+<section id="summary" class="level2">
+<h2 class="anchored" data-anchor-id="summary">Summary</h2>
+<ul>
+<li>A variable is a name assigned to a value in R.</li>
+<li><code>&lt;-</code> is the usual assignment operator; <code>=</code> and <code>-&gt;</code> can also assign values.</li>
+<li>Variable names are case-sensitive, so choose clear and consistent names.</li>
+<li>Use new names for derived clinical values so source values remain available.</li>
+<li>Assignment and comparison are different: <code>&lt;-</code> assigns, while <code>==</code> tests equality.</li>
+</ul>
+</section>
+<section id="up-next" class="level2">
+<h2 class="anchored" data-anchor-id="up-next">Up next</h2>
+<p><strong>Arithmetic, Comparison and Logical Operators</strong></p>
+
+
+</section>
+
+ ]]></description>
+  <category>R</category>
+  <category>R Basics</category>
+  <category>Clinical Trials</category>
+  <guid>https://pharmatechhub.com/blogs/Variables/variables.html</guid>
+  <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+  <media:content url="https://pharmatechhub.com/blogs/Variables/variables-assignment-clinical-trial.svg" medium="image" type="image/svg+xml"/>
+</item>
 <item>
   <title>Understanding Data Types in R Using Clinical Trial Data</title>
   <link>https://pharmatechhub.com/blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html</link>

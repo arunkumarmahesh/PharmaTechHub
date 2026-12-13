@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">R variables and assignment in a clinical trial</title>
+  <desc id="description">A fictional participant's baseline and week four systolic blood pressure values are assigned to R variables, then subtracted to derive a six millimeter of mercury change.</desc>
+  <rect width="1200" height="675" fill="#f3f8fb"/>
+  <rect x="44" y="42" width="1112" height="591" rx="28" fill="#fff" stroke="#bfd5df" stroke-width="3"/>
+  <text x="88" y="107" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" fill="#17324d">R Variables &amp; Assignment</text>
+  <text x="88" y="145" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#587382">Fictional clinical trial example · one participant</text>
+
+  <rect x="88" y="184" width="1024" height="70" rx="14" fill="#e6eff4"/>
+  <text x="120" y="211" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#607985">PARTICIPANT ID</text>
+  <text x="120" y="238" font-family="Consolas, Menlo, monospace" font-size="23" font-weight="700" fill="#17324d">subject_id &lt;- "SYN-001"</text>
+  <text x="650" y="211" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#607985">TREATMENT ARM</text>
+  <text x="650" y="238" font-family="Consolas, Menlo, monospace" font-size="23" font-weight="700" fill="#17324d">treatment_arm &lt;- "Active"</text>
+
+  <rect x="88" y="293" width="410" height="147" rx="18" fill="#edf5fb" stroke="#94b7cc" stroke-width="2"/>
+  <text x="122" y="331" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#366985">BASELINE MEASUREMENT</text>
+  <text x="122" y="373" font-family="Consolas, Menlo, monospace" font-size="21" fill="#17324d">baseline_systolic_bp</text>
+  <text x="122" y="415" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" fill="#17324d">128 mmHg</text>
+
+  <path d="M518 365 H672" fill="none" stroke="#4b8d7e" stroke-width="5" stroke-linecap="round"/>
+  <path d="M650 347 L674 365 L650 383" fill="none" stroke="#4b8d7e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="547" y="337" font-family="Consolas, Menlo, monospace" font-size="17" font-weight="700" fill="#367668">assign &amp; derive</text>
+
+  <rect x="702" y="293" width="410" height="147" rx="18" fill="#edf5fb" stroke="#94b7cc" stroke-width="2"/>
+  <text x="736" y="331" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#366985">WEEK 4 MEASUREMENT</text>
+  <text x="736" y="373" font-family="Consolas, Menlo, monospace" font-size="21" fill="#17324d">week4_systolic_bp</text>
+  <text x="736" y="415" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" fill="#17324d">134 mmHg</text>
+
+  <rect x="248" y="478" width="704" height="103" rx="18" fill="#eaf5ef" stroke="#8ab7a0" stroke-width="2"/>
+  <text x="284" y="516" font-family="Consolas, Menlo, monospace" font-size="21" fill="#245b49">sbp_change &lt;- week4_systolic_bp - baseline_systolic_bp</text>
+  <text x="284" y="555" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#245b49">Derived change: 6 mmHg · source values retained</text>
+</svg>
