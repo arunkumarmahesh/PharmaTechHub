@@ -1,1 +1,9 @@
-/* css styles */
+/* PharmaTechHub website styling */
+/* Keep blog listing and article headers consistent without author names. */
+.quarto-listing .listing-author,
+.quarto-listing .listing-date + .listing-author,
+.quarto-title-meta-heading:has(+ .quarto-title-meta-contents .author),
+.quarto-title-meta-contents:has(.author),
+.quarto-title-meta .author {
+  display: none !important;
+}
