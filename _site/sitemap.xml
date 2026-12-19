@@ -1,39 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://pharmatechhub.com/blogs/history/history.html</loc>
-    <lastmod>2026-12-13T04:49:13.573Z</lastmod>
-  </url>
-  <url>
-    <loc>https://pharmatechhub.com/blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html</loc>
-    <lastmod>2026-12-13T04:49:13.568Z</lastmod>
-  </url>
-  <url>
-    <loc>https://pharmatechhub.com/blogs/Variables/variables.html</loc>
-    <lastmod>2026-12-13T04:49:13.572Z</lastmod>
-  </url>
-  <url>
-    <loc>https://pharmatechhub.com/blogs/Install/install.html</loc>
-    <lastmod>2026-12-13T04:49:13.569Z</lastmod>
-  </url>
-  <url>
-    <loc>https://pharmatechhub.com/about.html</loc>
-    <lastmod>2026-12-13T04:49:13.568Z</lastmod>
-  </url>
-  <url>
     <loc>https://pharmatechhub.com/index.html</loc>
-    <lastmod>2026-12-13T04:49:13.575Z</lastmod>
-  </url>
-  <url>
-    <loc>https://pharmatechhub.com/blogs/RStudio/rstudio.html</loc>
-    <lastmod>2026-12-13T04:49:13.569Z</lastmod>
+    <lastmod>2026-12-19T06:28:05.733Z</lastmod>
   </url>
   <url>
     <loc>https://pharmatechhub.com/blogs/index.html</loc>
-    <lastmod>2026-12-13T04:49:13.573Z</lastmod>
+    <lastmod>2026-12-19T06:28:05.731Z</lastmod>
+  </url>
+  <url>
+    <loc>https://pharmatechhub.com/blogs/Variables/variables.html</loc>
+    <lastmod>2026-12-19T06:28:05.731Z</lastmod>
+  </url>
+  <url>
+    <loc>https://pharmatechhub.com/blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html</loc>
+    <lastmod>2026-12-19T06:28:05.727Z</lastmod>
+  </url>
+  <url>
+    <loc>https://pharmatechhub.com/blogs/RStudio/rstudio.html</loc>
+    <lastmod>2026-12-19T06:28:05.728Z</lastmod>
+  </url>
+  <url>
+    <loc>https://pharmatechhub.com/blogs/Operators/operators.html</loc>
+    <lastmod>2026-12-19T06:28:05.728Z</lastmod>
+  </url>
+  <url>
+    <loc>https://pharmatechhub.com/blogs/Install/install.html</loc>
+    <lastmod>2026-12-19T06:28:05.728Z</lastmod>
   </url>
   <url>
     <loc>https://pharmatechhub.com/blogs/R_program/R.html</loc>
-    <lastmod>2026-12-13T04:49:13.572Z</lastmod>
+    <lastmod>2026-12-19T06:28:05.730Z</lastmod>
+  </url>
+  <url>
+    <loc>https://pharmatechhub.com/blogs/history/history.html</loc>
+    <lastmod>2026-12-19T06:28:05.731Z</lastmod>
+  </url>
+  <url>
+    <loc>https://pharmatechhub.com/about.html</loc>
+    <lastmod>2026-12-19T06:28:05.727Z</lastmod>
   </url>
 </urlset>
