@@ -1,0 +1,459 @@
+---
+title: "Arithmetic, Comparison and Logical Operators in R"
+description: "Learn R arithmetic, comparison, and logical operators step by step through fictional clinical trial examples, console exercises, and practical checks."
+author: "Arun Kumar Mahesh"
+date: 2026-12-12
+categories: [R, R Basics, Clinical Trials]
+toc: true
+toc-depth: 3
+execute:
+  echo: true
+  warning: false
+---
+
+In the [previous post](../Variables/variables.qmd), we learned how to assign values to variables. The next question is: **what can we do with those values?** We might calculate the change in a vital-sign measurement, check whether a participant meets an age criterion, or identify records that need review. In R, we do these things with **operators**.
+
+This tutorial uses **fictional, simplified clinical trial examples**. The records are for learning R, not for making eligibility or safety decisions. Later in the series, we will learn how to apply the same ideas to full datasets.
+
+By the end of this post, you'll be able to:
+
+- use arithmetic operators to calculate values
+- compare numeric and character values using relational operators
+- combine conditions with logical operators
+- understand the difference between `&` and `&&`, and between `|` and `||`
+- recognize what happens when values are missing
+- write and test a simple clinical-data review condition in the R Console
+
+::: {.callout-tip}
+## Practice as you read
+Open **RStudio → Console**, or create a new R script. Run each code block in order with **Ctrl + Enter** (Windows) or **Cmd + Return** (Mac). Every example in this post runs in base R, with **no additional packages needed**.
+:::
+
+## 1. What is an operator?
+
+An **operator** is a symbol that tells R to perform an action with one or more values. For example, `+` adds numbers, `>` tests whether one value is greater than another, and `&` tests whether two conditions are both true.
+
+Let's set up some fictional measurements and identifiers. We will reuse these examples throughout the post.
+
+```{r}
+# Fictional participant and measurements
+USUBJID <- "SYN-001"
+AGE <- 52
+TRT01A <- "Drug A"
+BASE_SYSBP <- 128
+WEEK4_SYSBP <- 134
+AE_REVIEW <- "Y"
+```
+
+Names such as `USUBJID` are familiar in clinical programming, but the variables here are **practice objects**, not an SDTM or ADaM dataset. `AE_REVIEW` is a made-up review flag for this lesson, not a standard CDISC variable.
+
+## 2. Arithmetic operators: performing calculations
+
+Arithmetic operators work with numbers. They let us add, subtract, multiply, divide, raise values to a power, and find a remainder.
+
+| Operator | Meaning | Example | Result |
+|---|---|---|---|
+| `+` | Addition | `5 + 2` | `7` |
+| `-` | Subtraction | `5 - 2` | `3` |
+| `*` | Multiplication | `5 * 2` | `10` |
+| `/` | Division | `5 / 2` | `2.5` |
+| `^` | Power | `5 ^ 2` | `25` |
+| `%%` | Remainder (modulo) | `5 %% 2` | `1` |
+| `%/%` | Integer division | `5 %/% 2` | `2` |
+
+Try them in the Console:
+
+```{r}
+5 + 2
+5 - 2
+5 * 2
+5 / 2
+5 ^ 2
+5 %% 2
+5 %/% 2
+```
+
+These operators are part of [base R arithmetic](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/Arithmetic.html).
+
+### Calculate change from baseline
+
+A common programming task is to calculate the difference between a later measurement and the baseline value. In this simplified example:
+
+```{r}
+SYSBP_CHG <- WEEK4_SYSBP - BASE_SYSBP
+SYSBP_CHG
+```
+
+Expected result:
+
+```text
+[1] 6
+```
+
+The week 4 systolic blood pressure is 6 mmHg higher than the baseline measurement in this fictional example. We created a **new** variable, `SYSBP_CHG`, so the original measurements remain unchanged.
+
+### Calculate body mass index
+
+We can combine several arithmetic operators in one expression. Here the height is recorded in **centimeters**, so we convert it to meters first:
+
+```{r}
+WEIGHT_KG <- 72
+HEIGHT_CM <- 168
+
+BMI <- WEIGHT_KG / (HEIGHT_CM / 100)^2
+round(BMI, 2)
+```
+
+Expected result:
+
+```text
+[1] 25.51
+```
+
+This is only a calculation demonstration. Real clinical derivations must follow the study's specifications, measurement units, and analysis rules.
+
+::: {.callout-note}
+## Why parentheses matter
+In `WEIGHT_KG / (HEIGHT_CM / 100)^2`, R first converts height to meters, then squares it, and finally divides weight by the result. Without the parentheses, you could calculate something quite different.
+:::
+
+## 3. Comparison operators: asking questions about values
+
+A **comparison operator** compares two values and produces a logical result: `TRUE` or `FALSE`.
+
+| Operator | Question | Example |
+|---|---|---|
+| `==` | Are the values equal? | `AGE == 52` |
+| `!=` | Are they different? | `TRT01A != "Placebo"` |
+| `>` | Is the left value greater? | `AGE > 50` |
+| `<` | Is the left value smaller? | `AGE < 65` |
+| `>=` | Is it greater than or equal? | `AGE >= 18` |
+| `<=` | Is it less than or equal? | `AGE <= 65` |
+
+Run these statements:
+
+```{r}
+AGE == 52
+AGE != 52
+AGE > 50
+AGE <= 50
+TRT01A == "Drug A"
+TRT01A == "Placebo"
+```
+
+A comparison **does not change** the variable being compared. It only returns a result.
+
+### `=` and `==` are not the same
+
+This is one of the most important beginner distinctions:
+
+```{r}
+AGE <- 52          # Assignment: stores 52 in AGE
+AGE == 52          # Comparison: asks whether AGE equals 52
+```
+
+`<-` assigns a value, whereas `==` tests equality. A single `=` can also be used for assignment in some R expressions; it is **not** the equality test.
+
+### Compare character values carefully
+
+```{r}
+TRT01A == "Drug A"
+TRT01A == "drug a"
+```
+
+The second result is `FALSE` because R treats uppercase and lowercase letters differently in these examples. When analyzing coded clinical categories, use the values specified in the dataset metadata rather than guessing capitalization or spelling.
+
+## 4. Logical operators: combining conditions
+
+Clinical programming often involves more than one condition. For example, a practice rule might ask whether age falls within a range **and** a review flag is marked `"Y"`.
+
+| Operator | Meaning | Example |
+|---|---|---|
+| `&` | AND: both conditions must be true | `(AGE >= 18) & (AGE <= 65)` |
+| `|` | OR: at least one must be true | `(AGE < 18) | (AGE > 65)` |
+| `!` | NOT: reverses `TRUE` and `FALSE` | `!(AGE >= 18)` |
+
+### AND (`&`)
+
+```{r}
+(AGE >= 18) & (AGE <= 65)
+```
+
+Expected result:
+
+```text
+[1] TRUE
+```
+
+Both comparisons are true for the fictional value `AGE <- 52`.
+
+### OR (`|`)
+
+```{r}
+(AGE < 18) | (AGE > 65)
+```
+
+Expected result:
+
+```text
+[1] FALSE
+```
+
+Neither comparison is true.
+
+### NOT (`!`)
+
+```{r}
+!(TRT01A == "Placebo")
+```
+
+Expected result:
+
+```text
+[1] TRUE
+```
+
+`TRT01A` is `"Drug A"`, so it is **not** equal to `"Placebo"`.
+
+### Combine conditions for a simple review check
+
+The example below is a **made-up review rule**, not a protocol-specified inclusion/exclusion criterion:
+
+```{r}
+NEEDS_REVIEW <- (AGE >= 50) & (AE_REVIEW == "Y")
+NEEDS_REVIEW
+```
+
+Expected result:
+
+```text
+[1] TRUE
+```
+
+Notice that `AE_REVIEW` contains `"Y"`, a **character value**, not the logical value `TRUE`. We explicitly compare it with `"Y"` to obtain a logical condition.
+
+::: {.callout-important}
+## Clinical flags are not automatically R logical values
+A variable containing `"Y"` or `"N"` is usually a **character** variable in R. Use expressions such as `AE_REVIEW == "Y"` when forming a condition. Do not silently replace a study's controlled terminology or flag conventions with `TRUE`/`FALSE`.
+:::
+
+## 5. `&` versus `&&`, and `|` versus `||`
+
+R has two versions of AND and OR. They are used in different situations:
+
+- **`&` and `|`** compare values **element by element**, which is useful when checking several records.
+- **`&&` and `||`** evaluate a **single overall condition**, short-circuiting when the outcome is already known. They are commonly used in `if` statements.
+
+For example, suppose we have three fictional ages:
+
+```{r}
+AGES <- c(17, 52, 70)
+
+AGES >= 18 & AGES <= 65
+```
+
+Expected output:
+
+```text
+[1] FALSE  TRUE FALSE
+```
+
+Each age receives its own result. This behavior becomes especially useful when we learn about vectors and data frames.
+
+For one participant, `&&` can also be appropriate:
+
+```{r}
+(AGE >= 18) && (AGE <= 65)
+```
+
+Expected output:
+
+```text
+[1] TRUE
+```
+
+::: {.callout-warning}
+Do not use `&&` or `||` expecting one result **per row** of a dataset. They require single-length logical conditions in modern R. Use `&` and `|` for element-wise comparisons.
+:::
+
+## 6. Operator precedence: which part runs first?
+
+When an expression contains several operators, R follows rules about evaluation order. Arithmetic operators such as `^`, `*`, and `/` are applied before `+` and `-`. Logical AND has higher precedence than logical OR.
+
+For example:
+
+```{r}
+2 + 3 * 4
+(2 + 3) * 4
+```
+
+Expected results are `14` and `20`, respectively.
+
+For clinical checks, **use parentheses even when you know the precedence rules**:
+
+```{r}
+IS_ADULT <- AGE >= 18
+IS_ACTIVE <- TRT01A == "Drug A"
+
+(IS_ADULT & IS_ACTIVE) | (AE_REVIEW == "Y")
+```
+
+The parentheses make your intent clearer to people reviewing the program. See the [R language syntax reference](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/Syntax.html) for the complete precedence rules.
+
+## 7. What happens with missing values (`NA`)?
+
+Clinical data may contain measurements that were not collected or are unavailable. In R, a missing value is represented by `NA`.
+
+Try comparing a missing result:
+
+```{r}
+LBSTRESN <- NA_real_
+LBSTRESN > 10
+```
+
+Expected output:
+
+```text
+[1] NA
+```
+
+R cannot determine whether a missing value is greater than 10. Also, `NA == NA` returns `NA`, **not** `TRUE`. To test for missingness, use `is.na()`:
+
+```{r}
+is.na(LBSTRESN)
+!is.na(LBSTRESN)
+```
+
+Expected results are `TRUE` and `FALSE`.
+
+### What if one logical condition is missing?
+
+```{r}
+NA & FALSE
+NA & TRUE
+NA | TRUE
+NA | FALSE
+```
+
+Expected results, in order:
+
+```text
+[1] FALSE
+[1] NA
+[1] TRUE
+[1] NA
+```
+
+Why? With `FALSE` AND anything, the combined result is already false. Similarly, `TRUE` OR anything is already true. In the other two cases, the missing value could change the answer.
+
+::: {.callout-tip}
+## A beginner-friendly missing-value check
+Before making a numeric comparison, ask whether a result is available:
+
+```{r}
+RESULT_AVAILABLE <- !is.na(LBSTRESN)
+RESULT_AVAILABLE
+```
+
+For study programming, **the handling of missing results must follow the analysis specifications**. Do not automatically replace missing clinical values with zero.
+:::
+
+## 8. Common beginner mistakes
+
+| Mistake | Better approach |
+|---|---|
+| Using `=` when you mean equality | Use `==` to test equality. |
+| Forgetting parentheses in a combined condition | Write `(AGE >= 18) & (AGE <= 65)`. |
+| Treating `"Y"` like logical `TRUE` | Test `AE_REVIEW == "Y"`. |
+| Using `&&` to check several records | Use `&` for element-wise checks. |
+| Comparing a missing value with `== NA` | Use `is.na(value)`. |
+| Assuming recorded values are always valid numbers | Inspect data types and missingness before calculations. |
+
+## 9. Clinical programming note
+
+Arithmetic, comparison and logical operators are building blocks for **derivations and data checks**. Clinical datasets have formal metadata, controlled terminology, and study-specific programming rules; the beginner examples above are not a replacement for those specifications.
+
+For example:
+
+- The **change-from-baseline** calculation above illustrates subtraction, but a real analysis requires a defined baseline selection rule and visit mapping.
+- Comparing `AGE` with an example threshold illustrates logical conditions, but actual eligibility criteria come from the study protocol and must be implemented precisely.
+- Character flags such as `"Y"` or `"N"` should be interpreted according to the variable's metadata and applicable standards.
+
+We will study SDTM and ADaM structures in detail later. For now, focus on understanding what each R expression **does** and **returns**.
+
+## 10. Try it yourself
+
+Open a clean R script and run this fictional practice dataset:
+
+```{r}
+# Three fictional participants
+USUBJID <- c("SYN-001", "SYN-002", "SYN-003")
+AGE <- c(52, 17, 70)
+BASE_SYSBP <- c(128, 120, 142)
+WEEK4_SYSBP <- c(134, 118, NA)
+AE_REVIEW <- c("Y", "N", "Y")
+```
+
+**Part A: Arithmetic**
+
+1. Calculate `WEEK4_SYSBP - BASE_SYSBP` and save it as `SYSBP_CHG`.
+2. Print `SYSBP_CHG`. What do you observe for the third participant?
+
+**Part B: Comparisons**
+
+3. Check which ages satisfy `AGE >= 18`.
+4. Check which records have `AE_REVIEW == "Y"`.
+
+**Part C: Combining conditions**
+
+5. Find participants whose age is at least 18 **and** whose review flag is `"Y"`.
+6. Check which week 4 blood-pressure results are missing with `is.na()`.
+
+**Part D: Think before running**
+
+Predict the result of:
+
+```{r}
+(AGE >= 18) & (AE_REVIEW == "Y")
+```
+
+Then run it and compare with your prediction.
+
+::: {.callout-note collapse="true"}
+## Check your work
+
+```{r}
+SYSBP_CHG <- WEEK4_SYSBP - BASE_SYSBP
+SYSBP_CHG
+AGE >= 18
+AE_REVIEW == "Y"
+(AGE >= 18) & (AE_REVIEW == "Y")
+is.na(WEEK4_SYSBP)
+```
+
+The change values are `6`, `-2`, and `NA`. The combined review condition returns `TRUE`, `FALSE`, and `TRUE`. The missing value is retained rather than silently replaced.
+:::
+
+## Summary
+
+- **Arithmetic** operators (`+`, `-`, `*`, `/`, `^`, `%%`, `%/%`) calculate numeric results.
+- **Comparison** operators (`==`, `!=`, `<`, `>`, `<=`, `>=`) return `TRUE` or `FALSE` when values are known.
+- **Logical** operators (`&`, `|`, `!`) combine or reverse conditions.
+- Use **`&` and `|`** for element-wise checks; **`&&` and `||`** are intended for single conditions.
+- Parentheses improve readability and help avoid mistakes.
+- Missing values can produce `NA` in results. Use `is.na()` to check for missingness.
+- In clinical work, follow the protocol, dataset specifications, and controlled terminology for real derivations and checks.
+
+## Next steps
+
+You have already used `c()` to work with several fictional participants at once. In the next post, **Vectors in R**, we will explore what those collections of values are, how to create and inspect them, and how R applies operations across them.
+
+## References
+
+1. R Core Team. [Arithmetic Operators, base R documentation](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/Arithmetic.html).
+2. R Core Team. [Relational Operators, base R documentation](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/Comparison.html).
+3. R Core Team. [Logical Operators, base R documentation](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/Logic.html).
+4. R Core Team. [Missing Values, base R documentation](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/NA.html).
+5. R Core Team. [R Syntax and Operator Precedence](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/Syntax.html).
+6. CDISC. [Study Data Tabulation Model (SDTM)](https://<scrubbed-url-domain>/standards/foundational/sdtm).
+7. CDISC. [Controlled Terminology](https://<scrubbed-url-domain>/standards/terminology/controlled-terminology).
