@@ -1,1 +1,1 @@
-Sitemap: https://pharmatechhub.com/sitemap.xml
+Sitemap: https://<scrubbed-url-domain>/sitemap.xml

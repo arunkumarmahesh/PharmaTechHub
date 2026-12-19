@@ -6,15 +6,15 @@
       version="2.0">
 <channel>
 <title>PharmaTechHub</title>
-<link>https://pharmatechhub.com/blogs/</link>
-<atom:link href="https://pharmatechhub.com/blogs/index.xml" rel="self" type="application/rss+xml"/>
+<link>https://&lt;scrubbed-url-domain&gt;/blogs/</link>
+<atom:link href="https://&lt;scrubbed-url-domain&gt;/blogs/index.xml" rel="self" type="application/rss+xml"/>
 <description></description>
 <generator>quarto-1.11.9</generator>
 <lastBuildDate>Sat, 19 Dec 2026 00:00:00 GMT</lastBuildDate>
 <item>
   <title>Arithmetic, Comparison and Logical Operators in R</title>
   <dc:creator>Arun Kumar Mahesh</dc:creator>
-  <link>https://pharmatechhub.com/blogs/Operators/operators.html</link>
+  <link>https://<scrubbed-url-domain>/blogs/Operators/operators.html</link>
   <description><![CDATA[ 
 
 
@@ -1074,13 +1074,13 @@ font-style: inherit;">is.na</span>(WEEK4_SYSBP)</span></code></pre></div></div>
   <category>R</category>
   <category>R Basics</category>
   <category>Clinical Trials</category>
-  <guid>https://pharmatechhub.com/blogs/Operators/operators.html</guid>
+  <guid>https://<scrubbed-url-domain>/blogs/Operators/operators.html</guid>
   <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
-  <media:content url="https://pharmatechhub.com/blogs/Operators/operators-clinical-trials.svg" medium="image" type="image/svg+xml"/>
+  <media:content url="https://&lt;scrubbed-url-domain&gt;/blogs/Operators/operators-clinical-trials.svg" medium="image" type="image/svg+xml"/>
 </item>
 <item>
   <title>Variables and Assignment Operators</title>
-  <link>https://pharmatechhub.com/blogs/Variables/variables.html</link>
+  <link>https://<scrubbed-url-domain>/blogs/Variables/variables.html</link>
   <description><![CDATA[ 
 
 
@@ -1384,13 +1384,13 @@ font-style: inherit;">"Active"</span></span></code></pre></div></div>
   <category>R</category>
   <category>R Basics</category>
   <category>Clinical Trials</category>
-  <guid>https://pharmatechhub.com/blogs/Variables/variables.html</guid>
+  <guid>https://<scrubbed-url-domain>/blogs/Variables/variables.html</guid>
   <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
-  <media:content url="https://pharmatechhub.com/blogs/Variables/variables-assignment-clinical-trial.svg" medium="image" type="image/svg+xml"/>
+  <media:content url="https://&lt;scrubbed-url-domain&gt;/blogs/Variables/variables-assignment-clinical-trial.svg" medium="image" type="image/svg+xml"/>
 </item>
 <item>
   <title>Understanding Data Types in R Using Clinical Trial Data</title>
-  <link>https://pharmatechhub.com/blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html</link>
+  <link>https://<scrubbed-url-domain>/blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html</link>
   <description><![CDATA[ 
 
 
@@ -2239,13 +2239,13 @@ font-style: inherit;">is.data.frame</span>(clinical_trial)</span></code></pre></
   <category>R</category>
   <category>Data Types</category>
   <category>Clinical Trials</category>
-  <guid>https://pharmatechhub.com/blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html</guid>
+  <guid>https://<scrubbed-url-domain>/blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html</guid>
   <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-  <media:content url="https://pharmatechhub.com/blogs/DataTypes/data-types-clinical-trials.svg" medium="image" type="image/svg+xml"/>
+  <media:content url="https://&lt;scrubbed-url-domain&gt;/blogs/DataTypes/data-types-clinical-trials.svg" medium="image" type="image/svg+xml"/>
 </item>
 <item>
   <title>Getting Started with RStudio</title>
-  <link>https://pharmatechhub.com/blogs/RStudio/rstudio.html</link>
+  <link>https://<scrubbed-url-domain>/blogs/RStudio/rstudio.html</link>
   <description><![CDATA[ 
 
 
@@ -2311,7 +2311,7 @@ Note
 </table>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="https://pharmatechhub.com/blogs/RStudio/rstudio-panes.png" class="img-fluid figure-img" style="width:90.0%" alt="Diagram of the RStudio window: Source top left, Environment top right, Console bottom left, and Files, Plots, Packages, Help and Viewer bottom right"></p>
+<p><img src="https://<scrubbed-url-domain>/blogs/RStudio/rstudio-panes.png" class="img-fluid figure-img" style="width:90.0%" alt="Diagram of the RStudio window: Source top left, Environment top right, Console bottom left, and Files, Plots, Packages, Help and Viewer bottom right"></p>
 <figcaption>The four panes of the RStudio window and what each one is for</figcaption>
 </figure>
 </div>
@@ -2414,7 +2414,7 @@ Tip
 <p>RStudio creates the folder and a file ending in <code>.Rproj</code>. To reopen the project later, double-click the <code>.Rproj</code> file, or use <strong>File → Recent Projects</strong>. The current project’s name is shown in the top-right corner of RStudio.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="https://pharmatechhub.com/blogs/RStudio/project-layout.png" class="img-fluid figure-img" style="width:75.0%" alt="Folder tree: my_project folder containing my_project.Rproj, and data, programs and output folders"></p>
+<p><img src="https://<scrubbed-url-domain>/blogs/RStudio/project-layout.png" class="img-fluid figure-img" style="width:75.0%" alt="Folder tree: my_project folder containing my_project.Rproj, and data, programs and output folders"></p>
 <figcaption>A simple project layout</figcaption>
 </figure>
 </div>
@@ -2846,13 +2846,13 @@ font-style: inherit;">"Subjects per treatment"</span>)</span></code></pre></div>
   <category>R Basics</category>
   <category>Software</category>
   <category>Setup</category>
-  <guid>https://pharmatechhub.com/blogs/RStudio/rstudio.html</guid>
+  <guid>https://<scrubbed-url-domain>/blogs/RStudio/rstudio.html</guid>
   <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
-  <media:content url="https://pharmatechhub.com/blogs/RStudio/rstudio-cover.jpg" medium="image" type="image/jpeg" height="81" width="144"/>
+  <media:content url="https://&lt;scrubbed-url-domain&gt;/blogs/RStudio/rstudio-cover.jpg" medium="image" type="image/jpeg" height="81" width="144"/>
 </item>
 <item>
   <title>Getting Started with RGui: R’s Built-in Console</title>
-  <link>https://pharmatechhub.com/blogs/R_program/R.html</link>
+  <link>https://<scrubbed-url-domain>/blogs/R_program/R.html</link>
   <description><![CDATA[ 
 
 
@@ -2893,14 +2893,14 @@ font-style: inherit;">"Subjects per treatment"</span>)</span></code></pre></div>
 </ol>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="https://pharmatechhub.com/blogs/R_program/1.PNG" class="img-fluid figure-img" style="width:20.0%"></p>
+<p><img src="https://<scrubbed-url-domain>/blogs/R_program/1.PNG" class="img-fluid figure-img" style="width:20.0%"></p>
 <figcaption>Opening R from the Start menu</figcaption>
 </figure>
 </div>
 <p>RGui opens with the <strong>R Console</strong> window. This is where you type R code and see the results.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="https://pharmatechhub.com/blogs/R_program/2.png" class="img-fluid figure-img" style="width:40.0%"></p>
+<p><img src="https://<scrubbed-url-domain>/blogs/R_program/2.png" class="img-fluid figure-img" style="width:40.0%"></p>
 <figcaption>The RGui window with the R Console</figcaption>
 </figure>
 </div>
@@ -3159,7 +3159,7 @@ font-style: inherit;">"Age (years)"</span>)</span></code></pre></div></div>
 <h3 class="anchored" data-anchor-id="file">File</h3>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="https://pharmatechhub.com/blogs/R_program/3.PNG" class="img-fluid figure-img" style="width:20.0%"></p>
+<p><img src="https://<scrubbed-url-domain>/blogs/R_program/3.PNG" class="img-fluid figure-img" style="width:20.0%"></p>
 <figcaption>The File menu</figcaption>
 </figure>
 </div>
@@ -3214,7 +3214,7 @@ font-style: inherit;">"Age (years)"</span>)</span></code></pre></div></div>
 <h3 class="anchored" data-anchor-id="edit">Edit</h3>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="https://pharmatechhub.com/blogs/R_program/4.PNG" class="img-fluid figure-img" style="width:20.0%"></p>
+<p><img src="https://<scrubbed-url-domain>/blogs/R_program/4.PNG" class="img-fluid figure-img" style="width:20.0%"></p>
 <figcaption>The Edit menu</figcaption>
 </figure>
 </div>
@@ -3265,7 +3265,7 @@ font-style: inherit;">"Age (years)"</span>)</span></code></pre></div></div>
 <h3 class="anchored" data-anchor-id="view">View</h3>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="https://pharmatechhub.com/blogs/R_program/5.PNG" class="img-fluid figure-img" style="width:20.0%"></p>
+<p><img src="https://<scrubbed-url-domain>/blogs/R_program/5.PNG" class="img-fluid figure-img" style="width:20.0%"></p>
 <figcaption>The View menu</figcaption>
 </figure>
 </div>
@@ -3275,7 +3275,7 @@ font-style: inherit;">"Age (years)"</span>)</span></code></pre></div></div>
 <h3 class="anchored" data-anchor-id="misc">Misc</h3>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="https://pharmatechhub.com/blogs/R_program/6.PNG" class="img-fluid figure-img" style="width:20.0%"></p>
+<p><img src="https://<scrubbed-url-domain>/blogs/R_program/6.PNG" class="img-fluid figure-img" style="width:20.0%"></p>
 <figcaption>The Misc menu</figcaption>
 </figure>
 </div>
@@ -3326,7 +3326,7 @@ font-style: inherit;">"Age (years)"</span>)</span></code></pre></div></div>
 <h3 class="anchored" data-anchor-id="packages">Packages</h3>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="https://pharmatechhub.com/blogs/R_program/7.PNG" class="img-fluid figure-img" style="width:20.0%"></p>
+<p><img src="https://<scrubbed-url-domain>/blogs/R_program/7.PNG" class="img-fluid figure-img" style="width:20.0%"></p>
 <figcaption>The Packages menu</figcaption>
 </figure>
 </div>
@@ -3373,7 +3373,7 @@ font-style: inherit;">"Age (years)"</span>)</span></code></pre></div></div>
 <h3 class="anchored" data-anchor-id="windows">Windows</h3>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="https://pharmatechhub.com/blogs/R_program/8.PNG" class="img-fluid figure-img" style="width:20.0%"></p>
+<p><img src="https://<scrubbed-url-domain>/blogs/R_program/8.PNG" class="img-fluid figure-img" style="width:20.0%"></p>
 <figcaption>The Windows menu</figcaption>
 </figure>
 </div>
@@ -3383,7 +3383,7 @@ font-style: inherit;">"Age (years)"</span>)</span></code></pre></div></div>
 <h3 class="anchored" data-anchor-id="help">Help</h3>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="https://pharmatechhub.com/blogs/R_program/9.PNG" class="img-fluid figure-img" style="width:20.0%"></p>
+<p><img src="https://<scrubbed-url-domain>/blogs/R_program/9.PNG" class="img-fluid figure-img" style="width:20.0%"></p>
 <figcaption>The Help menu</figcaption>
 </figure>
 </div>
@@ -3440,7 +3440,7 @@ font-style: inherit;">"Age (years)"</span>)</span></code></pre></div></div>
 <p>Below the menus is a row of buttons for the most common tasks:</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="https://pharmatechhub.com/blogs/R_program/18.PNG" class="img-fluid figure-img" style="width:40.0%"></p>
+<p><img src="https://<scrubbed-url-domain>/blogs/R_program/18.PNG" class="img-fluid figure-img" style="width:40.0%"></p>
 <figcaption>The RGui toolbar</figcaption>
 </figure>
 </div>
@@ -3459,42 +3459,42 @@ font-style: inherit;">"Age (years)"</span>)</span></code></pre></div></div>
 </thead>
 <tbody>
 <tr class="odd">
-<td><img src="https://pharmatechhub.com/blogs/R_program/10.PNG" class="img-fluid" width="30"></td>
+<td><img src="https://<scrubbed-url-domain>/blogs/R_program/10.PNG" class="img-fluid" width="30"></td>
 <td><strong>Open script</strong></td>
 <td>Opens a saved R script (<code>.R</code> file) so you can edit and run it</td>
 </tr>
 <tr class="even">
-<td><img src="https://pharmatechhub.com/blogs/R_program/11.PNG" class="img-fluid" width="30"></td>
+<td><img src="https://<scrubbed-url-domain>/blogs/R_program/11.PNG" class="img-fluid" width="30"></td>
 <td><strong>Load workspace</strong></td>
 <td>Loads a saved workspace (<code>.RData</code> file) so you can carry on where you left off</td>
 </tr>
 <tr class="odd">
-<td><img src="https://pharmatechhub.com/blogs/R_program/12.PNG" class="img-fluid" width="30"></td>
+<td><img src="https://<scrubbed-url-domain>/blogs/R_program/12.PNG" class="img-fluid" width="30"></td>
 <td><strong>Save workspace</strong></td>
 <td>Saves all the objects you’ve created in this session to a workspace file</td>
 </tr>
 <tr class="even">
-<td><img src="https://pharmatechhub.com/blogs/R_program/13.PNG" class="img-fluid" width="30"></td>
+<td><img src="https://<scrubbed-url-domain>/blogs/R_program/13.PNG" class="img-fluid" width="30"></td>
 <td><strong>Copy</strong></td>
 <td>Copies the selected text</td>
 </tr>
 <tr class="odd">
-<td><img src="https://pharmatechhub.com/blogs/R_program/14.PNG" class="img-fluid" width="30"></td>
+<td><img src="https://<scrubbed-url-domain>/blogs/R_program/14.PNG" class="img-fluid" width="30"></td>
 <td><strong>Paste</strong></td>
 <td>Pastes copied text into the console</td>
 </tr>
 <tr class="even">
-<td><img src="https://pharmatechhub.com/blogs/R_program/15.PNG" class="img-fluid" width="30"></td>
+<td><img src="https://<scrubbed-url-domain>/blogs/R_program/15.PNG" class="img-fluid" width="30"></td>
 <td><strong>Copy and paste</strong></td>
 <td>Copies the selected code and pastes it into the console in one step, ready to run</td>
 </tr>
 <tr class="odd">
-<td><img src="https://pharmatechhub.com/blogs/R_program/16.PNG" class="img-fluid" width="30"></td>
+<td><img src="https://<scrubbed-url-domain>/blogs/R_program/16.PNG" class="img-fluid" width="30"></td>
 <td><strong>Stop current computation</strong></td>
 <td>Stops code that is still running, for example a long loop. Pressing <strong>Esc</strong> does the same.</td>
 </tr>
 <tr class="even">
-<td><img src="https://pharmatechhub.com/blogs/R_program/17.PNG" class="img-fluid" width="30"></td>
+<td><img src="https://<scrubbed-url-domain>/blogs/R_program/17.PNG" class="img-fluid" width="30"></td>
 <td><strong>Print</strong></td>
 <td>Prints the contents of the console window</td>
 </tr>
@@ -3694,13 +3694,13 @@ font-style: inherit;">q</span>()</span></code></pre></div></div>
  ]]></description>
   <category>R Basics</category>
   <category>Software</category>
-  <guid>https://pharmatechhub.com/blogs/R_program/R.html</guid>
+  <guid>https://<scrubbed-url-domain>/blogs/R_program/R.html</guid>
   <pubDate>Sun, 20 Oct 2024 00:00:00 GMT</pubDate>
-  <media:content url="https://pharmatechhub.com/blogs/R_program/R.png" medium="image" type="image/png" height="144" width="144"/>
+  <media:content url="https://&lt;scrubbed-url-domain&gt;/blogs/R_program/R.png" medium="image" type="image/png" height="144" width="144"/>
 </item>
 <item>
   <title>How to Install R and RStudio on Windows and Mac</title>
-  <link>https://pharmatechhub.com/blogs/Install/install.html</link>
+  <link>https://<scrubbed-url-domain>/blogs/Install/install.html</link>
   <description><![CDATA[ 
 
 
@@ -3894,13 +3894,13 @@ font-style: inherit;">2</span></span>
  ]]></description>
   <category>Setup</category>
   <category>R Basics</category>
-  <guid>https://pharmatechhub.com/blogs/Install/install.html</guid>
+  <guid>https://<scrubbed-url-domain>/blogs/Install/install.html</guid>
   <pubDate>Sun, 29 Sep 2024 00:00:00 GMT</pubDate>
-  <media:content url="https://pharmatechhub.com/blogs/Install/exe.jpeg" medium="image" type="image/jpeg"/>
+  <media:content url="https://&lt;scrubbed-url-domain&gt;/blogs/Install/exe.jpeg" medium="image" type="image/jpeg"/>
 </item>
 <item>
   <title>The History of the R Language: From S to the Pharma Industry</title>
-  <link>https://pharmatechhub.com/blogs/history/history.html</link>
+  <link>https://<scrubbed-url-domain>/blogs/history/history.html</link>
   <description><![CDATA[ 
 
 
@@ -4044,9 +4044,9 @@ font-style: inherit;">2</span></span>
   <category>History</category>
   <category>R Basics</category>
   <category>Pharma</category>
-  <guid>https://pharmatechhub.com/blogs/history/history.html</guid>
+  <guid>https://<scrubbed-url-domain>/blogs/history/history.html</guid>
   <pubDate>Wed, 18 Sep 2024 00:00:00 GMT</pubDate>
-  <media:content url="https://pharmatechhub.com/blogs/history/R.jpeg" medium="image" type="image/jpeg" height="87" width="144"/>
+  <media:content url="https://&lt;scrubbed-url-domain&gt;/blogs/history/R.jpeg" medium="image" type="image/jpeg" height="87" width="144"/>
 </item>
 </channel>
 </rss>
