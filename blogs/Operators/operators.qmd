@@ -2,8 +2,9 @@
 title: "Arithmetic, Comparison and Logical Operators in R"
 description: "Learn R arithmetic, comparison, and logical operators step by step through fictional clinical trial examples, console exercises, and practical checks."
 author: "Arun Kumar Mahesh"
-date: 2026-12-12
+date: 2026-12-19
 categories: [R, R Basics, Clinical Trials]
+image: operators-clinical-trials.svg
 toc: true
 toc-depth: 3
 execute:
