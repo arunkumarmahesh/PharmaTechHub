@@ -1,9 +1,11 @@
 project:
   type: website
+  resources:
+    - blogs/Operators/operators-clinical-trials.svg
 
 website:
   title: "PharmaTechHub"
-  search: 
+  search:
     location: navbar
     type: overlay
   navbar:
@@ -14,20 +16,18 @@ website:
         text: Blogs
       - about.qmd
   favicon: images/logo.jpg
-  site-url: https://pharmatechhub.com
-  body-footer: | 
-     
+  site-url: https://<scrubbed-url-domain>
+  body-footer: |
+
   margin-footer: |
-    ![](images/logo.jpg)  
-  
+    ![](images/logo.jpg)
 
 format:
   html:
-    theme: 
+    theme:
       light: flatly
       dark: darkly
     css: styles.css
     toc: true
 
 editor: visual
-
