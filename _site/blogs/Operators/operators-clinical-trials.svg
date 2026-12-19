@@ -1,0 +1,30 @@
+<svg xmlns="http://<scrubbed-url-domain>/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+<title id="title">Arithmetic, comparison and logical operators in R</title>
+<desc id="description">Simple illustration of three R operator groups and a fictional clinical trial logical condition.</desc>
+<rect width="1200" height="675" fill="#f4f8fb"/>
+<rect x="44" y="43" width="1112" height="588" rx="28" fill="#fff" stroke="#bfd5df" stroke-width="3"/>
+<text x="85" y="112" font-family="Arial,Helvetica,sans-serif" font-size="34" font-weight="700" fill="#17324d">Arithmetic, Comparison and Logical Operators in R</text>
+<text x="85" y="151" font-family="Arial,Helvetica,sans-serif" font-size="20" fill="#557180">Learn the key operators through a fictional clinical trial example</text>
+<rect x="85" y="198" width="323" height="216" rx="18" fill="#edf5fb" stroke="#94b7cc" stroke-width="2"/>
+<text x="108" y="246" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="700" fill="#17324d">Arithmetic</text>
+<text x="108" y="279" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#456479">Calculate numeric values</text>
+<rect x="104" y="316" width="285" height="67" rx="13" fill="#fff"/>
+<text x="122" y="361" font-family="Consolas,Menlo,monospace" font-size="26" fill="#17324d">+ - * / ^ %%</text>
+<rect x="438" y="198" width="323" height="216" rx="18" fill="#f0effb" stroke="#aaa7d8" stroke-width="2"/>
+<text x="461" y="246" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="700" fill="#17324d">Comparison</text>
+<text x="461" y="279" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#456479">Return TRUE or FALSE</text>
+<rect x="457" y="316" width="285" height="67" rx="13" fill="#fff"/>
+<text x="466" y="361" font-family="Consolas,Menlo,monospace" font-size="23" fill="#17324d">== != &gt; &lt; &gt;= &lt;=</text>
+<rect x="791" y="198" width="323" height="216" rx="18" fill="#edf6f3" stroke="#92bea9" stroke-width="2"/>
+<text x="814" y="246" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="700" fill="#17324d">Logical</text>
+<text x="814" y="279" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#456479">Combine conditions</text>
+<rect x="810" y="316" width="285" height="67" rx="13" fill="#fff"/>
+<text x="846" y="361" font-family="Consolas,Menlo,monospace" font-size="26" fill="#17324d">&amp; | ! &amp;&amp; ||</text>
+<rect x="85" y="451" width="1029" height="136" rx="18" fill="#eaf5ef" stroke="#91bea7" stroke-width="2"/>
+<text x="113" y="488" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700" fill="#245b49">Fictional clinical data check</text>
+<text x="113" y="529" font-family="Consolas,Menlo,monospace" font-size="22" fill="#17324d">AGE &lt;- 45</text>
+<text x="113" y="557" font-family="Consolas,Menlo,monospace" font-size="22" fill="#17324d">(AGE &gt;= 18) &amp; (AGE &lt;= 65)</text>
+<path d="M857 484 V565" stroke="#a4cab8" stroke-width="2"/>
+<text x="897" y="500" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" fill="#245b49">Result</text>
+<text x="897" y="546" font-family="Consolas,Menlo,monospace" font-size="26" font-weight="700" fill="#245b49">TRUE</text>
+</svg>
