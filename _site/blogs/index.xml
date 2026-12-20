@@ -1080,6 +1080,7 @@ font-style: inherit;">is.na</span>(WEEK4_SYSBP)</span></code></pre></div></div>
 </item>
 <item>
   <title>Variables and Assignment Operators</title>
+  <dc:creator>Arun Kumar Mahesh</dc:creator>
   <link>https://<scrubbed-url-domain>/blogs/Variables/variables.html</link>
   <description><![CDATA[ 
 
@@ -1390,6 +1391,7 @@ font-style: inherit;">"Active"</span></span></code></pre></div></div>
 </item>
 <item>
   <title>Understanding Data Types in R Using Clinical Trial Data</title>
+  <dc:creator>Arun Kumar Mahesh</dc:creator>
   <link>https://<scrubbed-url-domain>/blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html</link>
   <description><![CDATA[ 
 
@@ -2245,6 +2247,7 @@ font-style: inherit;">is.data.frame</span>(clinical_trial)</span></code></pre></
 </item>
 <item>
   <title>Getting Started with RStudio</title>
+  <dc:creator>Arun Kumar Mahesh</dc:creator>
   <link>https://<scrubbed-url-domain>/blogs/RStudio/rstudio.html</link>
   <description><![CDATA[ 
 
@@ -2852,6 +2855,7 @@ font-style: inherit;">"Subjects per treatment"</span>)</span></code></pre></div>
 </item>
 <item>
   <title>Getting Started with RGui: R’s Built-in Console</title>
+  <dc:creator>Arun Kumar Mahesh</dc:creator>
   <link>https://<scrubbed-url-domain>/blogs/R_program/R.html</link>
   <description><![CDATA[ 
 
@@ -3700,6 +3704,7 @@ font-style: inherit;">q</span>()</span></code></pre></div></div>
 </item>
 <item>
   <title>How to Install R and RStudio on Windows and Mac</title>
+  <dc:creator>Arun Kumar Mahesh</dc:creator>
   <link>https://<scrubbed-url-domain>/blogs/Install/install.html</link>
   <description><![CDATA[ 
 
@@ -3900,6 +3905,7 @@ font-style: inherit;">2</span></span>
 </item>
 <item>
   <title>The History of the R Language: From S to the Pharma Industry</title>
+  <dc:creator>Arun Kumar Mahesh</dc:creator>
   <link>https://<scrubbed-url-domain>/blogs/history/history.html</link>
   <description><![CDATA[ 
 

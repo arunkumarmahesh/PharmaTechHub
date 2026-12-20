@@ -2,42 +2,42 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://&lt;scrubbed-url-domain&gt;/index.html</loc>
-    <lastmod>2026-12-19T07:13:17.718Z</lastmod>
-  </url>
-  <url>
-    <loc>https://&lt;scrubbed-url-domain&gt;/blogs/index.html</loc>
-    <lastmod>2026-12-19T07:13:17.715Z</lastmod>
-  </url>
-  <url>
-    <loc>https://&lt;scrubbed-url-domain&gt;/blogs/Variables/variables.html</loc>
-    <lastmod>2026-12-19T07:13:17.715Z</lastmod>
-  </url>
-  <url>
-    <loc>https://&lt;scrubbed-url-domain&gt;/blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html</loc>
-    <lastmod>2026-12-19T07:13:17.708Z</lastmod>
+    <lastmod>2026-12-20T07:27:36.235Z</lastmod>
   </url>
   <url>
     <loc>https://&lt;scrubbed-url-domain&gt;/blogs/RStudio/rstudio.html</loc>
-    <lastmod>2026-12-19T07:13:17.711Z</lastmod>
-  </url>
-  <url>
-    <loc>https://&lt;scrubbed-url-domain&gt;/blogs/Operators/operators.html</loc>
-    <lastmod>2026-12-19T07:13:17.709Z</lastmod>
-  </url>
-  <url>
-    <loc>https://&lt;scrubbed-url-domain&gt;/blogs/Install/install.html</loc>
-    <lastmod>2026-12-19T07:13:17.709Z</lastmod>
+    <lastmod>2026-12-20T07:27:36.229Z</lastmod>
   </url>
   <url>
     <loc>https://&lt;scrubbed-url-domain&gt;/blogs/R_program/R.html</loc>
-    <lastmod>2026-12-19T07:13:17.714Z</lastmod>
+    <lastmod>2026-12-20T07:27:36.231Z</lastmod>
+  </url>
+  <url>
+    <loc>https://&lt;scrubbed-url-domain&gt;/blogs/Operators/operators.html</loc>
+    <lastmod>2026-12-20T07:27:36.228Z</lastmod>
   </url>
   <url>
     <loc>https://&lt;scrubbed-url-domain&gt;/blogs/history/history.html</loc>
-    <lastmod>2026-12-19T07:13:17.715Z</lastmod>
+    <lastmod>2026-12-20T07:27:36.232Z</lastmod>
+  </url>
+  <url>
+    <loc>https://&lt;scrubbed-url-domain&gt;/blogs/Variables/variables.html</loc>
+    <lastmod>2026-12-20T07:27:36.232Z</lastmod>
+  </url>
+  <url>
+    <loc>https://&lt;scrubbed-url-domain&gt;/blogs/Install/install.html</loc>
+    <lastmod>2026-12-20T07:27:36.227Z</lastmod>
+  </url>
+  <url>
+    <loc>https://&lt;scrubbed-url-domain&gt;/blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html</loc>
+    <lastmod>2026-12-20T07:27:36.226Z</lastmod>
+  </url>
+  <url>
+    <loc>https://&lt;scrubbed-url-domain&gt;/blogs/index.html</loc>
+    <lastmod>2026-12-20T07:27:36.232Z</lastmod>
   </url>
   <url>
     <loc>https://&lt;scrubbed-url-domain&gt;/about.html</loc>
-    <lastmod>2026-12-19T07:13:17.708Z</lastmod>
+    <lastmod>2026-12-20T07:27:36.226Z</lastmod>
   </url>
 </urlset>
