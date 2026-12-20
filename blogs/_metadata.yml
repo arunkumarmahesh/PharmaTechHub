@@ -1,0 +1,3 @@
+# Shared metadata for PharmaTechHub training articles.
+# An article may override this value in its own YAML front matter.
+author: "Arun Kumar Mahesh"
