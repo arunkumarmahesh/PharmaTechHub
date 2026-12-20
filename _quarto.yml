@@ -2,6 +2,7 @@ project:
   type: website
   resources:
     - blogs/Operators/operators-clinical-trials.svg
+    - blogs/Vectors/vectors-clinical-trials.svg
 
 website:
   title: "PharmaTechHub"
