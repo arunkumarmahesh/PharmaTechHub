@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Arun Kumar Mahesh">
-<meta name="dcterms.date" content="2026-12-12">
+<meta name="dcterms.date" content="2026-12-20">
 <meta name="description" content="Learn how to create, inspect, select, modify, and calculate with R vectors using fictional clinical trial measurements and participant identifiers.">
 
 <title>Understanding Vectors in R Using Clinical Trial Examples – PharmaTechHub</title>
@@ -344,23 +344,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#what-happens-if-you-mix-types" id="toc-what-happens-if-you-mix-types" class="nav-link" data-scroll-target="#what-happens-if-you-mix-types">What happens if you mix types?</a></li>
   </ul></li>
   <li><a href="#inspecting-vectors" id="toc-inspecting-vectors" class="nav-link" data-scroll-target="#inspecting-vectors">4. Inspecting vectors</a></li>
-  <li><a href="#selecting-elements-with-square-brackets" id="toc-selecting-elements-with-square-brackets" class="nav-link" data-scroll-target="#selecting-elements-with-square-brackets">5. Selecting elements with square brackets</a>
+  <li><a href="#selecting-vector-elements" id="toc-selecting-vector-elements" class="nav-link" data-scroll-target="#selecting-vector-elements">5. Selecting vector elements</a>
   <ul class="collapse">
-  <li><a href="#selecting-by-a-logical-condition" id="toc-selecting-by-a-logical-condition" class="nav-link" data-scroll-target="#selecting-by-a-logical-condition">Selecting by a logical condition</a></li>
+  <li><a href="#selecting-with-a-logical-condition" id="toc-selecting-with-a-logical-condition" class="nav-link" data-scroll-target="#selecting-with-a-logical-condition">Selecting with a logical condition</a></li>
   </ul></li>
-  <li><a href="#changing-and-extending-a-vector" id="toc-changing-and-extending-a-vector" class="nav-link" data-scroll-target="#changing-and-extending-a-vector">6. Changing and extending a vector</a></li>
-  <li><a href="#vector-arithmetic-calculate-several-changes-at-once" id="toc-vector-arithmetic-calculate-several-changes-at-once" class="nav-link" data-scroll-target="#vector-arithmetic-calculate-several-changes-at-once">7. Vector arithmetic: calculate several changes at once</a></li>
-  <li><a href="#what-is-vector-recycling" id="toc-what-is-vector-recycling" class="nav-link" data-scroll-target="#what-is-vector-recycling">8. What is vector recycling?</a></li>
+  <li><a href="#modifying-and-extending-a-vector" id="toc-modifying-and-extending-a-vector" class="nav-link" data-scroll-target="#modifying-and-extending-a-vector">6. Modifying and extending a vector</a></li>
+  <li><a href="#vector-arithmetic-calculate-changes-at-once" id="toc-vector-arithmetic-calculate-changes-at-once" class="nav-link" data-scroll-target="#vector-arithmetic-calculate-changes-at-once">7. Vector arithmetic: calculate changes at once</a></li>
+  <li><a href="#understanding-vector-recycling" id="toc-understanding-vector-recycling" class="nav-link" data-scroll-target="#understanding-vector-recycling">8. Understanding vector recycling</a></li>
   <li><a href="#missing-values-inside-vectors" id="toc-missing-values-inside-vectors" class="nav-link" data-scroll-target="#missing-values-inside-vectors">9. Missing values inside vectors</a></li>
   <li><a href="#useful-vector-functions" id="toc-useful-vector-functions" class="nav-link" data-scroll-target="#useful-vector-functions">10. Useful vector functions</a></li>
   <li><a href="#clinical-programming-note" id="toc-clinical-programming-note" class="nav-link" data-scroll-target="#clinical-programming-note">11. Clinical programming note</a></li>
   <li><a href="#try-it-yourself" id="toc-try-it-yourself" class="nav-link" data-scroll-target="#try-it-yourself">12. Try it yourself</a></li>
   <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
   <li><a href="#next-steps" id="toc-next-steps" class="nav-link" data-scroll-target="#next-steps">Next steps</a></li>
-  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a>
-  <ul class="collapse">
-  <li><a href="#image-source" id="toc-image-source" class="nav-link" data-scroll-target="#image-source">Image source</a></li>
-  </ul></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
     <div class="quarto-margin-footer"><div class="margin-footer-item">
@@ -399,7 +396,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 12, 2026</p>
+      <p class="date">December 20, 2026</p>
     </div>
   </div>
   
@@ -411,18 +408,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>In our <a href="../../blogs/Operators/operators.html">previous post</a>, we learned how to calculate values and combine conditions with R operators. This time, instead of working with just one participant, we will work with <strong>several values at once</strong>.</p>
-<p>Imagine that a small clinical study collected baseline and follow-up systolic blood pressure measurements for three participants. We need to record their identifiers, calculate changes from baseline, and identify missing results. <strong>Vectors</strong> make these everyday programming operations possible.</p>
-<p>All participant IDs and measurements in this article are <strong>fictional training data</strong>. They do not represent actual patients, and the examples do not define clinical analysis rules.</p>
+<!-- Visual in this file was generated with Microsoft Copilot. -->
+<p>In our <a href="../../blogs/Operators/operators.html">previous post</a>, we learned how to calculate values and combine conditions with R operators. Now, instead of working with just one participant, we will work with <strong>several values at once</strong>.</p>
+<p>Imagine that a small clinical study collected baseline and follow-up systolic blood pressure measurements for three participants. We need to record their identifiers, calculate changes from baseline, and identify missing results. <strong>Vectors</strong> make these programming operations possible.</p>
+<p>All identifiers and measurements in this article are <strong>fictional training data</strong>, not actual patient records or study analysis rules.</p>
 <p>By the end of this blog, you’ll be able to:</p>
 <ul>
-<li>explain what an <em>atomic vector</em> is in R</li>
+<li>explain what an <em>atomic vector</em> is</li>
 <li>create character, numeric, integer, and logical vectors</li>
 <li>inspect vector types and lengths</li>
-<li>extract and change elements using positions and conditions</li>
-<li>perform calculations across several measurements at once</li>
+<li>select and change elements using positions and conditions</li>
+<li>calculate across several measurements at once</li>
 <li>recognize type conversion, recycling, and missing values</li>
-<li>practice these skills in the RStudio Console</li>
+<li>practice in the RStudio Console</li>
 </ul>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -434,13 +432,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Open <strong>RStudio → Console</strong>, or create a new R script and run code with <strong>Ctrl + Enter</strong> on Windows or <strong>Cmd + Return</strong> on Mac. The examples use only base R; no extra packages are required. Run the blocks in order.</p>
+<p>Open <strong>RStudio → Console</strong>, or create an R script. Run code using <strong>Ctrl + Enter</strong> on Windows or <strong>Cmd + Return</strong> on Mac. The examples use only base R and need no additional packages.</p>
 </div>
 </div>
 <section id="what-is-a-vector" class="level2">
 <h2 class="anchored" data-anchor-id="what-is-a-vector">1. What is a vector?</h2>
-<p>A <strong>vector</strong> is one of the fundamental building blocks of R. For a beginner, think of an <strong>atomic vector</strong> as an ordered collection of values of <strong>one underlying type</strong>.</p>
-<p>Instead of storing just one participant’s age:</p>
+<p>A <strong>vector</strong> is a fundamental R data structure. An <strong>atomic vector</strong> contains an ordered collection of values with <strong>one underlying type</strong>.</p>
+<p>Instead of storing just one age:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>AGE <span class="ot">&lt;-</span> <span class="dv">45</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>AGE</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -448,7 +446,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>[1] 45</code></pre>
 </div>
 </div>
-<p>we can store three ages together:</p>
+<p>store several ages:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>AGE <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">45</span>, <span class="dv">62</span>, <span class="dv">38</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>AGE</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -458,7 +456,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Expected output:</p>
 <pre class="text"><code>[1] 45 62 38</code></pre>
-<p>The <code>c()</code> function stands for <strong>combine</strong>. It combines the supplied values into a vector. Notice that the output begins with <code>[1]</code>: R is telling us that the first displayed value is at position 1, not that the vector has only one element.</p>
+<p>The <code>c()</code> function stands for <strong>combine</strong>. The <code>[1]</code> prefix indicates the index of the first displayed element, not the number of elements.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -469,28 +467,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>R also has <em>lists</em>, which are a kind of vector capable of holding different types of objects. In this beginner article, <strong>vector</strong> means an <strong>atomic vector</strong>, whose elements share one underlying type. We will cover lists in their own blog.</p>
+<p>R also has <em>lists</em>, which can hold objects of different types. Here, <strong>vector</strong> means an <strong>atomic vector</strong>. We will cover lists in a subsequent article.</p>
 </div>
 </div>
 </section>
 <section id="creating-vectors-using-c" class="level2">
 <h2 class="anchored" data-anchor-id="creating-vectors-using-c">2. Creating vectors using <code>c()</code></h2>
-<p>Each vector below represents a different kind of fictional clinical information.</p>
+<p>Create fictional clinical trial values:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Character: participant identifiers</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>USUBJID <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"SYN-001"</span>, <span class="st">"SYN-002"</span>, <span class="st">"SYN-003"</span>)</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Numeric: participant ages</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>AGE <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">45</span>, <span class="dv">62</span>, <span class="dv">38</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>USUBJID <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"SYN-001"</span>, <span class="st">"SYN-002"</span>, <span class="st">"SYN-003"</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>AGE <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">45</span>, <span class="dv">62</span>, <span class="dv">38</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>BASE_SYSBP <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">120</span>, <span class="dv">135</span>, <span class="dv">128</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>WEEK4_SYSBP <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">125</span>, <span class="dv">130</span>, <span class="dv">132</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>REVIEW_FLAG <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"N"</span>, <span class="st">"Y"</span>, <span class="st">"N"</span>)</span>
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Numeric: baseline and week 4 measurements</span></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>BASE_SYSBP <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">120</span>, <span class="dv">135</span>, <span class="dv">128</span>)</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>WEEK4_SYSBP <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">125</span>, <span class="dv">130</span>, <span class="dv">132</span>)</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Character: illustrative review codes</span></span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>REVIEW_FLAG <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"N"</span>, <span class="st">"Y"</span>, <span class="st">"N"</span>)</span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>USUBJID</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>USUBJID</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "SYN-001" "SYN-002" "SYN-003"</code></pre>
 </div>
@@ -499,7 +490,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>[1] 120 135 128</code></pre>
 </div>
 </div>
-<p>Each position represents a corresponding participant <strong>because we deliberately created all the vectors in the same order</strong>.</p>
+<p>Each position corresponds to the same participant because we deliberately created aligned vectors.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -544,25 +535,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Matching rows by position is useful for this small lesson, but it is <strong>not</strong> a substitute for matching by participant identifiers in real clinical datasets. When datasets are combined later, we will use explicit identifiers and verified join keys.</p>
+<p>Matching rows by position is useful for this lesson, but <strong>real clinical datasets must use explicit participant identifiers and validated record keys</strong> when combining records.</p>
 </div>
 </div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="vectors-clinical-trials.svg" class="img-fluid figure-img" style="width:90.0%" alt="Minimal illustration of participant ID, age, and change vectors whose first positions correspond to the same fictional participant"></p>
-<figcaption>An overview of aligned fictional participant vectors</figcaption>
-</figure>
-</div>
+<p>The simple illustration used for this article shows the same idea: identifiers, ages, and changes are separate vectors. It is also used as the article’s cover image rather than repeated here.</p>
 </section>
 <section id="common-vector-types" class="level2">
 <h2 class="anchored" data-anchor-id="common-vector-types">3. Common vector types</h2>
-<p>An atomic vector contains values of one underlying type. Here are the ones you will meet most often while learning R.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
 <th>Type</th>
 <th>Example</th>
-<th>Clinical learning context</th>
+<th>Clinical context</th>
 </tr>
 </thead>
 <tbody>
@@ -574,7 +559,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="even">
 <td>Double (numeric)</td>
 <td><code>c(45, 62, 38)</code></td>
-<td>Ages or measurements</td>
+<td>Ages and measurements</td>
 </tr>
 <tr class="odd">
 <td>Integer</td>
@@ -584,7 +569,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="even">
 <td>Logical</td>
 <td><code>c(TRUE, FALSE, TRUE)</code></td>
-<td>Results of checks</td>
+<td>Results of conditions</td>
 </tr>
 </tbody>
 </table>
@@ -613,7 +598,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Expected types: <code>"character"</code>, <code>"double"</code>, <code>"integer"</code>, and <code>"logical"</code>.</p>
 <section id="what-happens-if-you-mix-types" class="level3">
 <h3 class="anchored" data-anchor-id="what-happens-if-you-mix-types">What happens if you mix types?</h3>
-<p>Since an atomic vector must have one underlying type, R <strong>coerces</strong> mixed values into a common type:</p>
+<p>R converts elements of an atomic vector to a common type:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>mixed_values <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">45</span>, <span class="st">"SYN-001"</span>)</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>mixed_values</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -628,12 +613,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Expected output:</p>
 <pre class="text"><code>[1] "45"      "SYN-001"
 [1] "character"</code></pre>
-<p>The number <code>45</code> became text. This is one reason not to combine unrelated numeric and character clinical variables into one atomic vector.</p>
+<p>The number <code>45</code> became text. Keep identifiers and numeric measurements in their appropriately typed columns when working with real datasets.</p>
 </section>
 </section>
 <section id="inspecting-vectors" class="level2">
 <h2 class="anchored" data-anchor-id="inspecting-vectors">4. Inspecting vectors</h2>
-<p>A few base R functions tell you a lot about a vector:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(AGE)     <span class="co"># Number of elements</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -652,8 +636,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code> num [1:3] 45 62 38</code></pre>
 </div>
 </div>
-<p>With our three ages, <code>length(AGE)</code> returns <code>3</code>, <code>class(AGE)</code> returns <code>"numeric"</code>, and <code>typeof(AGE)</code> returns <code>"double"</code>.</p>
-<p>To create a sequence of visit numbers, use <code>:</code> or <code>seq()</code>:</p>
+<p><code>length(AGE)</code> returns <code>3</code>, <code>class(AGE)</code> returns <code>"numeric"</code>, and <code>typeof(AGE)</code> returns <code>"double"</code>.</p>
+<p>To generate a numeric sequence:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span><span class="sc">:</span><span class="dv">4</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -664,21 +648,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>[1]  0  4  8 12</code></pre>
 </div>
 </div>
-<p>Note that <code>:</code> generates sequences; it does not attach clinical visit meanings or labels. Those must come from the study specification.</p>
+<p>These are sequences, not clinical visit definitions; study visit meanings come from study metadata.</p>
 </section>
-<section id="selecting-elements-with-square-brackets" class="level2">
-<h2 class="anchored" data-anchor-id="selecting-elements-with-square-brackets">5. Selecting elements with square brackets</h2>
-<p>R starts counting vector positions at <strong>1</strong>.</p>
+<section id="selecting-vector-elements" class="level2">
+<h2 class="anchored" data-anchor-id="selecting-vector-elements">5. Selecting vector elements</h2>
+<p>R indexing starts at <strong>1</strong>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>USUBJID[<span class="dv">1</span>]     <span class="co"># First participant</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>USUBJID[<span class="dv">1</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "SYN-001"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>AGE[<span class="dv">2</span>]         <span class="co"># Second participant's age</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>AGE[<span class="dv">2</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 62</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>AGE[<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>)]   <span class="co"># First and third ages</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>AGE[<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 45 38</code></pre>
 </div>
@@ -687,20 +671,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre class="text"><code>[1] "SYN-001"
 [1] 62
 [1] 45 38</code></pre>
-<p>Other useful ways to select elements:</p>
+<p>You can select ranges or omit positions:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>AGE[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>]       <span class="co"># Positions 1 through 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>AGE[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 45 62</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>AGE[<span class="sc">-</span><span class="dv">2</span>]        <span class="co"># All except position 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>AGE[<span class="sc">-</span><span class="dv">2</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 45 38</code></pre>
 </div>
 </div>
-<section id="selecting-by-a-logical-condition" class="level3">
-<h3 class="anchored" data-anchor-id="selecting-by-a-logical-condition">Selecting by a logical condition</h3>
-<p>We can use the comparison operators from the previous article to identify values that meet a condition:</p>
+<section id="selecting-with-a-logical-condition" class="level3">
+<h3 class="anchored" data-anchor-id="selecting-with-a-logical-condition">Selecting with a logical condition</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>AGE <span class="sc">&gt;=</span> <span class="dv">50</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -714,12 +697,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Expected results:</p>
 <pre class="text"><code>[1] FALSE  TRUE FALSE
 [1] "SYN-002"</code></pre>
-<p>The logical vector tells R which <strong>positions</strong> to retain. Again, this works here because the participant identifier and age vectors are aligned.</p>
+<p>The logical vector tells R which positions to retain. This selection assumes the vectors are deliberately aligned.</p>
 </section>
 </section>
-<section id="changing-and-extending-a-vector" class="level2">
-<h2 class="anchored" data-anchor-id="changing-and-extending-a-vector">6. Changing and extending a vector</h2>
-<p>Assign a new value to an existing position:</p>
+<section id="modifying-and-extending-a-vector" class="level2">
+<h2 class="anchored" data-anchor-id="modifying-and-extending-a-vector">6. Modifying and extending a vector</h2>
+<p>Replace the second review flag:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>REVIEW_FLAG[<span class="dv">2</span>] <span class="ot">&lt;-</span> <span class="st">"N"</span></span>
 <span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>REVIEW_FLAG</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -729,7 +712,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Expected output:</p>
 <pre class="text"><code>[1] "N" "N" "N"</code></pre>
-<p>We changed only the second element. To add another <em>fictional</em> participant ID:</p>
+<p>Extend the example IDs without altering the original vector:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>USUBJID_EXTENDED <span class="ot">&lt;-</span> <span class="fu">c</span>(USUBJID, <span class="st">"SYN-004"</span>)</span>
 <span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>USUBJID_EXTENDED</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -743,17 +726,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Avoid changing identifiers in real clinical data
+<span class="screen-reader-only">Warning</span>Protect actual clinical records
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>These modification examples teach R syntax. In actual clinical programming, preserve source data and auditability, and follow approved correction and derivation procedures. Adding an identifier to one vector does <strong>not</strong> create a complete new participant record across the other variables.</p>
+<p>These are syntax exercises. Preserve source values and auditability in real clinical programming. Adding one ID to a vector does <strong>not</strong> create a complete participant record in other variables.</p>
 </div>
 </div>
 </section>
-<section id="vector-arithmetic-calculate-several-changes-at-once" class="level2">
-<h2 class="anchored" data-anchor-id="vector-arithmetic-calculate-several-changes-at-once">7. Vector arithmetic: calculate several changes at once</h2>
-<p>R applies arithmetic operators <strong>element by element</strong> when two vectors have corresponding positions.</p>
+<section id="vector-arithmetic-calculate-changes-at-once" class="level2">
+<h2 class="anchored" data-anchor-id="vector-arithmetic-calculate-changes-at-once">7. Vector arithmetic: calculate changes at once</h2>
+<p>R performs arithmetic <strong>element by element</strong> for aligned vectors:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>CHG <span class="ot">&lt;-</span> WEEK4_SYSBP <span class="sc">-</span> BASE_SYSBP</span>
 <span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>CHG</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -763,8 +746,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Expected output:</p>
 <pre class="text"><code>[1]  5 -5  4</code></pre>
-<p>We have calculated three changes with <strong>one expression</strong>, not three separate calculations.</p>
-<p>A second example calculates the difference from a chosen numeric value:</p>
+<p>A single numeric value also works with every element:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>AGE <span class="sc">-</span> <span class="dv">18</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -773,8 +755,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Expected output:</p>
 <pre class="text"><code>[1] 27 44 20</code></pre>
-<p>The single value <code>18</code> is reused across the vector. This is a simple example of <strong>vectorization</strong>.</p>
-<p>Useful summaries include:</p>
+<p>Useful summaries:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(CHG)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -803,13 +784,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>For this lesson, <code>CHG</code> is simply <code>week 4 measurement - baseline measurement</code>. In ADaM programming, actual baseline selection, visit windows, units, and missing-data handling are governed by the analysis specification. A calculation is only one part of a validated derivation.</p>
+<p>Here, <code>CHG</code> means only <code>week 4 - baseline</code>. In an actual ADaM program, baseline selection, analysis windows, units, and missing-data rules must follow the study’s analysis specifications.</p>
 </div>
 </div>
 </section>
-<section id="what-is-vector-recycling" class="level2">
-<h2 class="anchored" data-anchor-id="what-is-vector-recycling">8. What is vector recycling?</h2>
-<p>R can repeat values from a shorter vector during an arithmetic operation:</p>
+<section id="understanding-vector-recycling" class="level2">
+<h2 class="anchored" data-anchor-id="understanding-vector-recycling">8. Understanding vector recycling</h2>
+<p>A scalar can be repeated during vector arithmetic:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>) <span class="sc">+</span> <span class="dv">5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -818,7 +799,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Expected output:</p>
 <pre class="text"><code>[1] 15 25 35</code></pre>
-<p>More surprisingly:</p>
+<p>R can also recycle a shorter vector:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>, <span class="dv">40</span>) <span class="sc">+</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -827,171 +808,163 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Expected output:</p>
 <pre class="text"><code>[1] 11 22 31 42</code></pre>
-<p>The shorter vector was reused. If a longer length is <strong>not</strong> a multiple of the shorter nonzero length, R can also recycle while producing a warning. For example:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>) <span class="sc">+</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 11 22 31</code></pre>
-</div>
-</div>
+<p>If the longer length is not a multiple of the shorter nonzero length, R can issue a warning. For example, <strong>run this in the R Console</strong>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb76"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>) <span class="sc">+</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Do not rely on accidental recycling
+<span class="screen-reader-only">Warning</span>Avoid accidental recycling
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>In clinical work, an unexpected difference in vector lengths may signal a data-alignment problem. Before an element-wise calculation, check the lengths and intended record keys. Silent recycling can produce plausible-looking but incorrect results.</p>
+<p>Unexpected vector lengths can signal misaligned clinical data. The fact that an operation returns numbers does not mean the records were paired correctly.</p>
 </div>
 </div>
-<p>A basic defensive check is:</p>
+<p>Check lengths explicitly:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">length</span>(BASE_SYSBP) <span class="sc">==</span> <span class="fu">length</span>(WEEK4_SYSBP))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">length</span>(BASE_SYSBP) <span class="sc">==</span> <span class="fu">length</span>(WEEK4_SYSBP))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>This checks the lengths, <strong>not</strong> whether the participants are aligned. We will learn safer dataset-level methods later.</p>
+<p>This checks vector lengths, <strong>not</strong> participant identities.</p>
 </section>
 <section id="missing-values-inside-vectors" class="level2">
 <h2 class="anchored" data-anchor-id="missing-values-inside-vectors">9. Missing values inside vectors</h2>
-<p>Clinical measurements can be unavailable. R represents missing values using <code>NA</code>, not numeric zero or the string <code>"NA"</code>.</p>
+<p>R represents unavailable measurements with <code>NA</code>, not <code>0</code> or the character string <code>"NA"</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a>LAB_VALUE <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">8.5</span>, <span class="cn">NA_real_</span>, <span class="fl">9.1</span>)</span>
-<span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a>LAB_VALUE</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a>LAB_VALUE <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">8.5</span>, <span class="cn">NA_real_</span>, <span class="fl">9.1</span>)</span>
+<span id="cb78-2"><a href="#cb78-2" aria-hidden="true" tabindex="-1"></a>LAB_VALUE</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 8.5  NA 9.1</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a><span class="fu">is.na</span>(LAB_VALUE)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a><span class="fu">is.na</span>(LAB_VALUE)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] FALSE  TRUE FALSE</code></pre>
 </div>
 </div>
-<p>Expected missingness check:</p>
+<p>Expected missingness indicator:</p>
 <pre class="text"><code>[1] FALSE TRUE FALSE</code></pre>
-<p>When calculating a summary:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb84"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(LAB_VALUE)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(LAB_VALUE)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] NA</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb86"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb86-1"><a href="#cb86-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(LAB_VALUE, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb85"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(LAB_VALUE, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 8.8</code></pre>
 </div>
 </div>
-<p>The first returns <code>NA</code>; the second computes the average of the available measurements, <code>8.8</code>.</p>
-<p>Use <code>na.rm = TRUE</code> <strong>only</strong> where excluding missing values is appropriate for the requested calculation. It is not a general clinical imputation strategy.</p>
+<p>The first calculation returns <code>NA</code>. The second returns <code>8.8</code>, the average of only the available values. Use <code>na.rm = TRUE</code> only where this calculation is appropriate, not as an automatic clinical missing-data strategy.</p>
 </section>
 <section id="useful-vector-functions" class="level2">
 <h2 class="anchored" data-anchor-id="useful-vector-functions">10. Useful vector functions</h2>
-<p>These functions are worth remembering:</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
 <th>Function</th>
-<th>What it does</th>
+<th>Purpose</th>
 <th>Example</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>length()</code></td>
-<td>Counts elements</td>
+<td>Count elements</td>
 <td><code>length(AGE)</code></td>
 </tr>
 <tr class="even">
 <td><code>head()</code></td>
-<td>Shows first values</td>
+<td>Show first values</td>
 <td><code>head(USUBJID)</code></td>
 </tr>
 <tr class="odd">
 <td><code>tail()</code></td>
-<td>Shows last values</td>
+<td>Show last values</td>
 <td><code>tail(AGE)</code></td>
 </tr>
 <tr class="even">
 <td><code>unique()</code></td>
-<td>Finds distinct values</td>
+<td>Find distinct values</td>
 <td><code>unique(REVIEW_FLAG)</code></td>
 </tr>
 <tr class="odd">
 <td><code>sort()</code></td>
-<td>Sorts values</td>
+<td>Sort values</td>
 <td><code>sort(AGE)</code></td>
 </tr>
 <tr class="even">
 <td><code>sum()</code></td>
-<td>Adds values</td>
+<td>Add values</td>
 <td><code>sum(CHG)</code></td>
 </tr>
 <tr class="odd">
 <td><code>mean()</code></td>
-<td>Finds arithmetic mean</td>
+<td>Calculate a mean</td>
 <td><code>mean(AGE)</code></td>
 </tr>
 <tr class="even">
 <td><code>is.na()</code></td>
-<td>Finds missing elements</td>
+<td>Find missing values</td>
 <td><code>is.na(LAB_VALUE)</code></td>
 </tr>
 </tbody>
 </table>
 <p>Try:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb88"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb88-1"><a href="#cb88-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sort</span>(AGE)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb87"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb87-1"><a href="#cb87-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sort</span>(AGE)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 38 45 62</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb90"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb90-1"><a href="#cb90-1" aria-hidden="true" tabindex="-1"></a><span class="fu">unique</span>(<span class="fu">c</span>(<span class="st">"Placebo"</span>, <span class="st">"Drug A"</span>, <span class="st">"Placebo"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb89"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb89-1"><a href="#cb89-1" aria-hidden="true" tabindex="-1"></a><span class="fu">unique</span>(<span class="fu">c</span>(<span class="st">"Placebo"</span>, <span class="st">"Drug A"</span>, <span class="st">"Placebo"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "Placebo" "Drug A" </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb92"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb92-1"><a href="#cb92-1" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(USUBJID)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb91"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb91-1"><a href="#cb91-1" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(USUBJID)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 3</code></pre>
 </div>
 </div>
-<p>Beware: sorting one clinical vector on its own <strong>breaks its positional alignment</strong> with other unsorted vectors. For complete records, sort the rows of a structured dataset rather than independently sorting individual columns.</p>
+<p><strong>Important:</strong> Sorting one vector independently destroys its positional correspondence with other unsorted vectors. Sort complete data rows together, using verified keys.</p>
 </section>
 <section id="clinical-programming-note" class="level2">
 <h2 class="anchored" data-anchor-id="clinical-programming-note">11. Clinical programming note</h2>
-<p>Fundamental R vectors help explain how columns of a clinical data frame work. A participant-ID column might hold character values, an age column numeric values, and a review condition logical results.</p>
-<p>Remember these principles:</p>
+<p>Vectors help explain columns in clinical data frames: participant IDs are often character, ages numeric, and the results of comparisons logical.</p>
+<p>Always remember:</p>
 <ul>
-<li>Participant identifiers are labels, not numbers to calculate with.</li>
-<li>Character flags such as <code>"Y"</code> and <code>"N"</code> are not automatically logical values in R.</li>
-<li>A vector’s position is not a clinical record key.</li>
-<li>Check vector lengths and handle missing values deliberately.</li>
-<li>A real SDTM or ADaM dataset must follow its metadata, study specifications, and controlled terminology.</li>
+<li>Identifiers are labels, not numeric quantities.</li>
+<li>Character flags <code>"Y"</code> and <code>"N"</code> are not automatically logical values.</li>
+<li>Position is not a record key.</li>
+<li>Check lengths and missingness before calculations.</li>
+<li>Real SDTM and ADaM work follows specifications and controlled terminology.</li>
 </ul>
 </section>
 <section id="try-it-yourself" class="level2">
 <h2 class="anchored" data-anchor-id="try-it-yourself">12. Try it yourself</h2>
-<p><strong>Start a new R script.</strong> Copy this complete fictional practice dataset:</p>
+<p>Start a fresh R script with these <strong>fictional</strong> values:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb94"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb94-1"><a href="#cb94-1" aria-hidden="true" tabindex="-1"></a>USUBJID_P <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"SYN-101"</span>, <span class="st">"SYN-102"</span>, <span class="st">"SYN-103"</span>, <span class="st">"SYN-104"</span>)</span>
-<span id="cb94-2"><a href="#cb94-2" aria-hidden="true" tabindex="-1"></a>AGE_P <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">34</span>, <span class="dv">58</span>, <span class="dv">46</span>, <span class="dv">71</span>)</span>
-<span id="cb94-3"><a href="#cb94-3" aria-hidden="true" tabindex="-1"></a>BASE_P <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">122</span>, <span class="dv">136</span>, <span class="dv">119</span>, <span class="dv">141</span>)</span>
-<span id="cb94-4"><a href="#cb94-4" aria-hidden="true" tabindex="-1"></a>WEEK4_P <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">125</span>, <span class="dv">132</span>, <span class="cn">NA_real_</span>, <span class="dv">138</span>)</span>
-<span id="cb94-5"><a href="#cb94-5" aria-hidden="true" tabindex="-1"></a>ARM_P <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Placebo"</span>, <span class="st">"Drug A"</span>, <span class="st">"Placebo"</span>, <span class="st">"Drug A"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb93"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb93-1"><a href="#cb93-1" aria-hidden="true" tabindex="-1"></a>USUBJID_P <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"SYN-101"</span>, <span class="st">"SYN-102"</span>, <span class="st">"SYN-103"</span>, <span class="st">"SYN-104"</span>)</span>
+<span id="cb93-2"><a href="#cb93-2" aria-hidden="true" tabindex="-1"></a>AGE_P <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">34</span>, <span class="dv">58</span>, <span class="dv">46</span>, <span class="dv">71</span>)</span>
+<span id="cb93-3"><a href="#cb93-3" aria-hidden="true" tabindex="-1"></a>BASE_P <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">122</span>, <span class="dv">136</span>, <span class="dv">119</span>, <span class="dv">141</span>)</span>
+<span id="cb93-4"><a href="#cb93-4" aria-hidden="true" tabindex="-1"></a>WEEK4_P <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">125</span>, <span class="dv">132</span>, <span class="cn">NA_real_</span>, <span class="dv">138</span>)</span>
+<span id="cb93-5"><a href="#cb93-5" aria-hidden="true" tabindex="-1"></a>ARM_P <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Placebo"</span>, <span class="st">"Drug A"</span>, <span class="st">"Placebo"</span>, <span class="st">"Drug A"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><strong>Part A: Create and inspect</strong></p>
+<p><strong>Create and inspect</strong></p>
 <ol type="1">
 <li>Use <code>length()</code> to count the participants.</li>
 <li>Use <code>typeof()</code> to inspect <code>USUBJID_P</code> and <code>AGE_P</code>.</li>
-<li>Print the first and last participant IDs using <code>[ ]</code>.</li>
+<li>Print the first and last participant IDs using square brackets.</li>
 </ol>
-<p><strong>Part B: Select</strong></p>
+<p><strong>Select</strong></p>
 <ol start="4" type="1">
-<li>Display IDs for participants whose age is at least 50.</li>
-<li>Display the treatment arms for participants aged below 50.</li>
+<li>Display IDs with age at least 50.</li>
+<li>Show treatment arms when age is below 50.</li>
 </ol>
-<p><strong>Part C: Calculate</strong></p>
+<p><strong>Calculate</strong></p>
 <ol start="6" type="1">
-<li>Create a vector <code>CHG_P</code> using week 4 minus baseline.</li>
-<li>Identify which changes are missing.</li>
-<li>Calculate the mean of the available changes with <code>na.rm = TRUE</code>.</li>
+<li>Create <code>CHG_P</code> as week 4 minus baseline.</li>
+<li>Identify which results are missing.</li>
+<li>Calculate the mean available change with <code>na.rm = TRUE</code>.</li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
@@ -1006,45 +979,45 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb95"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb95-1"><a href="#cb95-1" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(USUBJID_P)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb94"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb94-1"><a href="#cb94-1" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(USUBJID_P)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 4</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb97"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb97-1"><a href="#cb97-1" aria-hidden="true" tabindex="-1"></a><span class="fu">typeof</span>(USUBJID_P)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb96"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb96-1"><a href="#cb96-1" aria-hidden="true" tabindex="-1"></a><span class="fu">typeof</span>(USUBJID_P)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "character"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb99"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb99-1"><a href="#cb99-1" aria-hidden="true" tabindex="-1"></a><span class="fu">typeof</span>(AGE_P)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb98"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb98-1"><a href="#cb98-1" aria-hidden="true" tabindex="-1"></a><span class="fu">typeof</span>(AGE_P)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "double"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb101"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb101-1"><a href="#cb101-1" aria-hidden="true" tabindex="-1"></a>USUBJID_P[<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">4</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb100"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb100-1"><a href="#cb100-1" aria-hidden="true" tabindex="-1"></a>USUBJID_P[<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">4</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "SYN-101" "SYN-104"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb103"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb103-1"><a href="#cb103-1" aria-hidden="true" tabindex="-1"></a>USUBJID_P[AGE_P <span class="sc">&gt;=</span> <span class="dv">50</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb102"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb102-1"><a href="#cb102-1" aria-hidden="true" tabindex="-1"></a>USUBJID_P[AGE_P <span class="sc">&gt;=</span> <span class="dv">50</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "SYN-102" "SYN-104"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb105"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb105-1"><a href="#cb105-1" aria-hidden="true" tabindex="-1"></a>ARM_P[AGE_P <span class="sc">&lt;</span> <span class="dv">50</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb104"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb104-1"><a href="#cb104-1" aria-hidden="true" tabindex="-1"></a>ARM_P[AGE_P <span class="sc">&lt;</span> <span class="dv">50</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "Placebo" "Placebo"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb107"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb107-1"><a href="#cb107-1" aria-hidden="true" tabindex="-1"></a>CHG_P <span class="ot">&lt;-</span> WEEK4_P <span class="sc">-</span> BASE_P</span>
-<span id="cb107-2"><a href="#cb107-2" aria-hidden="true" tabindex="-1"></a>CHG_P</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb106"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb106-1"><a href="#cb106-1" aria-hidden="true" tabindex="-1"></a>CHG_P <span class="ot">&lt;-</span> WEEK4_P <span class="sc">-</span> BASE_P</span>
+<span id="cb106-2"><a href="#cb106-2" aria-hidden="true" tabindex="-1"></a>CHG_P</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1]  3 -4 NA -3</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb109"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb109-1"><a href="#cb109-1" aria-hidden="true" tabindex="-1"></a><span class="fu">is.na</span>(CHG_P)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb108"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb108-1"><a href="#cb108-1" aria-hidden="true" tabindex="-1"></a><span class="fu">is.na</span>(CHG_P)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] FALSE FALSE  TRUE FALSE</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb111"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb111-1"><a href="#cb111-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(CHG_P, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb110"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb110-1"><a href="#cb110-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(CHG_P, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] -1.333333</code></pre>
 </div>
 </div>
-<p>Expected <code>CHG_P</code> values: <code>3</code>, <code>-4</code>, <code>NA</code>, <code>-3</code>. The mean of the three available changes is approximately <code>-1.33</code>.</p>
+<p>Expected changes: <code>3</code>, <code>-4</code>, <code>NA</code>, and <code>-3</code>. The mean of the three observed values is approximately <code>-1.33</code>.</p>
 </div>
 </div>
 </div>
@@ -1052,19 +1025,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="summary" class="level2">
 <h2 class="anchored" data-anchor-id="summary">Summary</h2>
 <ul>
-<li>An <strong>atomic vector</strong> stores an ordered sequence of values with one underlying type.</li>
-<li>Create vectors with <code>c()</code> and inspect them with <code>length()</code>, <code>class()</code>, <code>typeof()</code>, and <code>str()</code>.</li>
-<li>Use <strong>1-based indexing</strong> with square brackets to select or modify specific positions.</li>
-<li>Comparison conditions can select vector elements using logical indexing.</li>
-<li>Arithmetic normally works <strong>element by element</strong> across vectors.</li>
-<li>Recycling can be convenient but is risky when lengths do not match expectations.</li>
-<li><code>NA</code> represents missingness; use <code>is.na()</code> to check it.</li>
-<li>In clinical datasets, rely on explicit participant and record identifiers rather than on positional assumptions.</li>
+<li>Atomic vectors contain ordered values of one underlying type.</li>
+<li>Create vectors with <code>c()</code>; inspect using <code>length()</code>, <code>class()</code>, <code>typeof()</code>, and <code>str()</code>.</li>
+<li>Select and modify elements with <strong>1-based indexing</strong>.</li>
+<li>Logical indexing selects values that satisfy conditions.</li>
+<li>Vector arithmetic operates element by element.</li>
+<li>Beware of unintentional recycling and record misalignment.</li>
+<li>Use <code>is.na()</code> to inspect missingness.</li>
+<li>In clinical work, identify records by keys instead of position alone.</li>
 </ul>
 </section>
 <section id="next-steps" class="level2">
 <h2 class="anchored" data-anchor-id="next-steps">Next steps</h2>
-<p>Next, we will explore <strong>Missing Values (<code>NA</code>) in R</strong> in greater detail, including practical ways to detect and report missing clinical observations without accidentally changing the meaning of the data.</p>
+<p>Next, we’ll cover <strong>Missing Values (<code>NA</code>) in R</strong>, including finding, describing, and handling missing clinical measurements appropriately.</p>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
@@ -1076,12 +1049,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>R Core Team. <a href="https://%3Cscrubbed-url-domain%3E/R-manual/R-devel/library/base/html/NA.html">Missing Values (<code>NA</code>)</a>.</li>
 <li>R Core Team. <a href="https://%3Cscrubbed-url-domain%3E/doc/manuals/r-release/R-lang.html">The R Language Definition: Vectors, Indexing and Recycling</a>.</li>
 </ol>
-<section id="image-source" class="level3">
-<h3 class="anchored" data-anchor-id="image-source">Image source</h3>
-<p>Visual in this file was generated with Microsoft Copilot.</p>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->
