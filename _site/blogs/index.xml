@@ -2246,6 +2246,1085 @@ font-style: inherit;">is.data.frame</span>(clinical_trial)</span></code></pre></
   <media:content url="https://&lt;scrubbed-url-domain&gt;/blogs/DataTypes/data-types-clinical-trials.svg" medium="image" type="image/svg+xml"/>
 </item>
 <item>
+  <title>Understanding Vectors in R Using Clinical Trial Examples</title>
+  <dc:creator>Arun Kumar Mahesh</dc:creator>
+  <link>https://<scrubbed-url-domain>/blogs/Vectors/vectors.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p>In our <a href="../../blogs/Operators/operators.html">previous post</a>, we learned how to calculate values and combine conditions with R operators. This time, instead of working with just one participant, we will work with <strong>several values at once</strong>.</p>
+<p>Imagine that a small clinical study collected baseline and follow-up systolic blood pressure measurements for three participants. We need to record their identifiers, calculate changes from baseline, and identify missing results. <strong>Vectors</strong> make these everyday programming operations possible.</p>
+<p>All participant IDs and measurements in this article are <strong>fictional training data</strong>. They do not represent actual patients, and the examples do not define clinical analysis rules.</p>
+<p>By the end of this blog, you’ll be able to:</p>
+<ul>
+<li>explain what an <em>atomic vector</em> is in R</li>
+<li>create character, numeric, integer, and logical vectors</li>
+<li>inspect vector types and lengths</li>
+<li>extract and change elements using positions and conditions</li>
+<li>perform calculations across several measurements at once</li>
+<li>recognize type conversion, recycling, and missing values</li>
+<li>practice these skills in the RStudio Console</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Practice along with the article
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Open <strong>RStudio → Console</strong>, or create a new R script and run code with <strong>Ctrl + Enter</strong> on Windows or <strong>Cmd + Return</strong> on Mac. The examples use only base R; no extra packages are required. Run the blocks in order.</p>
+</div>
+</div>
+<section id="what-is-a-vector" class="level2">
+<h2 class="anchored" data-anchor-id="what-is-a-vector">1. What is a vector?</h2>
+<p>A <strong>vector</strong> is one of the fundamental building blocks of R. For a beginner, think of an <strong>atomic vector</strong> as an ordered collection of values of <strong>one underlying type</strong>.</p>
+<p>Instead of storing just one participant’s age:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1">AGE <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">45</span></span>
+<span id="cb1-2">AGE</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 45</code></pre>
+</div>
+</div>
+<p>we can store three ages together:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1">AGE <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">45</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">62</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">38</span>)</span>
+<span id="cb3-2">AGE</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 45 62 38</code></pre>
+</div>
+</div>
+<p>Expected output:</p>
+<pre class="text"><code>[1] 45 62 38</code></pre>
+<p>The <code>c()</code> function stands for <strong>combine</strong>. It combines the supplied values into a vector. Notice that the output begins with <code>[1]</code>: R is telling us that the first displayed value is at position 1, not that the vector has only one element.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Atomic vectors and lists
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>R also has <em>lists</em>, which are a kind of vector capable of holding different types of objects. In this beginner article, <strong>vector</strong> means an <strong>atomic vector</strong>, whose elements share one underlying type. We will cover lists in their own blog.</p>
+</div>
+</div>
+</section>
+<section id="creating-vectors-using-c" class="level2">
+<h2 class="anchored" data-anchor-id="creating-vectors-using-c">2. Creating vectors using <code>c()</code></h2>
+<p>Each vector below represents a different kind of fictional clinical information.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Character: participant identifiers</span></span>
+<span id="cb6-2">USUBJID <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"SYN-001"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"SYN-002"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"SYN-003"</span>)</span>
+<span id="cb6-3"></span>
+<span id="cb6-4"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Numeric: participant ages</span></span>
+<span id="cb6-5">AGE <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">45</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">62</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">38</span>)</span>
+<span id="cb6-6"></span>
+<span id="cb6-7"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Numeric: baseline and week 4 measurements</span></span>
+<span id="cb6-8">BASE_SYSBP <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">120</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">135</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">128</span>)</span>
+<span id="cb6-9">WEEK4_SYSBP <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">125</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">130</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">132</span>)</span>
+<span id="cb6-10"></span>
+<span id="cb6-11"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Character: illustrative review codes</span></span>
+<span id="cb6-12">REVIEW_FLAG <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"N"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Y"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"N"</span>)</span>
+<span id="cb6-13"></span>
+<span id="cb6-14">USUBJID</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "SYN-001" "SYN-002" "SYN-003"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1">BASE_SYSBP</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 120 135 128</code></pre>
+</div>
+</div>
+<p>Each position represents a corresponding participant <strong>because we deliberately created all the vectors in the same order</strong>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Position</th>
+<th><code>USUBJID</code></th>
+<th style="text-align: right;"><code>AGE</code></th>
+<th style="text-align: right;"><code>BASE_SYSBP</code></th>
+<th style="text-align: right;"><code>WEEK4_SYSBP</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>SYN-001</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">125</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>SYN-002</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">135</td>
+<td style="text-align: right;">130</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>SYN-003</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">132</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Position is not a subject identifier
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Matching rows by position is useful for this small lesson, but it is <strong>not</strong> a substitute for matching by participant identifiers in real clinical datasets. When datasets are combined later, we will use explicit identifiers and verified join keys.</p>
+</div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://<scrubbed-url-domain>/blogs/Vectors/vectors-clinical-trials.svg" class="img-fluid figure-img" style="width:90.0%" alt="Minimal illustration of participant ID, age, and change vectors whose first positions correspond to the same fictional participant"></p>
+<figcaption>An overview of aligned fictional participant vectors</figcaption>
+</figure>
+</div>
+</section>
+<section id="common-vector-types" class="level2">
+<h2 class="anchored" data-anchor-id="common-vector-types">3. Common vector types</h2>
+<p>An atomic vector contains values of one underlying type. Here are the ones you will meet most often while learning R.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Example</th>
+<th>Clinical learning context</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Character</td>
+<td><code>c("SYN-001", "SYN-002")</code></td>
+<td>Participant identifiers</td>
+</tr>
+<tr class="even">
+<td>Double (numeric)</td>
+<td><code>c(45, 62, 38)</code></td>
+<td>Ages or measurements</td>
+</tr>
+<tr class="odd">
+<td>Integer</td>
+<td><code>c(1L, 2L, 3L)</code></td>
+<td>Counts or visit numbers</td>
+</tr>
+<tr class="even">
+<td>Logical</td>
+<td><code>c(TRUE, FALSE, TRUE)</code></td>
+<td>Results of checks</td>
+</tr>
+</tbody>
+</table>
+<p>Run:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1">VISITNUM <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>L, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>L, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>L)</span>
+<span id="cb10-2">IS_ADULT <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> AGE <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&gt;=</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">18</span></span>
+<span id="cb10-3"></span>
+<span id="cb10-4"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">typeof</span>(USUBJID)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "character"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">typeof</span>(AGE)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "double"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">typeof</span>(VISITNUM)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "integer"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">typeof</span>(IS_ADULT)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "logical"</code></pre>
+</div>
+</div>
+<p>Expected types: <code>"character"</code>, <code>"double"</code>, <code>"integer"</code>, and <code>"logical"</code>.</p>
+<section id="what-happens-if-you-mix-types" class="level3">
+<h3 class="anchored" data-anchor-id="what-happens-if-you-mix-types">What happens if you mix types?</h3>
+<p>Since an atomic vector must have one underlying type, R <strong>coerces</strong> mixed values into a common type:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1">mixed_values <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">45</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"SYN-001"</span>)</span>
+<span id="cb18-2">mixed_values</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "45"      "SYN-001"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">typeof</span>(mixed_values)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "character"</code></pre>
+</div>
+</div>
+<p>Expected output:</p>
+<pre class="text"><code>[1] "45"      "SYN-001"
+[1] "character"</code></pre>
+<p>The number <code>45</code> became text. This is one reason not to combine unrelated numeric and character clinical variables into one atomic vector.</p>
+</section>
+</section>
+<section id="inspecting-vectors" class="level2">
+<h2 class="anchored" data-anchor-id="inspecting-vectors">4. Inspecting vectors</h2>
+<p>A few base R functions tell you a lot about a vector:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">length</span>(AGE)     <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Number of elements</span></span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">class</span>(AGE)      <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># R class</span></span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "numeric"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">typeof</span>(AGE)     <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Underlying storage type</span></span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "double"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">str</span>(AGE)        <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Compact structure</span></span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> num [1:3] 45 62 38</code></pre>
+</div>
+</div>
+<p>With our three ages, <code>length(AGE)</code> returns <code>3</code>, <code>class(AGE)</code> returns <code>"numeric"</code>, and <code>typeof(AGE)</code> returns <code>"double"</code>.</p>
+<p>To create a sequence of visit numbers, use <code>:</code> or <code>seq()</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span></span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1 2 3 4</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">seq</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">from =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">to =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">12</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">by =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span>)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  0  4  8 12</code></pre>
+</div>
+</div>
+<p>Note that <code>:</code> generates sequences; it does not attach clinical visit meanings or labels. Those must come from the study specification.</p>
+</section>
+<section id="selecting-elements-with-square-brackets" class="level2">
+<h2 class="anchored" data-anchor-id="selecting-elements-with-square-brackets">5. Selecting elements with square brackets</h2>
+<p>R starts counting vector positions at <strong>1</strong>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1">USUBJID[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>]     <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># First participant</span></span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "SYN-001"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1">AGE[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>]         <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Second participant's age</span></span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 62</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1">AGE[<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>)]   <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># First and third ages</span></span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 45 38</code></pre>
+</div>
+</div>
+<p>Expected results:</p>
+<pre class="text"><code>[1] "SYN-001"
+[1] 62
+[1] 45 38</code></pre>
+<p>Other useful ways to select elements:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1">AGE[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>]       <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Positions 1 through 2</span></span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 45 62</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1">AGE[<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>]        <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># All except position 2</span></span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 45 38</code></pre>
+</div>
+</div>
+<section id="selecting-by-a-logical-condition" class="level3">
+<h3 class="anchored" data-anchor-id="selecting-by-a-logical-condition">Selecting by a logical condition</h3>
+<p>We can use the comparison operators from the previous article to identify values that meet a condition:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1">AGE <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&gt;=</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">50</span></span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] FALSE  TRUE FALSE</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1">USUBJID[AGE <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&gt;=</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">50</span>]</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "SYN-002"</code></pre>
+</div>
+</div>
+<p>Expected results:</p>
+<pre class="text"><code>[1] FALSE  TRUE FALSE
+[1] "SYN-002"</code></pre>
+<p>The logical vector tells R which <strong>positions</strong> to retain. Again, this works here because the participant identifier and age vectors are aligned.</p>
+</section>
+</section>
+<section id="changing-and-extending-a-vector" class="level2">
+<h2 class="anchored" data-anchor-id="changing-and-extending-a-vector">6. Changing and extending a vector</h2>
+<p>Assign a new value to an existing position:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1">REVIEW_FLAG[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>] <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"N"</span></span>
+<span id="cb51-2">REVIEW_FLAG</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "N" "N" "N"</code></pre>
+</div>
+</div>
+<p>Expected output:</p>
+<pre class="text"><code>[1] "N" "N" "N"</code></pre>
+<p>We changed only the second element. To add another <em>fictional</em> participant ID:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1">USUBJID_EXTENDED <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(USUBJID, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"SYN-004"</span>)</span>
+<span id="cb54-2">USUBJID_EXTENDED</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "SYN-001" "SYN-002" "SYN-003" "SYN-004"</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Avoid changing identifiers in real clinical data
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>These modification examples teach R syntax. In actual clinical programming, preserve source data and auditability, and follow approved correction and derivation procedures. Adding an identifier to one vector does <strong>not</strong> create a complete new participant record across the other variables.</p>
+</div>
+</div>
+</section>
+<section id="vector-arithmetic-calculate-several-changes-at-once" class="level2">
+<h2 class="anchored" data-anchor-id="vector-arithmetic-calculate-several-changes-at-once">7. Vector arithmetic: calculate several changes at once</h2>
+<p>R applies arithmetic operators <strong>element by element</strong> when two vectors have corresponding positions.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1">CHG <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> WEEK4_SYSBP <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> BASE_SYSBP</span>
+<span id="cb56-2">CHG</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  5 -5  4</code></pre>
+</div>
+</div>
+<p>Expected output:</p>
+<pre class="text"><code>[1]  5 -5  4</code></pre>
+<p>We have calculated three changes with <strong>one expression</strong>, not three separate calculations.</p>
+<p>A second example calculates the difference from a chosen numeric value:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1">AGE <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">18</span></span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 27 44 20</code></pre>
+</div>
+</div>
+<p>Expected output:</p>
+<pre class="text"><code>[1] 27 44 20</code></pre>
+<p>The single value <code>18</code> is reused across the vector. This is a simple example of <strong>vectorization</strong>.</p>
+<p>Useful summaries include:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mean</span>(CHG)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.333333</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">min</span>(CHG)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] -5</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">max</span>(CHG)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 5</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sum</span>(CHG)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 4</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Clinical programming note: change from baseline
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>For this lesson, <code>CHG</code> is simply <code>week 4 measurement - baseline measurement</code>. In ADaM programming, actual baseline selection, visit windows, units, and missing-data handling are governed by the analysis specification. A calculation is only one part of a validated derivation.</p>
+</div>
+</div>
+</section>
+<section id="what-is-vector-recycling" class="level2">
+<h2 class="anchored" data-anchor-id="what-is-vector-recycling">8. What is vector recycling?</h2>
+<p>R can repeat values from a shorter vector during an arithmetic operation:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">20</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">30</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span></span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 15 25 35</code></pre>
+</div>
+</div>
+<p>Expected output:</p>
+<pre class="text"><code>[1] 15 25 35</code></pre>
+<p>More surprisingly:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">20</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">30</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">40</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 11 22 31 42</code></pre>
+</div>
+</div>
+<p>Expected output:</p>
+<pre class="text"><code>[1] 11 22 31 42</code></pre>
+<p>The shorter vector was reused. If a longer length is <strong>not</strong> a multiple of the shorter nonzero length, R can also recycle while producing a warning. For example:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb76-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">20</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">30</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 11 22 31</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Do not rely on accidental recycling
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>In clinical work, an unexpected difference in vector lengths may signal a data-alignment problem. Before an element-wise calculation, check the lengths and intended record keys. Silent recycling can produce plausible-looking but incorrect results.</p>
+</div>
+</div>
+<p>A basic defensive check is:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb78-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">stopifnot</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">length</span>(BASE_SYSBP) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">length</span>(WEEK4_SYSBP))</span></code></pre></div></div>
+</div>
+<p>This checks the lengths, <strong>not</strong> whether the participants are aligned. We will learn safer dataset-level methods later.</p>
+</section>
+<section id="missing-values-inside-vectors" class="level2">
+<h2 class="anchored" data-anchor-id="missing-values-inside-vectors">9. Missing values inside vectors</h2>
+<p>Clinical measurements can be unavailable. R represents missing values using <code>NA</code>, not numeric zero or the string <code>"NA"</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1">LAB_VALUE <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">8.5</span>, <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">NA_real_</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">9.1</span>)</span>
+<span id="cb79-2">LAB_VALUE</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 8.5  NA 9.1</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb81-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">is.na</span>(LAB_VALUE)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] FALSE  TRUE FALSE</code></pre>
+</div>
+</div>
+<p>Expected missingness check:</p>
+<pre class="text"><code>[1] FALSE TRUE FALSE</code></pre>
+<p>When calculating a summary:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb84" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb84-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mean</span>(LAB_VALUE)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] NA</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb86" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb86-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mean</span>(LAB_VALUE, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">na.rm =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 8.8</code></pre>
+</div>
+</div>
+<p>The first returns <code>NA</code>; the second computes the average of the available measurements, <code>8.8</code>.</p>
+<p>Use <code>na.rm = TRUE</code> <strong>only</strong> where excluding missing values is appropriate for the requested calculation. It is not a general clinical imputation strategy.</p>
+</section>
+<section id="useful-vector-functions" class="level2">
+<h2 class="anchored" data-anchor-id="useful-vector-functions">10. Useful vector functions</h2>
+<p>These functions are worth remembering:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>What it does</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>length()</code></td>
+<td>Counts elements</td>
+<td><code>length(AGE)</code></td>
+</tr>
+<tr class="even">
+<td><code>head()</code></td>
+<td>Shows first values</td>
+<td><code>head(USUBJID)</code></td>
+</tr>
+<tr class="odd">
+<td><code>tail()</code></td>
+<td>Shows last values</td>
+<td><code>tail(AGE)</code></td>
+</tr>
+<tr class="even">
+<td><code>unique()</code></td>
+<td>Finds distinct values</td>
+<td><code>unique(REVIEW_FLAG)</code></td>
+</tr>
+<tr class="odd">
+<td><code>sort()</code></td>
+<td>Sorts values</td>
+<td><code>sort(AGE)</code></td>
+</tr>
+<tr class="even">
+<td><code>sum()</code></td>
+<td>Adds values</td>
+<td><code>sum(CHG)</code></td>
+</tr>
+<tr class="odd">
+<td><code>mean()</code></td>
+<td>Finds arithmetic mean</td>
+<td><code>mean(AGE)</code></td>
+</tr>
+<tr class="even">
+<td><code>is.na()</code></td>
+<td>Finds missing elements</td>
+<td><code>is.na(LAB_VALUE)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Try:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb88" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb88-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sort</span>(AGE)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 38 45 62</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb90" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb90-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">unique</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Placebo"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Drug A"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Placebo"</span>))</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Placebo" "Drug A" </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb92" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb92-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">length</span>(USUBJID)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3</code></pre>
+</div>
+</div>
+<p>Beware: sorting one clinical vector on its own <strong>breaks its positional alignment</strong> with other unsorted vectors. For complete records, sort the rows of a structured dataset rather than independently sorting individual columns.</p>
+</section>
+<section id="clinical-programming-note" class="level2">
+<h2 class="anchored" data-anchor-id="clinical-programming-note">11. Clinical programming note</h2>
+<p>Fundamental R vectors help explain how columns of a clinical data frame work. A participant-ID column might hold character values, an age column numeric values, and a review condition logical results.</p>
+<p>Remember these principles:</p>
+<ul>
+<li>Participant identifiers are labels, not numbers to calculate with.</li>
+<li>Character flags such as <code>"Y"</code> and <code>"N"</code> are not automatically logical values in R.</li>
+<li>A vector’s position is not a clinical record key.</li>
+<li>Check vector lengths and handle missing values deliberately.</li>
+<li>A real SDTM or ADaM dataset must follow its metadata, study specifications, and controlled terminology.</li>
+</ul>
+</section>
+<section id="try-it-yourself" class="level2">
+<h2 class="anchored" data-anchor-id="try-it-yourself">12. Try it yourself</h2>
+<p><strong>Start a new R script.</strong> Copy this complete fictional practice dataset:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb94" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb94-1">USUBJID_P <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"SYN-101"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"SYN-102"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"SYN-103"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"SYN-104"</span>)</span>
+<span id="cb94-2">AGE_P <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">34</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">58</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">46</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">71</span>)</span>
+<span id="cb94-3">BASE_P <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">122</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">136</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">119</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">141</span>)</span>
+<span id="cb94-4">WEEK4_P <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">125</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">132</span>, <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">NA_real_</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">138</span>)</span>
+<span id="cb94-5">ARM_P <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Placebo"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Drug A"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Placebo"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Drug A"</span>)</span></code></pre></div></div>
+</div>
+<p><strong>Part A: Create and inspect</strong></p>
+<ol type="1">
+<li>Use <code>length()</code> to count the participants.</li>
+<li>Use <code>typeof()</code> to inspect <code>USUBJID_P</code> and <code>AGE_P</code>.</li>
+<li>Print the first and last participant IDs using <code>[ ]</code>.</li>
+</ol>
+<p><strong>Part B: Select</strong></p>
+<ol start="4" type="1">
+<li>Display IDs for participants whose age is at least 50.</li>
+<li>Display the treatment arms for participants aged below 50.</li>
+</ol>
+<p><strong>Part C: Calculate</strong></p>
+<ol start="6" type="1">
+<li>Create a vector <code>CHG_P</code> using week 4 minus baseline.</li>
+<li>Identify which changes are missing.</li>
+<li>Calculate the mean of the available changes with <code>na.rm = TRUE</code>.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your work
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb95" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb95-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">length</span>(USUBJID_P)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 4</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb97" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb97-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">typeof</span>(USUBJID_P)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "character"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb99" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb99-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">typeof</span>(AGE_P)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "double"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb101" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb101-1">USUBJID_P[<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span>)]</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "SYN-101" "SYN-104"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb103" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb103-1">USUBJID_P[AGE_P <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&gt;=</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">50</span>]</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "SYN-102" "SYN-104"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb105" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb105-1">ARM_P[AGE_P <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&lt;</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">50</span>]</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Placebo" "Placebo"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb107" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb107-1">CHG_P <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> WEEK4_P <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> BASE_P</span>
+<span id="cb107-2">CHG_P</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  3 -4 NA -3</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb109" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb109-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">is.na</span>(CHG_P)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] FALSE FALSE  TRUE FALSE</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb111" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb111-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mean</span>(CHG_P, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">na.rm =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] -1.333333</code></pre>
+</div>
+</div>
+<p>Expected <code>CHG_P</code> values: <code>3</code>, <code>-4</code>, <code>NA</code>, <code>-3</code>. The mean of the three available changes is approximately <code>-1.33</code>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="summary" class="level2">
+<h2 class="anchored" data-anchor-id="summary">Summary</h2>
+<ul>
+<li>An <strong>atomic vector</strong> stores an ordered sequence of values with one underlying type.</li>
+<li>Create vectors with <code>c()</code> and inspect them with <code>length()</code>, <code>class()</code>, <code>typeof()</code>, and <code>str()</code>.</li>
+<li>Use <strong>1-based indexing</strong> with square brackets to select or modify specific positions.</li>
+<li>Comparison conditions can select vector elements using logical indexing.</li>
+<li>Arithmetic normally works <strong>element by element</strong> across vectors.</li>
+<li>Recycling can be convenient but is risky when lengths do not match expectations.</li>
+<li><code>NA</code> represents missingness; use <code>is.na()</code> to check it.</li>
+<li>In clinical datasets, rely on explicit participant and record identifiers rather than on positional assumptions.</li>
+</ul>
+</section>
+<section id="next-steps" class="level2">
+<h2 class="anchored" data-anchor-id="next-steps">Next steps</h2>
+<p>Next, we will explore <strong>Missing Values (<code>NA</code>) in R</strong> in greater detail, including practical ways to detect and report missing clinical observations without accidentally changing the meaning of the data.</p>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ol type="1">
+<li>R Core Team. <a href="https://%3Cscrubbed-url-domain%3E/doc/manuals/r-release/R-intro.html">An Introduction to R: Simple Manipulations, Numbers and Vectors</a>.</li>
+<li>R Core Team. <a href="https://%3Cscrubbed-url-domain%3E/R-manual/R-devel/library/base/html/c.html">Combine Values into a Vector or List (<code>c()</code>)</a>.</li>
+<li>R Core Team. <a href="https://%3Cscrubbed-url-domain%3E/R-manual/R-devel/library/base/html/vector.html">Vectors: Creation and Coercion</a>.</li>
+<li>R Core Team. <a href="https://%3Cscrubbed-url-domain%3E/R-manual/R-devel/library/base/html/length.html">Length of an Object</a>.</li>
+<li>R Core Team. <a href="https://%3Cscrubbed-url-domain%3E/R-manual/R-devel/library/base/html/NA.html">Missing Values (<code>NA</code>)</a>.</li>
+<li>R Core Team. <a href="https://%3Cscrubbed-url-domain%3E/doc/manuals/r-release/R-lang.html">The R Language Definition: Vectors, Indexing and Recycling</a>.</li>
+</ol>
+<section id="image-source" class="level3">
+<h3 class="anchored" data-anchor-id="image-source">Image source</h3>
+<p>Visual in this file was generated with Microsoft Copilot.</p>
+
+
+</section>
+</section>
+
+ ]]></description>
+  <category>R</category>
+  <category>R Basics</category>
+  <category>Clinical Trials</category>
+  <guid>https://<scrubbed-url-domain>/blogs/Vectors/vectors.html</guid>
+  <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+  <media:content url="https://&lt;scrubbed-url-domain&gt;/blogs/Vectors/vectors-clinical-trials.svg" medium="image" type="image/svg+xml"/>
+</item>
+<item>
   <title>Getting Started with RStudio</title>
   <dc:creator>Arun Kumar Mahesh</dc:creator>
   <link>https://<scrubbed-url-domain>/blogs/RStudio/rstudio.html</link>

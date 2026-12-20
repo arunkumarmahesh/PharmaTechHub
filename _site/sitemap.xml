@@ -2,42 +2,46 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://&lt;scrubbed-url-domain&gt;/index.html</loc>
-    <lastmod>2026-12-20T07:27:36.235Z</lastmod>
-  </url>
-  <url>
-    <loc>https://&lt;scrubbed-url-domain&gt;/blogs/RStudio/rstudio.html</loc>
-    <lastmod>2026-12-20T07:27:36.229Z</lastmod>
-  </url>
-  <url>
-    <loc>https://&lt;scrubbed-url-domain&gt;/blogs/R_program/R.html</loc>
-    <lastmod>2026-12-20T07:27:36.231Z</lastmod>
-  </url>
-  <url>
-    <loc>https://&lt;scrubbed-url-domain&gt;/blogs/Operators/operators.html</loc>
-    <lastmod>2026-12-20T07:27:36.228Z</lastmod>
-  </url>
-  <url>
-    <loc>https://&lt;scrubbed-url-domain&gt;/blogs/history/history.html</loc>
-    <lastmod>2026-12-20T07:27:36.232Z</lastmod>
-  </url>
-  <url>
-    <loc>https://&lt;scrubbed-url-domain&gt;/blogs/Variables/variables.html</loc>
-    <lastmod>2026-12-20T07:27:36.232Z</lastmod>
-  </url>
-  <url>
-    <loc>https://&lt;scrubbed-url-domain&gt;/blogs/Install/install.html</loc>
-    <lastmod>2026-12-20T07:27:36.227Z</lastmod>
-  </url>
-  <url>
-    <loc>https://&lt;scrubbed-url-domain&gt;/blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html</loc>
-    <lastmod>2026-12-20T07:27:36.226Z</lastmod>
+    <lastmod>2026-12-20T07:30:50.423Z</lastmod>
   </url>
   <url>
     <loc>https://&lt;scrubbed-url-domain&gt;/blogs/index.html</loc>
-    <lastmod>2026-12-20T07:27:36.232Z</lastmod>
+    <lastmod>2026-12-20T07:30:50.421Z</lastmod>
+  </url>
+  <url>
+    <loc>https://&lt;scrubbed-url-domain&gt;/blogs/Variables/variables.html</loc>
+    <lastmod>2026-12-20T07:30:50.420Z</lastmod>
+  </url>
+  <url>
+    <loc>https://&lt;scrubbed-url-domain&gt;/blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html</loc>
+    <lastmod>2026-12-20T07:30:50.415Z</lastmod>
+  </url>
+  <url>
+    <loc>https://&lt;scrubbed-url-domain&gt;/blogs/RStudio/rstudio.html</loc>
+    <lastmod>2026-12-20T07:30:50.417Z</lastmod>
+  </url>
+  <url>
+    <loc>https://&lt;scrubbed-url-domain&gt;/blogs/Vectors/vectors.html</loc>
+    <lastmod>2026-12-20T07:30:50.420Z</lastmod>
+  </url>
+  <url>
+    <loc>https://&lt;scrubbed-url-domain&gt;/blogs/Operators/operators.html</loc>
+    <lastmod>2026-12-20T07:30:50.416Z</lastmod>
+  </url>
+  <url>
+    <loc>https://&lt;scrubbed-url-domain&gt;/blogs/Install/install.html</loc>
+    <lastmod>2026-12-20T07:30:50.415Z</lastmod>
+  </url>
+  <url>
+    <loc>https://&lt;scrubbed-url-domain&gt;/blogs/R_program/R.html</loc>
+    <lastmod>2026-12-20T07:30:50.419Z</lastmod>
+  </url>
+  <url>
+    <loc>https://&lt;scrubbed-url-domain&gt;/blogs/history/history.html</loc>
+    <lastmod>2026-12-20T07:30:50.421Z</lastmod>
   </url>
   <url>
     <loc>https://&lt;scrubbed-url-domain&gt;/about.html</loc>
-    <lastmod>2026-12-20T07:27:36.226Z</lastmod>
+    <lastmod>2026-12-20T07:30:50.414Z</lastmod>
   </url>
 </urlset>
