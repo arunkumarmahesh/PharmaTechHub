@@ -2,49 +2,51 @@
 title: "Understanding Vectors in R Using Clinical Trial Examples"
 description: "Learn how to create, inspect, select, modify, and calculate with R vectors using fictional clinical trial measurements and participant identifiers."
 author: "Arun Kumar Mahesh"
-date: 2026-12-12
+date: 2026-12-20
 categories: [R, R Basics, Clinical Trials]
 image: vectors-clinical-trials.svg
 toc: true
 toc-depth: 3
 execute:
   echo: true
-  warning: false
+  warning: true
 ---
 
-In our [previous post](../Operators/operators.qmd), we learned how to calculate values and combine conditions with R operators. This time, instead of working with just one participant, we will work with **several values at once**.
+<!-- Visual in this file was generated with Microsoft Copilot. -->
 
-Imagine that a small clinical study collected baseline and follow-up systolic blood pressure measurements for three participants. We need to record their identifiers, calculate changes from baseline, and identify missing results. **Vectors** make these everyday programming operations possible.
+In our [previous post](../Operators/operators.qmd), we learned how to calculate values and combine conditions with R operators. Now, instead of working with just one participant, we will work with **several values at once**.
 
-All participant IDs and measurements in this article are **fictional training data**. They do not represent actual patients, and the examples do not define clinical analysis rules.
+Imagine that a small clinical study collected baseline and follow-up systolic blood pressure measurements for three participants. We need to record their identifiers, calculate changes from baseline, and identify missing results. **Vectors** make these programming operations possible.
+
+All identifiers and measurements in this article are **fictional training data**, not actual patient records or study analysis rules.
 
 By the end of this blog, you'll be able to:
 
-- explain what an *atomic vector* is in R
+- explain what an *atomic vector* is
 - create character, numeric, integer, and logical vectors
 - inspect vector types and lengths
-- extract and change elements using positions and conditions
-- perform calculations across several measurements at once
+- select and change elements using positions and conditions
+- calculate across several measurements at once
 - recognize type conversion, recycling, and missing values
-- practice these skills in the RStudio Console
+- practice in the RStudio Console
 
 ::: {.callout-tip}
 ## Practice along with the article
-Open **RStudio → Console**, or create a new R script and run code with **Ctrl + Enter** on Windows or **Cmd + Return** on Mac. The examples use only base R; no extra packages are required. Run the blocks in order.
+Open **RStudio → Console**, or create an R script. Run code using **Ctrl + Enter** on Windows or **Cmd + Return** on Mac. The examples use only base R and need no additional packages.
 :::
 
 ## 1. What is a vector?
 
-A **vector** is one of the fundamental building blocks of R. For a beginner, think of an **atomic vector** as an ordered collection of values of **one underlying type**.
+A **vector** is a fundamental R data structure. An **atomic vector** contains an ordered collection of values with **one underlying type**.
 
-Instead of storing just one participant's age:
+Instead of storing just one age:
 
 ```{r}
 AGE <- 45
 AGE
 ```
 
-we can store three ages together:
+store several ages:
 
 ```{r}
 AGE <- c(45, 62, 38)
@@ -57,36 +59,29 @@ Expected output:
 [1] 45 62 38
 ```
 
-The `c()` function stands for **combine**. It combines the supplied values into a vector. Notice that the output begins with `[1]`: R is telling us that the first displayed value is at position 1, not that the vector has only one element.
+The `c()` function stands for **combine**. The `[1]` prefix indicates the index of the first displayed element, not the number of elements.
 
 ::: {.callout-note}
 ## Atomic vectors and lists
-R also has *lists*, which are a kind of vector capable of holding different types of objects. In this beginner article, **vector** means an **atomic vector**, whose elements share one underlying type. We will cover lists in their own blog.
+R also has *lists*, which can hold objects of different types. Here, **vector** means an **atomic vector**. We will cover lists in a subsequent article.
 :::
 
 ## 2. Creating vectors using `c()`
 
-Each vector below represents a different kind of fictional clinical information.
+Create fictional clinical trial values:
 
 ```{r}
-# Character: participant identifiers
 USUBJID <- c("SYN-001", "SYN-002", "SYN-003")
-
-# Numeric: participant ages
 AGE <- c(45, 62, 38)
-
-# Numeric: baseline and week 4 measurements
 BASE_SYSBP <- c(120, 135, 128)
 WEEK4_SYSBP <- c(125, 130, 132)
-
-# Character: illustrative review codes
 REVIEW_FLAG <- c("N", "Y", "N")
 
 USUBJID
 BASE_SYSBP
 ```
 
-Each position represents a corresponding participant **because we deliberately created all the vectors in the same order**.
+Each position corresponds to the same participant because we deliberately created aligned vectors.
 
 | Position | `USUBJID` | `AGE` | `BASE_SYSBP` | `WEEK4_SYSBP` |
 |---|---|---:|---:|---:|
@@ -96,21 +91,19 @@ Each position represents a corresponding participant **because we deliberately c
 
 ::: {.callout-important}
 ## Position is not a subject identifier
-Matching rows by position is useful for this small lesson, but it is **not** a substitute for matching by participant identifiers in real clinical datasets. When datasets are combined later, we will use explicit identifiers and verified join keys.
+Matching rows by position is useful for this lesson, but **real clinical datasets must use explicit participant identifiers and validated record keys** when combining records.
 :::
 
-![An overview of aligned fictional participant vectors](vectors-clinical-trials.svg){fig-alt="Minimal illustration of participant ID, age, and change vectors whose first positions correspond to the same fictional participant" width=90%}
+The simple illustration used for this article shows the same idea: identifiers, ages, and changes are separate vectors. It is also used as the article's cover image rather than repeated here.
 
 ## 3. Common vector types
 
-An atomic vector contains values of one underlying type. Here are the ones you will meet most often while learning R.
-
-| Type | Example | Clinical learning context |
+| Type | Example | Clinical context |
 |---|---|---|
 | Character | `c("SYN-001", "SYN-002")` | Participant identifiers |
-| Double (numeric) | `c(45, 62, 38)` | Ages or measurements |
+| Double (numeric) | `c(45, 62, 38)` | Ages and measurements |
 | Integer | `c(1L, 2L, 3L)` | Counts or visit numbers |
-| Logical | `c(TRUE, FALSE, TRUE)` | Results of checks |
+| Logical | `c(TRUE, FALSE, TRUE)` | Results of conditions |
 
 Run:
 
@@ -128,7 +121,7 @@ Expected types: `"character"`, `"double"`, `"integer"`, and `"logical"`.
 
 ### What happens if you mix types?
 
-Since an atomic vector must have one underlying type, R **coerces** mixed values into a common type:
+R converts elements of an atomic vector to a common type:
 
 ```{r}
 mixed_values <- c(45, "SYN-001")
@@ -143,11 +136,9 @@ Expected output:
 [1] "character"
 ```
 
-The number `45` became text. This is one reason not to combine unrelated numeric and character clinical variables into one atomic vector.
+The number `45` became text. Keep identifiers and numeric measurements in their appropriately typed columns when working with real datasets.
 
 ## 4. Inspecting vectors
-
-A few base R functions tell you a lot about a vector:
 
 ```{r}
 length(AGE)     # Number of elements
@@ -156,25 +147,25 @@ typeof(AGE)     # Underlying storage type
 str(AGE)        # Compact structure
 ```
 
-With our three ages, `length(AGE)` returns `3`, `class(AGE)` returns `"numeric"`, and `typeof(AGE)` returns `"double"`.
+`length(AGE)` returns `3`, `class(AGE)` returns `"numeric"`, and `typeof(AGE)` returns `"double"`.
 
-To create a sequence of visit numbers, use `:` or `seq()`:
+To generate a numeric sequence:
 
 ```{r}
 1:4
 seq(from = 0, to = 12, by = 4)
 ```
 
-Note that `:` generates sequences; it does not attach clinical visit meanings or labels. Those must come from the study specification.
+These are sequences, not clinical visit definitions; study visit meanings come from study metadata.
 
-## 5. Selecting elements with square brackets
+## 5. Selecting vector elements
 
-R starts counting vector positions at **1**.
+R indexing starts at **1**:
 
 ```{r}
-USUBJID[1]     # First participant
-AGE[2]         # Second participant's age
-AGE[c(1, 3)]   # First and third ages
+USUBJID[1]
+AGE[2]
+AGE[c(1, 3)]
 ```
 
 Expected results:
@@ -185,16 +176,14 @@ Expected results:
 [1] 45 38
 ```
 
-Other useful ways to select elements:
+You can select ranges or omit positions:
 
 ```{r}
-AGE[1:2]       # Positions 1 through 2
-AGE[-2]        # All except position 2
+AGE[1:2]
+AGE[-2]
 ```
 
-### Selecting by a logical condition
-
-We can use the comparison operators from the previous article to identify values that meet a condition:
+### Selecting with a logical condition
 
 ```{r}
 AGE >= 50
@@ -208,11 +197,11 @@ Expected results:
 [1] "SYN-002"
 ```
 
-The logical vector tells R which **positions** to retain. Again, this works here because the participant identifier and age vectors are aligned.
+The logical vector tells R which positions to retain. This selection assumes the vectors are deliberately aligned.
 
-## 6. Changing and extending a vector
+## 6. Modifying and extending a vector
 
-Assign a new value to an existing position:
+Replace the second review flag:
 
 ```{r}
 REVIEW_FLAG[2] <- "N"
@@ -225,7 +214,7 @@ Expected output:
 [1] "N" "N" "N"
 ```
 
-We changed only the second element. To add another *fictional* participant ID:
+Extend the example IDs without altering the original vector:
 
 ```{r}
 USUBJID_EXTENDED <- c(USUBJID, "SYN-004")
@@ -233,13 +222,13 @@ USUBJID_EXTENDED
 ```
 
 ::: {.callout-warning}
-## Avoid changing identifiers in real clinical data
-These modification examples teach R syntax. In actual clinical programming, preserve source data and auditability, and follow approved correction and derivation procedures. Adding an identifier to one vector does **not** create a complete new participant record across the other variables.
+## Protect actual clinical records
+These are syntax exercises. Preserve source values and auditability in real clinical programming. Adding one ID to a vector does **not** create a complete participant record in other variables.
 :::
 
-## 7. Vector arithmetic: calculate several changes at once
+## 7. Vector arithmetic: calculate changes at once
 
-R applies arithmetic operators **element by element** when two vectors have corresponding positions.
+R performs arithmetic **element by element** for aligned vectors:
 
 ```{r}
 CHG <- WEEK4_SYSBP - BASE_SYSBP
@@ -252,9 +241,7 @@ Expected output:
 [1]  5 -5  4
 ```
 
-We have calculated three changes with **one expression**, not three separate calculations.
-
-A second example calculates the difference from a chosen numeric value:
+A single numeric value also works with every element:
 
 ```{r}
 AGE - 18
@@ -266,9 +253,7 @@ Expected output:
 [1] 27 44 20
 ```
 
-The single value `18` is reused across the vector. This is a simple example of **vectorization**.
-
-Useful summaries include:
+Useful summaries:
 
 ```{r}
 mean(CHG)
@@ -279,12 +264,12 @@ sum(CHG)
 
 ::: {.callout-note}
 ## Clinical programming note: change from baseline
-For this lesson, `CHG` is simply `week 4 measurement - baseline measurement`. In ADaM programming, actual baseline selection, visit windows, units, and missing-data handling are governed by the analysis specification. A calculation is only one part of a validated derivation.
+Here, `CHG` means only `week 4 - baseline`. In an actual ADaM program, baseline selection, analysis windows, units, and missing-data rules must follow the study's analysis specifications.
 :::
 
-## 8. What is vector recycling?
+## 8. Understanding vector recycling
 
-R can repeat values from a shorter vector during an arithmetic operation:
+A scalar can be repeated during vector arithmetic:
 
 ```{r}
 c(10, 20, 30) + 5
@@ -296,7 +281,7 @@ Expected output:
 [1] 15 25 35
 ```
 
-More surprisingly:
+R can also recycle a shorter vector:
 
 ```{r}
 c(10, 20, 30, 40) + c(1, 2)
@@ -308,28 +293,28 @@ Expected output:
 [1] 11 22 31 42
 ```
 
-The shorter vector was reused. If a longer length is **not** a multiple of the shorter nonzero length, R can also recycle while producing a warning. For example:
+If the longer length is not a multiple of the shorter nonzero length, R can issue a warning. For example, **run this in the R Console**:
 
-```{r}
+```r
 c(10, 20, 30) + c(1, 2)
 ```
 
 ::: {.callout-warning}
-## Do not rely on accidental recycling
-In clinical work, an unexpected difference in vector lengths may signal a data-alignment problem. Before an element-wise calculation, check the lengths and intended record keys. Silent recycling can produce plausible-looking but incorrect results.
+## Avoid accidental recycling
+Unexpected vector lengths can signal misaligned clinical data. The fact that an operation returns numbers does not mean the records were paired correctly.
 :::
 
-A basic defensive check is:
+Check lengths explicitly:
 
 ```{r}
 stopifnot(length(BASE_SYSBP) == length(WEEK4_SYSBP))
 ```
 
-This checks the lengths, **not** whether the participants are aligned. We will learn safer dataset-level methods later.
+This checks vector lengths, **not** participant identities.
 
 ## 9. Missing values inside vectors
 
-Clinical measurements can be unavailable. R represents missing values using `NA`, not numeric zero or the string `"NA"`.
+R represents unavailable measurements with `NA`, not `0` or the character string `"NA"`.
 
 ```{r}
 LAB_VALUE <- c(8.5, NA_real_, 9.1)
@@ -337,37 +322,31 @@ LAB_VALUE
 is.na(LAB_VALUE)
 ```
 
-Expected missingness check:
+Expected missingness indicator:
 
 ```text
 [1] FALSE TRUE FALSE
 ```
-
-When calculating a summary:
 
 ```{r}
 mean(LAB_VALUE)
 mean(LAB_VALUE, na.rm = TRUE)
 ```
 
-The first returns `NA`; the second computes the average of the available measurements, `8.8`.
-
-Use `na.rm = TRUE` **only** where excluding missing values is appropriate for the requested calculation. It is not a general clinical imputation strategy.
+The first calculation returns `NA`. The second returns `8.8`, the average of only the available values. Use `na.rm = TRUE` only where this calculation is appropriate, not as an automatic clinical missing-data strategy.
 
 ## 10. Useful vector functions
 
-These functions are worth remembering:
-
-| Function | What it does | Example |
+| Function | Purpose | Example |
 |---|---|---|
-| `length()` | Counts elements | `length(AGE)` |
-| `head()` | Shows first values | `head(USUBJID)` |
-| `tail()` | Shows last values | `tail(AGE)` |
-| `unique()` | Finds distinct values | `unique(REVIEW_FLAG)` |
-| `sort()` | Sorts values | `sort(AGE)` |
-| `sum()` | Adds values | `sum(CHG)` |
-| `mean()` | Finds arithmetic mean | `mean(AGE)` |
-| `is.na()` | Finds missing elements | `is.na(LAB_VALUE)` |
+| `length()` | Count elements | `length(AGE)` |
+| `head()` | Show first values | `head(USUBJID)` |
+| `tail()` | Show last values | `tail(AGE)` |
+| `unique()` | Find distinct values | `unique(REVIEW_FLAG)` |
+| `sort()` | Sort values | `sort(AGE)` |
+| `sum()` | Add values | `sum(CHG)` |
+| `mean()` | Calculate a mean | `mean(AGE)` |
+| `is.na()` | Find missing values | `is.na(LAB_VALUE)` |
 
 Try:
 
@@ -377,23 +356,23 @@ unique(c("Placebo", "Drug A", "Placebo"))
 length(USUBJID)
 ```
 
-Beware: sorting one clinical vector on its own **breaks its positional alignment** with other unsorted vectors. For complete records, sort the rows of a structured dataset rather than independently sorting individual columns.
+**Important:** Sorting one vector independently destroys its positional correspondence with other unsorted vectors. Sort complete data rows together, using verified keys.
 
 ## 11. Clinical programming note
 
-Fundamental R vectors help explain how columns of a clinical data frame work. A participant-ID column might hold character values, an age column numeric values, and a review condition logical results.
+Vectors help explain columns in clinical data frames: participant IDs are often character, ages numeric, and the results of comparisons logical.
 
-Remember these principles:
+Always remember:
 
-- Participant identifiers are labels, not numbers to calculate with.
-- Character flags such as `"Y"` and `"N"` are not automatically logical values in R.
-- A vector's position is not a clinical record key.
-- Check vector lengths and handle missing values deliberately.
-- A real SDTM or ADaM dataset must follow its metadata, study specifications, and controlled terminology.
+- Identifiers are labels, not numeric quantities.
+- Character flags `"Y"` and `"N"` are not automatically logical values.
+- Position is not a record key.
+- Check lengths and missingness before calculations.
+- Real SDTM and ADaM work follows specifications and controlled terminology.
 
 ## 12. Try it yourself
 
-**Start a new R script.** Copy this complete fictional practice dataset:
+Start a fresh R script with these **fictional** values:
 
 ```{r}
 USUBJID_P <- c("SYN-101", "SYN-102", "SYN-103", "SYN-104")
@@ -403,22 +382,22 @@ WEEK4_P <- c(125, 132, NA_real_, 138)
 ARM_P <- c("Placebo", "Drug A", "Placebo", "Drug A")
 ```
 
-**Part A: Create and inspect**
+**Create and inspect**
 
 1. Use `length()` to count the participants.
 2. Use `typeof()` to inspect `USUBJID_P` and `AGE_P`.
-3. Print the first and last participant IDs using `[ ]`.
+3. Print the first and last participant IDs using square brackets.
 
-**Part B: Select**
+**Select**
 
-4. Display IDs for participants whose age is at least 50.
-5. Display the treatment arms for participants aged below 50.
+4. Display IDs with age at least 50.
+5. Show treatment arms when age is below 50.
 
-**Part C: Calculate**
+**Calculate**
 
-6. Create a vector `CHG_P` using week 4 minus baseline.
-7. Identify which changes are missing.
-8. Calculate the mean of the available changes with `na.rm = TRUE`.
+6. Create `CHG_P` as week 4 minus baseline.
+7. Identify which results are missing.
+8. Calculate the mean available change with `na.rm = TRUE`.
 
 ::: {.callout-note collapse="true"}
 ## Check your work
@@ -436,23 +415,23 @@ is.na(CHG_P)
 mean(CHG_P, na.rm = TRUE)
 ```
 
-Expected `CHG_P` values: `3`, `-4`, `NA`, `-3`. The mean of the three available changes is approximately `-1.33`.
+Expected changes: `3`, `-4`, `NA`, and `-3`. The mean of the three observed values is approximately `-1.33`.
 :::
 
 ## Summary
 
-- An **atomic vector** stores an ordered sequence of values with one underlying type.
-- Create vectors with `c()` and inspect them with `length()`, `class()`, `typeof()`, and `str()`.
-- Use **1-based indexing** with square brackets to select or modify specific positions.
-- Comparison conditions can select vector elements using logical indexing.
-- Arithmetic normally works **element by element** across vectors.
-- Recycling can be convenient but is risky when lengths do not match expectations.
-- `NA` represents missingness; use `is.na()` to check it.
-- In clinical datasets, rely on explicit participant and record identifiers rather than on positional assumptions.
+- Atomic vectors contain ordered values of one underlying type.
+- Create vectors with `c()`; inspect using `length()`, `class()`, `typeof()`, and `str()`.
+- Select and modify elements with **1-based indexing**.
+- Logical indexing selects values that satisfy conditions.
+- Vector arithmetic operates element by element.
+- Beware of unintentional recycling and record misalignment.
+- Use `is.na()` to inspect missingness.
+- In clinical work, identify records by keys instead of position alone.
 
 ## Next steps
 
-Next, we will explore **Missing Values (`NA`) in R** in greater detail, including practical ways to detect and report missing clinical observations without accidentally changing the meaning of the data.
+Next, we'll cover **Missing Values (`NA`) in R**, including finding, describing, and handling missing clinical measurements appropriately.
 
 ## References
 
@@ -462,7 +441,3 @@ Next, we will explore **Missing Values (`NA`) in R** in greater detail, includin
 4. R Core Team. [Length of an Object](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/length.html).
 5. R Core Team. [Missing Values (`NA`)](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/NA.html).
 6. R Core Team. [The R Language Definition: Vectors, Indexing and Recycling](https://<scrubbed-url-domain>/doc/manuals/r-release/R-lang.html).
-
-### Image source
-
-Visual in this file was generated with Microsoft Copilot.
