@@ -1,20 +1,21 @@
 <svg xmlns="http://<scrubbed-url-domain>/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
-<title id="title">Vectors in R with fictional clinical trial data</title>
-<desc id="description">Three aligned R vectors for subject identifiers, ages, and changes from baseline, in the minimalist PharmaTechHub visual style.</desc>
-<rect width="1200" height="675" fill="#f4f8fb"/>
-<rect x="44" y="43" width="1112" height="588" rx="28" fill="#fff" stroke="#bfd5df" stroke-width="3"/>
-<text x="85" y="113" font-family="Arial,Helvetica,sans-serif" font-size="40" font-weight="700" fill="#17324d">Vectors in R</text>
-<text x="85" y="153" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#557180">Three fictional participants, one value per position</text>
-<g font-family="Arial,Helvetica,sans-serif">
-<rect x="88" y="196" width="240" height="88" rx="16" fill="#e1eff8" stroke="#a6cadd" stroke-width="2"/><text x="111" y="249" font-size="26" font-weight="700" fill="#17324d">USUBJID</text>
-<rect x="88" y="307" width="240" height="88" rx="16" fill="#eee8fa" stroke="#bbaad8" stroke-width="2"/><text x="111" y="360" font-size="26" font-weight="700" fill="#17324d">AGE</text>
-<rect x="88" y="418" width="240" height="88" rx="16" fill="#e6f5ed" stroke="#94bea9" stroke-width="2"/><text x="111" y="471" font-size="26" font-weight="700" fill="#17324d">CHG</text>
-</g>
-<g font-family="Consolas,Menlo,monospace" font-size="24" fill="#17324d">
-<rect x="356" y="196" width="750" height="88" rx="16" fill="#f3f8fb" stroke="#bdd6e3" stroke-width="2"/><text x="382" y="251">c("01-001", "01-002", "01-003")</text>
-<rect x="356" y="307" width="750" height="88" rx="16" fill="#f6f3fb" stroke="#d0c4e7" stroke-width="2"/><text x="382" y="362">c(45, 62, 38)</text>
-<rect x="356" y="418" width="750" height="88" rx="16" fill="#f2faf6" stroke="#b8d9c8" stroke-width="2"/><text x="382" y="473">c(5, -5, 4)</text>
-</g>
-<rect x="88" y="539" width="1018" height="59" rx="14" fill="#eaf5ef" stroke="#a5cdb5" stroke-width="2"/>
-<text x="113" y="576" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#245b49">Position 1: 01-001  |  AGE 45  |  CHG +5</text>
+  <title id="title">Vectors in R</title>
+  <desc id="description">Fictional clinical trial vectors showing subject identifiers, ages, and change from baseline.</desc>
+  <rect width="1200" height="675" fill="#f4f8fb"/>
+  <rect x="44" y="44" width="1112" height="587" rx="28" fill="#ffffff" stroke="#b8d3df" stroke-width="3"/>
+  <text x="94" y="112" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" fill="#17324d">Vectors in R</text>
+  <text x="94" y="151" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#557180">Fictional clinical trial example</text>
+  <rect x="94" y="190" width="1012" height="74" rx="12" fill="#dfeaf1"/>
+  <text x="122" y="218" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#557180">SUBJECT IDs</text>
+  <text x="122" y="245" font-family="Consolas, Menlo, monospace" font-size="21" fill="#17324d">SYN-001     SYN-002     SYN-003</text>
+  <rect x="94" y="303" width="482" height="102" rx="16" fill="#edf5fb" stroke="#94b7cc" stroke-width="2"/>
+  <text x="120" y="341" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#17324d">AGE</text>
+  <text x="120" y="377" font-family="Consolas, Menlo, monospace" font-size="25" fill="#17324d">c(45, 62, 38)</text>
+  <rect x="624" y="303" width="482" height="102" rx="16" fill="#f0effb" stroke="#aaa7d8" stroke-width="2"/>
+  <text x="650" y="341" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#17324d">USUBJID</text>
+  <text x="650" y="377" font-family="Consolas, Menlo, monospace" font-size="21" fill="#17324d">c("SYN-001", "SYN-002", "SYN-003")</text>
+  <rect x="94" y="448" width="1012" height="112" rx="16" fill="#eaf5ef" stroke="#8ab7a0" stroke-width="2"/>
+  <text x="120" y="485" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#245b49">CHANGE FROM BASELINE</text>
+  <text x="120" y="524" font-family="Consolas, Menlo, monospace" font-size="23" fill="#245b49">CHG &lt;- c(125, 130, 132) - c(120, 135, 128)</text>
+  <text x="812" y="524" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#245b49">5, -5, 4</text>
 </svg>
