@@ -7,6 +7,188 @@
     "text": "Welcome to [PharmaTechHub], a space dedicated to Science and Technology Whether you’re just starting your journey in entry-level, mid-level, or an experienced-level and looking for new insights, this website is designed to provide you with easy-to-follow tutorials and real-world examples to help you guide and improve your programming skills.\nHere, you’ll find:\n\nStep-by-step tutorials for beginners, intermediates and advanced users alike, covering everything from data manipulation and visualization to machine learning and statistical analysis.\nIn-depth guides from base to advanced programming skills along with some of the popular languages like SAS, R, Python and more…. with hands-on examples that you can apply in your day to day life.\nTips and tricks to help you solve common problems, optimize your coding skills, and make the most powerful features in programming languages.\n\nWhether you’re using any language for\n\n\n\n\n\n\nTip\n\n\n\n\nData analysis\nVisualization\nAutomation\nBuilding interactive dashboards\n\n\n\nthis blog is here to make your experience more efficient and enjoyable. I believe in learning by doing, so every post is filled with code examples and practical applications that you can test and implement on your own.\nFeel free to explore, share your feedback, and suggest topics that you’d like to see covered in future posts. My goal is to build a community where Pharma Tech enthusiasts of all levels can learn, grow, and share their knowledge.\nLet’s code and explore the world of data together with all languages which are using in Pharma industry!"
   },
   {
+    "objectID": "blogs/index.html",
+    "href": "blogs/index.html",
+    "title": "R Blogging",
+    "section": "",
+    "text": "Understanding Vectors in R Using Clinical Trial Examples\n\n\n\nR\n\nR Basics\n\nClinical Trials\n\n\n\n\nLearn how to create, inspect, select, modify, and calculate with R vectors using fictional clinical trial measurements and participant identifiers.\n\n\n\n\n\n\nDec 20, 2026\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nArithmetic, Comparison and Logical Operators in R\n\n\n\nR\n\nR Basics\n\nClinical Trials\n\n\n\n\nLearn R arithmetic, comparison, and logical operators step by step through fictional clinical trial examples, console exercises, and practical checks.\n\n\n\n\n\n\nDec 19, 2026\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nVariables and Assignment Operators\n\n\n\nR\n\nR Basics\n\nClinical Trials\n\n\n\n\nLearn how to create and assign R variables with synthetic clinical trial examples, from participant identifiers to derived vital-sign values.\n\n\n\n\n\n\nDec 13, 2026\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nUnderstanding Data Types in R Using Clinical Trial Data\n\n\n\nR\n\nData Types\n\nClinical Trials\n\n\n\n\n\n\n\n\n\n\n\nDec 12, 2026\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nGetting Started with RStudio\n\n\n\nR Basics\n\nSoftware\n\nSetup\n\n\n\n\nA beginner’s tour of RStudio: the four panes, projects, writing and running scripts, the most useful tabs, settings worth changing on day one, and the keyboard shortcuts that save the most time.\n\n\n\n\n\n\nDec 6, 2026\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nGetting Started with RGui: R’s Built-in Console\n\n\n\nR Basics\n\nSoftware\n\n\n\n\nA complete beginner’s tour of RGui, the window that comes with R on Windows: opening it, running code, writing scripts, every menu and toolbar button, packages, data, plots, help and shortcuts.\n\n\n\n\n\n\nOct 20, 2024\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nHow to Install R and RStudio on Windows and Mac\n\n\n\nSetup\n\nR Basics\n\n\n\n\nA step-by-step guide to installing R and RStudio on Windows and macOS, checking the installation works, and the extra tools some packages need.\n\n\n\n\n\n\nSep 29, 2024\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nThe History of the R Language: From S to the Pharma Industry\n\n\n\nHistory\n\nR Basics\n\nPharma\n\n\n\n\nHow R grew from a university teaching project into one of the main languages for statistics and data science, and why the pharma industry is now adopting it.\n\n\n\n\n\n\nSep 18, 2024\n\n\nArun Kumar Mahesh\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "blogs/Variables/variables.html",
+    "href": "blogs/Variables/variables.html",
+    "title": "Variables and Assignment Operators",
+    "section": "",
+    "text": "In the previous post, we looked at the kinds of values R can store. Now we will give those values names and assign them to variables, using synthetic clinical trial examples throughout."
+  },
+  {
+    "objectID": "blogs/Variables/variables.html#what-is-a-variable",
+    "href": "blogs/Variables/variables.html#what-is-a-variable",
+    "title": "Variables and Assignment Operators",
+    "section": "What is a variable?",
+    "text": "What is a variable?\nA variable is a name that refers to a value stored in R. In a clinical analysis, useful variable names help us recognize what each value represents, such as a participant identifier, treatment arm, or blood-pressure measurement.\nThe examples in this post are fictional and for learning only. They are not patient data, treatment guidance, or study instructions."
+  },
+  {
+    "objectID": "blogs/Variables/variables.html#create-clinical-variables-with--",
+    "href": "blogs/Variables/variables.html#create-clinical-variables-with--",
+    "title": "Variables and Assignment Operators",
+    "section": "Create clinical variables with <-",
+    "text": "Create clinical variables with &lt;-\nThe left arrow, &lt;-, is the most common assignment operator in R. Read the statement subject_id &lt;- \"SYN-001\" as “assign the text value \"SYN-001\" to the name subject_id.”\n\n# Fictional values for one participant in a practice example\nsubject_id &lt;- \"SYN-001\"\nage_years &lt;- 52\ntreatment_arm &lt;- \"Active\"\nplanned_dose_mg &lt;- 25\nbaseline_systolic_bp &lt;- 128\nweek4_systolic_bp &lt;- 134\nadverse_event_flag &lt;- \"Y\"\n\nR stores a value under each name in the current session. Names are case-sensitive, so subject_id and Subject_id are different names.\n\nsubject_id\n\n[1] \"SYN-001\"\n\ntreatment_arm\n\n[1] \"Active\"\n\nplanned_dose_mg\n\n[1] 25\n\n\nadverse_event_flag is deliberately assigned the character value \"Y\". Clinical source datasets may encode flags with character values such as \"Y\" and \"N\"; do not assume that a clinical flag is automatically a logical TRUE or FALSE.\n\n\n\n\n\n\nNote\n\n\n\nWhen working with standardized clinical data, follow the dataset specification and metadata for variable names and values. The lower-case names in this beginner example are chosen for readability."
+  },
+  {
+    "objectID": "blogs/Variables/variables.html#other-assignment-operators",
+    "href": "blogs/Variables/variables.html#other-assignment-operators",
+    "title": "Variables and Assignment Operators",
+    "section": "Other assignment operators",
+    "text": "Other assignment operators\nR accepts = for assignment in a standalone expression, and the right arrow -&gt; assigns a value to the name on its right. They work, but &lt;- is the convention used throughout this series.\n\nsite_id = \"SITE-01\"\n\"Active\" -&gt; treatment_arm\n\nsite_id\n\n[1] \"SITE-01\"\n\ntreatment_arm\n\n[1] \"Active\"\n\n\nPrefer one style consistently. Using &lt;- makes assignment easy to distinguish from named arguments in function calls, where = is commonly used."
+  },
+  {
+    "objectID": "blogs/Variables/variables.html#assign-a-new-value-without-changing-the-source-value",
+    "href": "blogs/Variables/variables.html#assign-a-new-value-without-changing-the-source-value",
+    "title": "Variables and Assignment Operators",
+    "section": "Assign a new value without changing the source value",
+    "text": "Assign a new value without changing the source value\nAn assignment to a name that already exists replaces its current value. In clinical programming, retain source values and create a separate variable when deriving a new value.\n\n# Keep the two recorded measurements, then derive their difference\nsystolic_bp_change &lt;- week4_systolic_bp - baseline_systolic_bp\nsystolic_bp_change\n\n[1] 6\n\n\nHere, the derived change is 6 mmHg. The two original measurements remain available in baseline_systolic_bp and week4_systolic_bp."
+  },
+  {
+    "objectID": "blogs/Variables/variables.html#choosing-valid-clinical-variable-names",
+    "href": "blogs/Variables/variables.html#choosing-valid-clinical-variable-names",
+    "title": "Variables and Assignment Operators",
+    "section": "Choosing valid clinical variable names",
+    "text": "Choosing valid clinical variable names\nR’s syntactic names must start with a letter or a dot that is not followed by a number. After the first character, they can contain letters, numbers, dots, and underscores. Use descriptive names and a consistent style in clinical analysis code.\n\n\n\n\n\n\n\n\nName\nValid?\nClinical context\n\n\n\n\nsubject_id\nYes\nParticipant identifier; starts with a letter and uses an underscore.\n\n\nage2\nYes\nA letter can be followed by a number.\n\n\nbaseline_bp\nYes\nUnderscore separates parts of a measurement name.\n\n\nvisit.week\nYes\nA dot can separate a visit label.\n\n\n.study_id\nYes\nA leading dot is allowed when the next character is not a number.\n\n\n2visit\nNo\nA name cannot start with a number.\n\n\n_age\nNo\nAn underscore cannot start a syntactic name.\n\n\n.1visit\nNo\nA leading dot cannot be followed by a number.\n\n\nbaseline BP\nNo\nSpaces are not allowed in a syntactic name.\n\n\nweek-4\nNo\nA hyphen is an operator, not part of a syntactic name.\n\n\nif or function\nNo\nReserved R words cannot be used as unquoted names.\n\n\n\nR names are case-sensitive, so subject_id and Subject_id are different names. Although backticks can access names that are not syntactic, such as `baseline BP`, conventional names like baseline_bp are clearer for beginners and easier to use consistently.\nUseful clinical programming habits include:\n\nChoose names that describe the value and, where useful, its units, such as age_years or planned_dose_mg.\nUse one capitalization and separator style consistently.\nFollow dataset specifications when using standardized variable names.\nKeep original values distinct from derived values instead of overwriting them."
+  },
+  {
+    "objectID": "blogs/Variables/variables.html#inspect-assigned-values",
+    "href": "blogs/Variables/variables.html#inspect-assigned-values",
+    "title": "Variables and Assignment Operators",
+    "section": "Inspect assigned values",
+    "text": "Inspect assigned values\nYou can print a variable by entering its name, or check its class and underlying type with class() and typeof().\n\nclass(subject_id)\n\n[1] \"character\"\n\ntypeof(subject_id)\n\n[1] \"character\"\n\nclass(age_years)\n\n[1] \"numeric\"\n\ntypeof(age_years)\n\n[1] \"double\"\n\nclass(adverse_event_flag)\n\n[1] \"character\"\n\ntypeof(adverse_event_flag)\n\n[1] \"character\"\n\n\nThe results show that subject_id and adverse_event_flag are character values, while age_years is numeric. Assignment gives a value a name; it does not by itself convert that value to another type."
+  },
+  {
+    "objectID": "blogs/Variables/variables.html#assignment-is-not-comparison",
+    "href": "blogs/Variables/variables.html#assignment-is-not-comparison",
+    "title": "Variables and Assignment Operators",
+    "section": "Assignment is not comparison",
+    "text": "Assignment is not comparison\nAssignment stores a value under a name. The comparison operator == asks whether two values are equal and returns TRUE or FALSE.\n\ntreatment_arm == \"Active\"\n\n[1] TRUE\n\n\nThis expression checks the treatment-arm value; it does not assign a new treatment arm. We will use arithmetic, comparison, and logical operators more fully in the next post."
+  },
+  {
+    "objectID": "blogs/Variables/variables.html#try-it-yourself",
+    "href": "blogs/Variables/variables.html#try-it-yourself",
+    "title": "Variables and Assignment Operators",
+    "section": "Try it yourself",
+    "text": "Try it yourself\nUsing the fictional participant values above:\n\nAssign a visit label such as \"Week 8\" to visit_name.\nAssign a fictional laboratory value to lab_result_value.\nCreate week8_systolic_bp and derive its change from baseline_systolic_bp in a new variable.\nUse class() and typeof() to inspect each value.\nCheck whether treatment_arm equals \"Active\" with ==."
+  },
+  {
+    "objectID": "blogs/Variables/variables.html#summary",
+    "href": "blogs/Variables/variables.html#summary",
+    "title": "Variables and Assignment Operators",
+    "section": "Summary",
+    "text": "Summary\n\nA variable is a name assigned to a value in R.\n&lt;- is the usual assignment operator; = and -&gt; can also assign values.\nVariable names are case-sensitive, so choose clear and consistent names.\nUse new names for derived clinical values so source values remain available.\nAssignment and comparison are different: &lt;- assigns, while == tests equality."
+  },
+  {
+    "objectID": "blogs/Variables/variables.html#up-next",
+    "href": "blogs/Variables/variables.html#up-next",
+    "title": "Variables and Assignment Operators",
+    "section": "Up next",
+    "text": "Up next\nArithmetic, Comparison and Logical Operators"
+  },
+  {
+    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html",
+    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html",
+    "title": "Understanding Data Types in R Using Clinical Trial Data",
+    "section": "",
+    "text": "In this blog, we will use a small clinical trial dataset and inspect the R data types used in a typical study workflow."
+  },
+  {
+    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#a-small-clinical-trial-dataset",
+    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#a-small-clinical-trial-dataset",
+    "title": "Understanding Data Types in R Using Clinical Trial Data",
+    "section": "A small clinical trial dataset",
+    "text": "A small clinical trial dataset\nConsider a blinded, first-in-human study with six participants. The dataset contains the subject identifier, age, dose number, adverse-event status, treatment arm, reference start date, and systolic blood pressure.\n\n# Create a clinical trial dataset\nclinical_trial &lt;- data.frame(\n  subject_id = c(\"P001\", \"P002\", \"P003\", \"P004\", \"P005\", \"P006\"),\n  age = c(42, 57, 63, 48, 55, 71),\n  dose_mg = c(10L, 10L, 20L, 20L, 40L, 40L),\n  adverse_event = c(FALSE, TRUE, FALSE, TRUE, TRUE, FALSE),\n  treatment = c(\"Placebo\", \"Active\", \"Placebo\", \"Active\", \"Placebo\", \"Active\"),\n  RFSTDTC = c(\n    \"2026-01-10\", \"2026-01-10\", \"2026-01-11\",\n    \"2026-01-11\", \"2026-01-12\", \"2026-01-12\"\n  ),\n  systolic_bp = c(118, 126, 132, 124, 129, 136),\n  stringsAsFactors = FALSE\n)\n\nclinical_trial\n\n  subject_id age dose_mg adverse_event treatment    RFSTDTC systolic_bp\n1       P001  42      10         FALSE   Placebo 2026-01-10         118\n2       P002  57      10          TRUE    Active 2026-01-10         126\n3       P003  63      20         FALSE   Placebo 2026-01-11         132\n4       P004  48      20          TRUE    Active 2026-01-11         124\n5       P005  55      40          TRUE   Placebo 2026-01-12         129\n6       P006  71      40         FALSE    Active 2026-01-12         136\n\n\n\n\n\n\n\n\nNote\n\n\n\nA real clinical trial data set would contain many more participants and variables. We are using a small example so that each R data type is easy to inspect."
+  },
+  {
+    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#character-participant-ids-and-text-values",
+    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#character-participant-ids-and-text-values",
+    "title": "Understanding Data Types in R Using Clinical Trial Data",
+    "section": "Character: participant IDs and text values",
+    "text": "Character: participant IDs and text values\nCharacter values are text strings. In R, they are created with quotes and are often identified by the class \"character\".\n\nclinical_trial$subject_id\n\n[1] \"P001\" \"P002\" \"P003\" \"P004\" \"P005\" \"P006\"\n\ntypeof(clinical_trial$subject_id)\n\n[1] \"character\"\n\nclass(clinical_trial$subject_id)\n\n[1] \"character\"\n\n\nFor this dataset, subject_id is a character vector containing values such P001 and P002. Keeping subject identifiers as character values is usually important because identifiers are labels, not quantities. A calculation such as P001 + P002 should not be attempted.\n\ntreatment_labels &lt;- c(\"Placebo\", \"Active\")\ntypeof(treatment_labels)\n\n[1] \"character\"\n\n\nFree-text medical-history values may also be character values, but categorical variables should be checked before they are converted to factors."
+  },
+  {
+    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#numeric-measured-values",
+    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#numeric-measured-values",
+    "title": "Understanding Data Types in R Using Clinical Trial Data",
+    "section": "Numeric: measured values",
+    "text": "Numeric: measured values\nNumeric values can contain whole numbers or decimal values. R stores decimal measurements in a double-precision numeric format and also treats some whole-number values as numeric when they are created with c().\n\nclinical_trial$systolic_bp\n\n[1] 118 126 132 124 129 136\n\ntypeof(clinical_trial$systolic_bp)\n\n[1] \"double\"\n\nclass(clinical_trial$systolic_bp)\n\n[1] \"numeric\"\n\nmean(clinical_trial$systolic_bp)\n\n[1] 127.5\n\n\nThe systolic blood pressure and age columns are numeric or double vectors, so functions such as mean(), min(), max(), and sd() can operate on them.\n\nmean(clinical_trial$age)\n\n[1] 56\n\nrange(clinical_trial$systolic_bp)\n\n[1] 118 136"
+  },
+  {
+    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#integer-exact-whole-number-values",
+    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#integer-exact-whole-number-values",
+    "title": "Understanding Data Types in R Using Clinical Trial Data",
+    "section": "Integer: exact whole-number values",
+    "text": "Integer: exact whole-number values\nAn integer is a whole-number vector stored explicitly with the L suffix.\n\nclinical_trial$dose_mg\n\n[1] 10 10 20 20 40 40\n\ntypeof(clinical_trial$dose_mg)\n\n[1] \"integer\"\n\nclass(clinical_trial$dose_mg)\n\n[1] \"integer\"\n\n\nIn R:\n\n10 is normally a numeric/double value.\n10L is an integer value.\n1:6 creates an integer sequence.\n\nInteger storage is useful for dose levels or counts, although a numeric/double representation is often sufficient for beginner calculations.\n\nc(10, 20, 40)\n\n[1] 10 20 40\n\nc(10L, 20L, 40L)\n\n[1] 10 20 40\n\n\nThe difference can be subtle in everyday work, but typeof() lets us inspect the underlying storage."
+  },
+  {
+    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#logical-true-or-false",
+    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#logical-true-or-false",
+    "title": "Understanding Data Types in R Using Clinical Trial Data",
+    "section": "Logical: TRUE or FALSE",
+    "text": "Logical: TRUE or FALSE\nLogical values represent Boolean states: TRUE or FALSE. They are useful for flags in clinical data, such as whether an adverse event occurred.\nThe logical adverse_event column is a teaching representation in this example. In ADaM, analysis flags such as SAFFL are commonly character values \"Y\" and \"N\"; flags in other clinical source datasets may also be character. Imported values do not automatically become logical just because they look like yes/no flags, so check the metadata and observed values before choosing or converting a representation.\n\nclinical_trial$adverse_event\n\n[1] FALSE  TRUE FALSE  TRUE  TRUE FALSE\n\ntypeof(clinical_trial$adverse_event)\n\n[1] \"logical\"\n\nclass(clinical_trial$adverse_event)\n\n[1] \"logical\"\n\n\nLogical columns can be used directly for filtering and counting.\n\n# Participants with an adverse event\nclinical_trial[clinical_trial$adverse_event == TRUE, ]\n\n  subject_id age dose_mg adverse_event treatment    RFSTDTC systolic_bp\n2       P002  57      10          TRUE    Active 2026-01-10         126\n4       P004  48      20          TRUE    Active 2026-01-11         124\n5       P005  55      40          TRUE   Placebo 2026-01-12         129\n\n# Number of participants with an adverse event\nsum(clinical_trial$adverse_event)\n\n[1] 3\n\n\nR returns a logical vector when we compare a measurement:\n\nclinical_trial$systolic_bp &gt;= 130\n\n[1] FALSE FALSE  TRUE FALSE FALSE  TRUE"
+  },
+  {
+    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#factor-a-finite-set-of-clinical-categories",
+    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#factor-a-finite-set-of-clinical-categories",
+    "title": "Understanding Data Types in R Using Clinical Trial Data",
+    "section": "Factor: a finite set of clinical categories",
+    "text": "Factor: a finite set of clinical categories\nA factor represents a categorical variable with a fixed set of levels. Treatment arm is a clear clinical example.\nClinical source categories are often imported as character values. A factor is an R analysis representation you may choose after checking the metadata, controlled terminology, and values; it is not necessarily the physical type in the source dataset. Here, treatment starts as character and is intentionally converted to a factor with explicitly ordered levels.\n\nclinical_trial$treatment &lt;- factor(\n  clinical_trial$treatment,\n  levels = c(\"Placebo\", \"Active\")\n)\n\nclinical_trial$treatment\n\n[1] Placebo Active  Placebo Active  Placebo Active \nLevels: Placebo Active\n\nclass(clinical_trial$treatment)\n\n[1] \"factor\"\n\nlevels(clinical_trial$treatment)\n\n[1] \"Placebo\" \"Active\" \n\n\nThe levels tell R the categories that can occur, even if a category is absent from the current subset. Factors are often useful for statistical models and grouped tables because R can create category-specific contrasts or counts.\n\ntable(clinical_trial$treatment)\n\n\nPlacebo  Active \n      3       3 \n\n\nBy contrast, an ordinary character variable has no fixed clinical category list. Choose factors deliberately:\n\nUse a factor for treatment arm, visit category, sex category, or disease stage.\nUse a character column for participant IDs, site names, or free text.\n\nWhen factor labels are not in the intended order, specify the levels explicitly.\n\n\n\n\n\n\nImportant\n\n\n\nDo not convert every text column to a factor automatically. Subject identifiers and free-text notes should remain character values."
+  },
+  {
+    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#date-calendar-information",
+    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#date-calendar-information",
+    "title": "Understanding Data Types in R Using Clinical Trial Data",
+    "section": "Date: calendar information",
+    "text": "Date: calendar information\nClinical date variables such as RFSTDTC are commonly stored in source data as ISO 8601 character values, for example \"2026-01-10\". Keep the source value as character, then create a separate R Date variable when you need date arithmetic. Date is an R class layered on an underlying numeric representation.\n\nclinical_trial$RFSTDTC\n\n[1] \"2026-01-10\" \"2026-01-10\" \"2026-01-11\" \"2026-01-11\" \"2026-01-12\"\n[6] \"2026-01-12\"\n\ntypeof(clinical_trial$RFSTDTC)\n\n[1] \"character\"\n\nclass(clinical_trial$RFSTDTC)\n\n[1] \"character\"\n\n\nConvert the ISO 8601 character values to a separate Date vector with as.Date():\n\nrfstdtc_date &lt;- as.Date(clinical_trial$RFSTDTC)\nclass(rfstdtc_date)\n\n[1] \"Date\"\n\ntypeof(rfstdtc_date)\n\n[1] \"double\"\n\nrfstdtc_date - rfstdtc_date[1]\n\nTime differences in days\n[1] 0 0 1 1 2 2\n\n\nThe subtraction returns the number of days from the first reference date. The original clinical_trial$RFSTDTC column remains character, while rfstdtc_date is the separate Date representation used for calculations.\n\nrfstdtc_date + 7\n\n[1] \"2026-01-17\" \"2026-01-17\" \"2026-01-18\" \"2026-01-18\" \"2026-01-19\"\n[6] \"2026-01-19\"\n\n\nFor date-time values that include clocks and time zones, use a package such as lubridate or R’s POSIXct/POSIXlt classes. This blog will remain focused on the base Date class."
+  },
+  {
+    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#distinguishing-the-data-frame-structure",
+    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#distinguishing-the-data-frame-structure",
+    "title": "Understanding Data Types in R Using Clinical Trial Data",
+    "section": "Distinguishing the data-frame structure",
+    "text": "Distinguishing the data-frame structure\nA data frame is an R data structure that organizes vectors into rows and columns. Each column is a vector with one data type, while the data frame combines the columns for tabular analysis.\n\nclass(clinical_trial)\n\n[1] \"data.frame\"\n\ndim(clinical_trial)\n\n[1] 6 7\n\nstr(clinical_trial)\n\n'data.frame':   6 obs. of  7 variables:\n $ subject_id   : chr  \"P001\" \"P002\" \"P003\" \"P004\" ...\n $ age          : num  42 57 63 48 55 71\n $ dose_mg      : int  10 10 20 20 40 40\n $ adverse_event: logi  FALSE TRUE FALSE TRUE TRUE FALSE\n $ treatment    : Factor w/ 2 levels \"Placebo\",\"Active\": 1 2 1 2 1 2\n $ RFSTDTC      : chr  \"2026-01-10\" \"2026-01-10\" \"2026-01-11\" \"2026-01-11\" ...\n $ systolic_bp  : num  118 126 132 124 129 136\n\n\nThe output of str() is especially useful for beginners. It shows the number of observations, the number of variables, and the type of every clinical trial column.\nWe can access one column with $ or [[ ]]:\n\nclinical_trial$systolic_bp\n\n[1] 118 126 132 124 129 136\n\nclinical_trial[[\"treatment\"]]\n\n[1] Placebo Active  Placebo Active  Placebo Active \nLevels: Placebo Active\n\n\nWe can access rows and columns with [row, column]:\n\n# First three participants and selected columns\nclinical_trial[1:3, c(\"subject_id\", \"treatment\", \"systolic_bp\")]\n\n  subject_id treatment systolic_bp\n1       P001   Placebo         118\n2       P002    Active         126\n3       P003   Placebo         132"
+  },
+  {
+    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#missing-clinical-values",
+    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#missing-clinical-values",
+    "title": "Understanding Data Types in R Using Clinical Trial Data",
+    "section": "Missing clinical values",
+    "text": "Missing clinical values\nMissing values are represented by NA, but NA must be handled correctly. It is not the character text \"NA\" and not the number zero.\n\nclinical_trial$weight_kg &lt;- c(68.2, 74.5, NA, 71.1, 80.3, 77.8)\nmean(clinical_trial$weight_kg)\n\n[1] NA\n\nmean(clinical_trial$weight_kg, na.rm = TRUE)\n\n[1] 74.38\n\n\nUsing na.rm = TRUE tells R to remove missing values only for that calculation. Before analysis, decide whether missing data should be excluded, retained for missingness reporting, or handled through an approved statistical method."
+  },
+  {
+    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#reading-the-type-of-a-variable",
+    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#reading-the-type-of-a-variable",
+    "title": "Understanding Data Types in R Using Clinical Trial Data",
+    "section": "Reading the type of a variable",
+    "text": "Reading the type of a variable\nUse these checks to diagnose the representation of a clinical variable:\n\ntypeof(clinical_trial$systolic_bp)\n\n[1] \"double\"\n\nclass(clinical_trial$RFSTDTC)\n\n[1] \"character\"\n\nclass(rfstdtc_date)\n\n[1] \"Date\"\n\nclass(clinical_trial$treatment)\n\n[1] \"factor\"\n\nis.numeric(clinical_trial$age)\n\n[1] TRUE\n\nis.logical(clinical_trial$adverse_event)\n\n[1] TRUE\n\nis.factor(clinical_trial$treatment)\n\n[1] TRUE\n\nis.data.frame(clinical_trial)\n\n[1] TRUE\n\n\nRemember:\n\ntypeof() describes an object’s underlying R storage type.\nclass() describes the object’s broader R behavior and may include classes such as \"Date\" or \"factor\".\nis.numeric() and similar functions test whether a value can behave in a particular way."
+  },
+  {
+    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#clinical-type-checking-checklist",
+    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#clinical-type-checking-checklist",
+    "title": "Understanding Data Types in R Using Clinical Trial Data",
+    "section": "Clinical type-checking checklist",
+    "text": "Clinical type-checking checklist\nBefore moving to later steps such as importing, cleaning, or modeling clinical trial data:\n\nAre subject identifiers stored as character values?\nAre laboratory measurements and vital signs numeric?\nAre counts and dose levels integer or numeric?\nAre adverse-event flags logical?\nAre treatment arms and visit categories factors?\nAre source dates such as RFSTDTC retained as ISO 8601 character values, with separate Date conversions created when needed?\nIs the study table a data frame or a data-frame-compatible structure?\nIs missing information consistently represented as NA?"
+  },
+  {
+    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#summary",
+    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#summary",
+    "title": "Understanding Data Types in R Using Clinical Trial Data",
+    "section": "Summary",
+    "text": "Summary\nR classes can differ from their underlying storage types. For example, a factor has integer storage codes plus its category levels, while a Date has numeric storage but date-specific class behavior. Use class() to check the R class and typeof() to inspect underlying storage; factor codes are not clinical measurements.\n\n\n\n\n\n\n\n\n\nR class or representation\nTypical underlying storage\nClinical example\nTypical use\n\n\n\n\nCharacter\nCharacter\nSubject ID, source RFSTDTC\nLabels, text, and ISO 8601 source values\n\n\nNumeric/double\nDouble\nAge, systolic blood pressure\nMeasurements and calculations\n\n\nInteger\nInteger\nDose count, event count\nWhole-number values\n\n\nLogical\nLogical\nTeaching example: adverse-event flag\nTRUE/FALSE filtering\n\n\nFactor\nInteger codes with levels\nTreatment arm, visit type\nFinite clinical categories\n\n\nDate class\nDouble (days from 1970-01-01)\nConverted rfstdtc_date\nCalendar dates and date arithmetic\n\n\nData frame\nList of equal-length columns\nClinical trial table\nRows of participants and column variables\n\n\n\nCorrect data types make the next R steps safer and more meaningful. A numeric laboratory result can be summarized, a factor can be modeled as a category, a Date can support visit analysis, and a data frame keeps the clinical observations together in a tabular structure."
+  },
+  {
+    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#up-next",
+    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#up-next",
+    "title": "Understanding Data Types in R Using Clinical Trial Data",
+    "section": "Up next",
+    "text": "Up next\nVariables and Assignment Operators"
+  },
+  {
     "objectID": "blogs/RStudio/rstudio.html",
     "href": "blogs/RStudio/rstudio.html",
     "title": "Getting Started with RStudio",
@@ -96,6 +278,272 @@
     "title": "Getting Started with RStudio",
     "section": "Next steps",
     "text": "Next steps\nNow that your workspace is set up, the next post covers the building blocks of R: objects, vectors, data types and missing values."
+  },
+  {
+    "objectID": "blogs/Vectors/vectors.html",
+    "href": "blogs/Vectors/vectors.html",
+    "title": "Understanding Vectors in R Using Clinical Trial Examples",
+    "section": "",
+    "text": "In our previous post, we learned how to calculate values and combine conditions with R operators. Now, instead of working with just one participant, we will work with several values at once.\nImagine that a small clinical study collected baseline and follow-up systolic blood pressure measurements for three participants. We need to record their identifiers, calculate changes from baseline, and identify missing results. Vectors make these programming operations possible.\nAll identifiers and measurements in this article are fictional training data, not actual patient records or study analysis rules.\nBy the end of this blog, you’ll be able to:"
+  },
+  {
+    "objectID": "blogs/Vectors/vectors.html#what-is-a-vector",
+    "href": "blogs/Vectors/vectors.html#what-is-a-vector",
+    "title": "Understanding Vectors in R Using Clinical Trial Examples",
+    "section": "1. What is a vector?",
+    "text": "1. What is a vector?\nA vector is a fundamental R data structure. An atomic vector contains an ordered collection of values with one underlying type.\nInstead of storing just one age:\n\nAGE &lt;- 45\nAGE\n\n[1] 45\n\n\nstore several ages:\n\nAGE &lt;- c(45, 62, 38)\nAGE\n\n[1] 45 62 38\n\n\nExpected output:\n[1] 45 62 38\nThe c() function stands for combine. The [1] prefix indicates the index of the first displayed element, not the number of elements.\n\n\n\n\n\n\nNoteAtomic vectors and lists\n\n\n\nR also has lists, which can hold objects of different types. Here, vector means an atomic vector. We will cover lists in a subsequent article."
+  },
+  {
+    "objectID": "blogs/Vectors/vectors.html#creating-vectors-using-c",
+    "href": "blogs/Vectors/vectors.html#creating-vectors-using-c",
+    "title": "Understanding Vectors in R Using Clinical Trial Examples",
+    "section": "2. Creating vectors using c()",
+    "text": "2. Creating vectors using c()\nCreate fictional clinical trial values:\n\nUSUBJID &lt;- c(\"SYN-001\", \"SYN-002\", \"SYN-003\")\nAGE &lt;- c(45, 62, 38)\nBASE_SYSBP &lt;- c(120, 135, 128)\nWEEK4_SYSBP &lt;- c(125, 130, 132)\nREVIEW_FLAG &lt;- c(\"N\", \"Y\", \"N\")\n\nUSUBJID\n\n[1] \"SYN-001\" \"SYN-002\" \"SYN-003\"\n\nBASE_SYSBP\n\n[1] 120 135 128\n\n\nEach position corresponds to the same participant because we deliberately created aligned vectors.\n\n\n\nPosition\nUSUBJID\nAGE\nBASE_SYSBP\nWEEK4_SYSBP\n\n\n\n\n1\nSYN-001\n45\n120\n125\n\n\n2\nSYN-002\n62\n135\n130\n\n\n3\nSYN-003\n38\n128\n132\n\n\n\n\n\n\n\n\n\nImportantPosition is not a subject identifier\n\n\n\nMatching rows by position is useful for this lesson, but real clinical datasets must use explicit participant identifiers and validated record keys when combining records.\n\n\nThe simple illustration used for this article shows the same idea: identifiers, ages, and changes are separate vectors. It is also used as the article’s cover image rather than repeated here."
+  },
+  {
+    "objectID": "blogs/Vectors/vectors.html#common-vector-types",
+    "href": "blogs/Vectors/vectors.html#common-vector-types",
+    "title": "Understanding Vectors in R Using Clinical Trial Examples",
+    "section": "3. Common vector types",
+    "text": "3. Common vector types\n\n\n\nType\nExample\nClinical context\n\n\n\n\nCharacter\nc(\"SYN-001\", \"SYN-002\")\nParticipant identifiers\n\n\nDouble (numeric)\nc(45, 62, 38)\nAges and measurements\n\n\nInteger\nc(1L, 2L, 3L)\nCounts or visit numbers\n\n\nLogical\nc(TRUE, FALSE, TRUE)\nResults of conditions\n\n\n\nRun:\n\nVISITNUM &lt;- c(1L, 2L, 3L)\nIS_ADULT &lt;- AGE &gt;= 18\n\ntypeof(USUBJID)\n\n[1] \"character\"\n\ntypeof(AGE)\n\n[1] \"double\"\n\ntypeof(VISITNUM)\n\n[1] \"integer\"\n\ntypeof(IS_ADULT)\n\n[1] \"logical\"\n\n\nExpected types: \"character\", \"double\", \"integer\", and \"logical\".\n\nWhat happens if you mix types?\nR converts elements of an atomic vector to a common type:\n\nmixed_values &lt;- c(45, \"SYN-001\")\nmixed_values\n\n[1] \"45\"      \"SYN-001\"\n\ntypeof(mixed_values)\n\n[1] \"character\"\n\n\nExpected output:\n[1] \"45\"      \"SYN-001\"\n[1] \"character\"\nThe number 45 became text. Keep identifiers and numeric measurements in their appropriately typed columns when working with real datasets."
+  },
+  {
+    "objectID": "blogs/Vectors/vectors.html#inspecting-vectors",
+    "href": "blogs/Vectors/vectors.html#inspecting-vectors",
+    "title": "Understanding Vectors in R Using Clinical Trial Examples",
+    "section": "4. Inspecting vectors",
+    "text": "4. Inspecting vectors\n\nlength(AGE)     # Number of elements\n\n[1] 3\n\nclass(AGE)      # R class\n\n[1] \"numeric\"\n\ntypeof(AGE)     # Underlying storage type\n\n[1] \"double\"\n\nstr(AGE)        # Compact structure\n\n num [1:3] 45 62 38\n\n\nlength(AGE) returns 3, class(AGE) returns \"numeric\", and typeof(AGE) returns \"double\".\nTo generate a numeric sequence:\n\n1:4\n\n[1] 1 2 3 4\n\nseq(from = 0, to = 12, by = 4)\n\n[1]  0  4  8 12\n\n\nThese are sequences, not clinical visit definitions; study visit meanings come from study metadata."
+  },
+  {
+    "objectID": "blogs/Vectors/vectors.html#selecting-vector-elements",
+    "href": "blogs/Vectors/vectors.html#selecting-vector-elements",
+    "title": "Understanding Vectors in R Using Clinical Trial Examples",
+    "section": "5. Selecting vector elements",
+    "text": "5. Selecting vector elements\nR indexing starts at 1:\n\nUSUBJID[1]\n\n[1] \"SYN-001\"\n\nAGE[2]\n\n[1] 62\n\nAGE[c(1, 3)]\n\n[1] 45 38\n\n\nExpected results:\n[1] \"SYN-001\"\n[1] 62\n[1] 45 38\nYou can select ranges or omit positions:\n\nAGE[1:2]\n\n[1] 45 62\n\nAGE[-2]\n\n[1] 45 38\n\n\n\nSelecting with a logical condition\n\nAGE &gt;= 50\n\n[1] FALSE  TRUE FALSE\n\nUSUBJID[AGE &gt;= 50]\n\n[1] \"SYN-002\"\n\n\nExpected results:\n[1] FALSE  TRUE FALSE\n[1] \"SYN-002\"\nThe logical vector tells R which positions to retain. This selection assumes the vectors are deliberately aligned."
+  },
+  {
+    "objectID": "blogs/Vectors/vectors.html#modifying-and-extending-a-vector",
+    "href": "blogs/Vectors/vectors.html#modifying-and-extending-a-vector",
+    "title": "Understanding Vectors in R Using Clinical Trial Examples",
+    "section": "6. Modifying and extending a vector",
+    "text": "6. Modifying and extending a vector\nReplace the second review flag:\n\nREVIEW_FLAG[2] &lt;- \"N\"\nREVIEW_FLAG\n\n[1] \"N\" \"N\" \"N\"\n\n\nExpected output:\n[1] \"N\" \"N\" \"N\"\nExtend the example IDs without altering the original vector:\n\nUSUBJID_EXTENDED &lt;- c(USUBJID, \"SYN-004\")\nUSUBJID_EXTENDED\n\n[1] \"SYN-001\" \"SYN-002\" \"SYN-003\" \"SYN-004\"\n\n\n\n\n\n\n\n\nWarningProtect actual clinical records\n\n\n\nThese are syntax exercises. Preserve source values and auditability in real clinical programming. Adding one ID to a vector does not create a complete participant record in other variables."
+  },
+  {
+    "objectID": "blogs/Vectors/vectors.html#vector-arithmetic-calculate-changes-at-once",
+    "href": "blogs/Vectors/vectors.html#vector-arithmetic-calculate-changes-at-once",
+    "title": "Understanding Vectors in R Using Clinical Trial Examples",
+    "section": "7. Vector arithmetic: calculate changes at once",
+    "text": "7. Vector arithmetic: calculate changes at once\nR performs arithmetic element by element for aligned vectors:\n\nCHG &lt;- WEEK4_SYSBP - BASE_SYSBP\nCHG\n\n[1]  5 -5  4\n\n\nExpected output:\n[1]  5 -5  4\nA single numeric value also works with every element:\n\nAGE - 18\n\n[1] 27 44 20\n\n\nExpected output:\n[1] 27 44 20\nUseful summaries:\n\nmean(CHG)\n\n[1] 1.333333\n\nmin(CHG)\n\n[1] -5\n\nmax(CHG)\n\n[1] 5\n\nsum(CHG)\n\n[1] 4\n\n\n\n\n\n\n\n\nNoteClinical programming note: change from baseline\n\n\n\nHere, CHG means only week 4 - baseline. In an actual ADaM program, baseline selection, analysis windows, units, and missing-data rules must follow the study’s analysis specifications."
+  },
+  {
+    "objectID": "blogs/Vectors/vectors.html#understanding-vector-recycling",
+    "href": "blogs/Vectors/vectors.html#understanding-vector-recycling",
+    "title": "Understanding Vectors in R Using Clinical Trial Examples",
+    "section": "8. Understanding vector recycling",
+    "text": "8. Understanding vector recycling\nA scalar can be repeated during vector arithmetic:\n\nc(10, 20, 30) + 5\n\n[1] 15 25 35\n\n\nExpected output:\n[1] 15 25 35\nR can also recycle a shorter vector:\n\nc(10, 20, 30, 40) + c(1, 2)\n\n[1] 11 22 31 42\n\n\nExpected output:\n[1] 11 22 31 42\nIf the longer length is not a multiple of the shorter nonzero length, R can issue a warning. For example, run this in the R Console:\nc(10, 20, 30) + c(1, 2)\n\n\n\n\n\n\nWarningAvoid accidental recycling\n\n\n\nUnexpected vector lengths can signal misaligned clinical data. The fact that an operation returns numbers does not mean the records were paired correctly.\n\n\nCheck lengths explicitly:\n\nstopifnot(length(BASE_SYSBP) == length(WEEK4_SYSBP))\n\nThis checks vector lengths, not participant identities."
+  },
+  {
+    "objectID": "blogs/Vectors/vectors.html#missing-values-inside-vectors",
+    "href": "blogs/Vectors/vectors.html#missing-values-inside-vectors",
+    "title": "Understanding Vectors in R Using Clinical Trial Examples",
+    "section": "9. Missing values inside vectors",
+    "text": "9. Missing values inside vectors\nR represents unavailable measurements with NA, not 0 or the character string \"NA\".\n\nLAB_VALUE &lt;- c(8.5, NA_real_, 9.1)\nLAB_VALUE\n\n[1] 8.5  NA 9.1\n\nis.na(LAB_VALUE)\n\n[1] FALSE  TRUE FALSE\n\n\nExpected missingness indicator:\n[1] FALSE TRUE FALSE\n\nmean(LAB_VALUE)\n\n[1] NA\n\nmean(LAB_VALUE, na.rm = TRUE)\n\n[1] 8.8\n\n\nThe first calculation returns NA. The second returns 8.8, the average of only the available values. Use na.rm = TRUE only where this calculation is appropriate, not as an automatic clinical missing-data strategy."
+  },
+  {
+    "objectID": "blogs/Vectors/vectors.html#useful-vector-functions",
+    "href": "blogs/Vectors/vectors.html#useful-vector-functions",
+    "title": "Understanding Vectors in R Using Clinical Trial Examples",
+    "section": "10. Useful vector functions",
+    "text": "10. Useful vector functions\n\n\n\nFunction\nPurpose\nExample\n\n\n\n\nlength()\nCount elements\nlength(AGE)\n\n\nhead()\nShow first values\nhead(USUBJID)\n\n\ntail()\nShow last values\ntail(AGE)\n\n\nunique()\nFind distinct values\nunique(REVIEW_FLAG)\n\n\nsort()\nSort values\nsort(AGE)\n\n\nsum()\nAdd values\nsum(CHG)\n\n\nmean()\nCalculate a mean\nmean(AGE)\n\n\nis.na()\nFind missing values\nis.na(LAB_VALUE)\n\n\n\nTry:\n\nsort(AGE)\n\n[1] 38 45 62\n\nunique(c(\"Placebo\", \"Drug A\", \"Placebo\"))\n\n[1] \"Placebo\" \"Drug A\" \n\nlength(USUBJID)\n\n[1] 3\n\n\nImportant: Sorting one vector independently destroys its positional correspondence with other unsorted vectors. Sort complete data rows together, using verified keys."
+  },
+  {
+    "objectID": "blogs/Vectors/vectors.html#clinical-programming-note",
+    "href": "blogs/Vectors/vectors.html#clinical-programming-note",
+    "title": "Understanding Vectors in R Using Clinical Trial Examples",
+    "section": "11. Clinical programming note",
+    "text": "11. Clinical programming note\nVectors help explain columns in clinical data frames: participant IDs are often character, ages numeric, and the results of comparisons logical.\nAlways remember:\n\nIdentifiers are labels, not numeric quantities.\nCharacter flags \"Y\" and \"N\" are not automatically logical values.\nPosition is not a record key.\nCheck lengths and missingness before calculations.\nReal SDTM and ADaM work follows specifications and controlled terminology."
+  },
+  {
+    "objectID": "blogs/Vectors/vectors.html#try-it-yourself",
+    "href": "blogs/Vectors/vectors.html#try-it-yourself",
+    "title": "Understanding Vectors in R Using Clinical Trial Examples",
+    "section": "12. Try it yourself",
+    "text": "12. Try it yourself\nStart a fresh R script with these fictional values:\n\nUSUBJID_P &lt;- c(\"SYN-101\", \"SYN-102\", \"SYN-103\", \"SYN-104\")\nAGE_P &lt;- c(34, 58, 46, 71)\nBASE_P &lt;- c(122, 136, 119, 141)\nWEEK4_P &lt;- c(125, 132, NA_real_, 138)\nARM_P &lt;- c(\"Placebo\", \"Drug A\", \"Placebo\", \"Drug A\")\n\nCreate and inspect\n\nUse length() to count the participants.\nUse typeof() to inspect USUBJID_P and AGE_P.\nPrint the first and last participant IDs using square brackets.\n\nSelect\n\nDisplay IDs with age at least 50.\nShow treatment arms when age is below 50.\n\nCalculate\n\nCreate CHG_P as week 4 minus baseline.\nIdentify which results are missing.\nCalculate the mean available change with na.rm = TRUE.\n\n\n\n\n\n\n\nNoteCheck your work\n\n\n\n\n\n\nlength(USUBJID_P)\n\n[1] 4\n\ntypeof(USUBJID_P)\n\n[1] \"character\"\n\ntypeof(AGE_P)\n\n[1] \"double\"\n\nUSUBJID_P[c(1, 4)]\n\n[1] \"SYN-101\" \"SYN-104\"\n\nUSUBJID_P[AGE_P &gt;= 50]\n\n[1] \"SYN-102\" \"SYN-104\"\n\nARM_P[AGE_P &lt; 50]\n\n[1] \"Placebo\" \"Placebo\"\n\nCHG_P &lt;- WEEK4_P - BASE_P\nCHG_P\n\n[1]  3 -4 NA -3\n\nis.na(CHG_P)\n\n[1] FALSE FALSE  TRUE FALSE\n\nmean(CHG_P, na.rm = TRUE)\n\n[1] -1.333333\n\n\nExpected changes: 3, -4, NA, and -3. The mean of the three observed values is approximately -1.33."
+  },
+  {
+    "objectID": "blogs/Vectors/vectors.html#summary",
+    "href": "blogs/Vectors/vectors.html#summary",
+    "title": "Understanding Vectors in R Using Clinical Trial Examples",
+    "section": "Summary",
+    "text": "Summary\n\nAtomic vectors contain ordered values of one underlying type.\nCreate vectors with c(); inspect using length(), class(), typeof(), and str().\nSelect and modify elements with 1-based indexing.\nLogical indexing selects values that satisfy conditions.\nVector arithmetic operates element by element.\nBeware of unintentional recycling and record misalignment.\nUse is.na() to inspect missingness.\nIn clinical work, identify records by keys instead of position alone."
+  },
+  {
+    "objectID": "blogs/Vectors/vectors.html#next-steps",
+    "href": "blogs/Vectors/vectors.html#next-steps",
+    "title": "Understanding Vectors in R Using Clinical Trial Examples",
+    "section": "Next steps",
+    "text": "Next steps\nNext, we’ll cover Missing Values (NA) in R, including finding, describing, and handling missing clinical measurements appropriately."
+  },
+  {
+    "objectID": "blogs/Vectors/vectors.html#references",
+    "href": "blogs/Vectors/vectors.html#references",
+    "title": "Understanding Vectors in R Using Clinical Trial Examples",
+    "section": "References",
+    "text": "References\n\nR Core Team. An Introduction to R: Simple Manipulations, Numbers and Vectors.\nR Core Team. Combine Values into a Vector or List (c()).\nR Core Team. Vectors: Creation and Coercion.\nR Core Team. Length of an Object.\nR Core Team. Missing Values (NA).\nR Core Team. The R Language Definition: Vectors, Indexing and Recycling."
+  },
+  {
+    "objectID": "blogs/Operators/operators.html",
+    "href": "blogs/Operators/operators.html",
+    "title": "Arithmetic, Comparison and Logical Operators in R",
+    "section": "",
+    "text": "In the previous post, we learned how to assign values to variables. The next question is: what can we do with those values? We might calculate the change in a vital-sign measurement, check whether a participant meets an age criterion, or identify records that need review. In R, we do these things with operators.\nThis tutorial uses fictional, simplified clinical trial examples. The records are for learning R, not for making eligibility or safety decisions. Later in the series, we will learn how to apply the same ideas to full datasets.\nBy the end of this post, you’ll be able to:"
+  },
+  {
+    "objectID": "blogs/Operators/operators.html#what-is-an-operator",
+    "href": "blogs/Operators/operators.html#what-is-an-operator",
+    "title": "Arithmetic, Comparison and Logical Operators in R",
+    "section": "1. What is an operator?",
+    "text": "1. What is an operator?\nAn operator is a symbol that tells R to perform an action with one or more values. For example, + adds numbers, &gt; tests whether one value is greater than another, and & tests whether two conditions are both true.\nLet’s set up some fictional measurements and identifiers. We will reuse these examples throughout the post.\n\n# Fictional participant and measurements\nUSUBJID &lt;- \"SYN-001\"\nAGE &lt;- 52\nTRT01A &lt;- \"Drug A\"\nBASE_SYSBP &lt;- 128\nWEEK4_SYSBP &lt;- 134\nAE_REVIEW &lt;- \"Y\"\n\nNames such as USUBJID are familiar in clinical programming, but the variables here are practice objects, not an SDTM or ADaM dataset. AE_REVIEW is a made-up review flag for this lesson, not a standard CDISC variable."
+  },
+  {
+    "objectID": "blogs/Operators/operators.html#arithmetic-operators-performing-calculations",
+    "href": "blogs/Operators/operators.html#arithmetic-operators-performing-calculations",
+    "title": "Arithmetic, Comparison and Logical Operators in R",
+    "section": "2. Arithmetic operators: performing calculations",
+    "text": "2. Arithmetic operators: performing calculations\nArithmetic operators work with numbers. They let us add, subtract, multiply, divide, raise values to a power, and find a remainder.\n\n\n\nOperator\nMeaning\nExample\nResult\n\n\n\n\n+\nAddition\n5 + 2\n7\n\n\n-\nSubtraction\n5 - 2\n3\n\n\n*\nMultiplication\n5 * 2\n10\n\n\n/\nDivision\n5 / 2\n2.5\n\n\n^\nPower\n5 ^ 2\n25\n\n\n%%\nRemainder (modulo)\n5 %% 2\n1\n\n\n%/%\nInteger division\n5 %/% 2\n2\n\n\n\nTry them in the Console:\n\n5 + 2\n\n[1] 7\n\n5 - 2\n\n[1] 3\n\n5 * 2\n\n[1] 10\n\n5 / 2\n\n[1] 2.5\n\n5 ^ 2\n\n[1] 25\n\n5 %% 2\n\n[1] 1\n\n5 %/% 2\n\n[1] 2\n\n\nThese operators are part of base R arithmetic.\n\nCalculate change from baseline\nA common programming task is to calculate the difference between a later measurement and the baseline value. In this simplified example:\n\nSYSBP_CHG &lt;- WEEK4_SYSBP - BASE_SYSBP\nSYSBP_CHG\n\n[1] 6\n\n\nExpected result:\n[1] 6\nThe week 4 systolic blood pressure is 6 mmHg higher than the baseline measurement in this fictional example. We created a new variable, SYSBP_CHG, so the original measurements remain unchanged.\n\n\nCalculate body mass index\nWe can combine several arithmetic operators in one expression. Here the height is recorded in centimeters, so we convert it to meters first:\n\nWEIGHT_KG &lt;- 72\nHEIGHT_CM &lt;- 168\n\nBMI &lt;- WEIGHT_KG / (HEIGHT_CM / 100)^2\nround(BMI, 2)\n\n[1] 25.51\n\n\nExpected result:\n[1] 25.51\nThis is only a calculation demonstration. Real clinical derivations must follow the study’s specifications, measurement units, and analysis rules.\n\n\n\n\n\n\nNoteWhy parentheses matter\n\n\n\nIn WEIGHT_KG / (HEIGHT_CM / 100)^2, R first converts height to meters, then squares it, and finally divides weight by the result. Without the parentheses, you could calculate something quite different."
+  },
+  {
+    "objectID": "blogs/Operators/operators.html#comparison-operators-asking-questions-about-values",
+    "href": "blogs/Operators/operators.html#comparison-operators-asking-questions-about-values",
+    "title": "Arithmetic, Comparison and Logical Operators in R",
+    "section": "3. Comparison operators: asking questions about values",
+    "text": "3. Comparison operators: asking questions about values\nA comparison operator compares two values and produces a logical result: TRUE or FALSE.\n\n\n\nOperator\nQuestion\nExample\n\n\n\n\n==\nAre the values equal?\nAGE == 52\n\n\n!=\nAre they different?\nTRT01A != \"Placebo\"\n\n\n&gt;\nIs the left value greater?\nAGE &gt; 50\n\n\n&lt;\nIs the left value smaller?\nAGE &lt; 65\n\n\n&gt;=\nIs it greater than or equal?\nAGE &gt;= 18\n\n\n&lt;=\nIs it less than or equal?\nAGE &lt;= 65\n\n\n\nRun these statements:\n\nAGE == 52\n\n[1] TRUE\n\nAGE != 52\n\n[1] FALSE\n\nAGE &gt; 50\n\n[1] TRUE\n\nAGE &lt;= 50\n\n[1] FALSE\n\nTRT01A == \"Drug A\"\n\n[1] TRUE\n\nTRT01A == \"Placebo\"\n\n[1] FALSE\n\n\nA comparison does not change the variable being compared. It only returns a result.\n\n= and == are not the same\nThis is one of the most important beginner distinctions:\n\nAGE &lt;- 52          # Assignment: stores 52 in AGE\nAGE == 52          # Comparison: asks whether AGE equals 52\n\n[1] TRUE\n\n\n&lt;- assigns a value, whereas == tests equality. A single = can also be used for assignment in some R expressions; it is not the equality test.\n\n\nCompare character values carefully\n\nTRT01A == \"Drug A\"\n\n[1] TRUE\n\nTRT01A == \"drug a\"\n\n[1] FALSE\n\n\nThe second result is FALSE because R treats uppercase and lowercase letters differently in these examples. When analyzing coded clinical categories, use the values specified in the dataset metadata rather than guessing capitalization or spelling."
+  },
+  {
+    "objectID": "blogs/Operators/operators.html#logical-operators-combining-conditions",
+    "href": "blogs/Operators/operators.html#logical-operators-combining-conditions",
+    "title": "Arithmetic, Comparison and Logical Operators in R",
+    "section": "4. Logical operators: combining conditions",
+    "text": "4. Logical operators: combining conditions\nClinical programming often involves more than one condition. For example, a practice rule might ask whether age falls within a range and a review flag is marked \"Y\".\n\n\n\n\n\n\n\n\nOperator\nMeaning\nExample\n\n\n\n\n&\nAND: both conditions must be true\n(AGE &gt;= 18) & (AGE &lt;= 65)\n\n\n|\nOR: at least one must be true\n(AGE &lt; 18) | (AGE &gt; 65)\n\n\n!\nNOT: reverses TRUE and FALSE\n!(AGE &gt;= 18)\n\n\n\n\nAND (&)\n\n(AGE &gt;= 18) & (AGE &lt;= 65)\n\n[1] TRUE\n\n\nExpected result:\n[1] TRUE\nBoth comparisons are true for the fictional value AGE &lt;- 52.\n\n\nOR (|)\n\n(AGE &lt; 18) | (AGE &gt; 65)\n\n[1] FALSE\n\n\nExpected result:\n[1] FALSE\nNeither comparison is true.\n\n\nNOT (!)\n\n!(TRT01A == \"Placebo\")\n\n[1] TRUE\n\n\nExpected result:\n[1] TRUE\nTRT01A is \"Drug A\", so it is not equal to \"Placebo\".\n\n\nCombine conditions for a simple review check\nThe example below is a made-up review rule, not a protocol-specified inclusion/exclusion criterion:\n\nNEEDS_REVIEW &lt;- (AGE &gt;= 50) & (AE_REVIEW == \"Y\")\nNEEDS_REVIEW\n\n[1] TRUE\n\n\nExpected result:\n[1] TRUE\nNotice that AE_REVIEW contains \"Y\", a character value, not the logical value TRUE. We explicitly compare it with \"Y\" to obtain a logical condition.\n\n\n\n\n\n\nImportantClinical flags are not automatically R logical values\n\n\n\nA variable containing \"Y\" or \"N\" is usually a character variable in R. Use expressions such as AE_REVIEW == \"Y\" when forming a condition. Do not silently replace a study’s controlled terminology or flag conventions with TRUE/FALSE."
+  },
+  {
+    "objectID": "blogs/Operators/operators.html#versus-and-versus",
+    "href": "blogs/Operators/operators.html#versus-and-versus",
+    "title": "Arithmetic, Comparison and Logical Operators in R",
+    "section": "5. & versus &&, and | versus ||",
+    "text": "5. & versus &&, and | versus ||\nR has two versions of AND and OR. They are used in different situations:\n\n& and | compare values element by element, which is useful when checking several records.\n&& and || evaluate a single overall condition, short-circuiting when the outcome is already known. They are commonly used in if statements.\n\nFor example, suppose we have three fictional ages:\n\nAGES &lt;- c(17, 52, 70)\n\nAGES &gt;= 18 & AGES &lt;= 65\n\n[1] FALSE  TRUE FALSE\n\n\nExpected output:\n[1] FALSE  TRUE FALSE\nEach age receives its own result. This behavior becomes especially useful when we learn about vectors and data frames.\nFor one participant, && can also be appropriate:\n\n(AGE &gt;= 18) && (AGE &lt;= 65)\n\n[1] TRUE\n\n\nExpected output:\n[1] TRUE\n\n\n\n\n\n\nWarning\n\n\n\nDo not use && or || expecting one result per row of a dataset. They require single-length logical conditions in modern R. Use & and | for element-wise comparisons."
+  },
+  {
+    "objectID": "blogs/Operators/operators.html#operator-precedence-which-part-runs-first",
+    "href": "blogs/Operators/operators.html#operator-precedence-which-part-runs-first",
+    "title": "Arithmetic, Comparison and Logical Operators in R",
+    "section": "6. Operator precedence: which part runs first?",
+    "text": "6. Operator precedence: which part runs first?\nWhen an expression contains several operators, R follows rules about evaluation order. Arithmetic operators such as ^, *, and / are applied before + and -. Logical AND has higher precedence than logical OR.\nFor example:\n\n2 + 3 * 4\n\n[1] 14\n\n(2 + 3) * 4\n\n[1] 20\n\n\nExpected results are 14 and 20, respectively.\nFor clinical checks, use parentheses even when you know the precedence rules:\n\nIS_ADULT &lt;- AGE &gt;= 18\nIS_ACTIVE &lt;- TRT01A == \"Drug A\"\n\n(IS_ADULT & IS_ACTIVE) | (AE_REVIEW == \"Y\")\n\n[1] TRUE\n\n\nThe parentheses make your intent clearer to people reviewing the program. See the R language syntax reference for the complete precedence rules."
+  },
+  {
+    "objectID": "blogs/Operators/operators.html#what-happens-with-missing-values-na",
+    "href": "blogs/Operators/operators.html#what-happens-with-missing-values-na",
+    "title": "Arithmetic, Comparison and Logical Operators in R",
+    "section": "7. What happens with missing values (NA)?",
+    "text": "7. What happens with missing values (NA)?\nClinical data may contain measurements that were not collected or are unavailable. In R, a missing value is represented by NA.\nTry comparing a missing result:\n\nLBSTRESN &lt;- NA_real_\nLBSTRESN &gt; 10\n\n[1] NA\n\n\nExpected output:\n[1] NA\nR cannot determine whether a missing value is greater than 10. Also, NA == NA returns NA, not TRUE. To test for missingness, use is.na():\n\nis.na(LBSTRESN)\n\n[1] TRUE\n\n!is.na(LBSTRESN)\n\n[1] FALSE\n\n\nExpected results are TRUE and FALSE.\n\nWhat if one logical condition is missing?\n\nNA & FALSE\n\n[1] FALSE\n\nNA & TRUE\n\n[1] NA\n\nNA | TRUE\n\n[1] TRUE\n\nNA | FALSE\n\n[1] NA\n\n\nExpected results, in order:\n[1] FALSE\n[1] NA\n[1] TRUE\n[1] NA\nWhy? With FALSE AND anything, the combined result is already false. Similarly, TRUE OR anything is already true. In the other two cases, the missing value could change the answer.\n\n\n\n\n\n\nTipA beginner-friendly missing-value check\n\n\n\nBefore making a numeric comparison, ask whether a result is available:\n\nRESULT_AVAILABLE &lt;- !is.na(LBSTRESN)\nRESULT_AVAILABLE\n\n[1] FALSE\n\n\nFor study programming, the handling of missing results must follow the analysis specifications. Do not automatically replace missing clinical values with zero."
+  },
+  {
+    "objectID": "blogs/Operators/operators.html#common-beginner-mistakes",
+    "href": "blogs/Operators/operators.html#common-beginner-mistakes",
+    "title": "Arithmetic, Comparison and Logical Operators in R",
+    "section": "8. Common beginner mistakes",
+    "text": "8. Common beginner mistakes\n\n\n\n\n\n\n\nMistake\nBetter approach\n\n\n\n\nUsing = when you mean equality\nUse == to test equality.\n\n\nForgetting parentheses in a combined condition\nWrite (AGE &gt;= 18) & (AGE &lt;= 65).\n\n\nTreating \"Y\" like logical TRUE\nTest AE_REVIEW == \"Y\".\n\n\nUsing && to check several records\nUse & for element-wise checks.\n\n\nComparing a missing value with == NA\nUse is.na(value).\n\n\nAssuming recorded values are always valid numbers\nInspect data types and missingness before calculations."
+  },
+  {
+    "objectID": "blogs/Operators/operators.html#clinical-programming-note",
+    "href": "blogs/Operators/operators.html#clinical-programming-note",
+    "title": "Arithmetic, Comparison and Logical Operators in R",
+    "section": "9. Clinical programming note",
+    "text": "9. Clinical programming note\nArithmetic, comparison and logical operators are building blocks for derivations and data checks. Clinical datasets have formal metadata, controlled terminology, and study-specific programming rules; the beginner examples above are not a replacement for those specifications.\nFor example:\n\nThe change-from-baseline calculation above illustrates subtraction, but a real analysis requires a defined baseline selection rule and visit mapping.\nComparing AGE with an example threshold illustrates logical conditions, but actual eligibility criteria come from the study protocol and must be implemented precisely.\nCharacter flags such as \"Y\" or \"N\" should be interpreted according to the variable’s metadata and applicable standards.\n\nWe will study SDTM and ADaM structures in detail later. For now, focus on understanding what each R expression does and returns."
+  },
+  {
+    "objectID": "blogs/Operators/operators.html#try-it-yourself",
+    "href": "blogs/Operators/operators.html#try-it-yourself",
+    "title": "Arithmetic, Comparison and Logical Operators in R",
+    "section": "10. Try it yourself",
+    "text": "10. Try it yourself\nOpen a clean R script and run this fictional practice dataset:\n\n# Three fictional participants\nUSUBJID &lt;- c(\"SYN-001\", \"SYN-002\", \"SYN-003\")\nAGE &lt;- c(52, 17, 70)\nBASE_SYSBP &lt;- c(128, 120, 142)\nWEEK4_SYSBP &lt;- c(134, 118, NA)\nAE_REVIEW &lt;- c(\"Y\", \"N\", \"Y\")\n\nPart A: Arithmetic\n\nCalculate WEEK4_SYSBP - BASE_SYSBP and save it as SYSBP_CHG.\nPrint SYSBP_CHG. What do you observe for the third participant?\n\nPart B: Comparisons\n\nCheck which ages satisfy AGE &gt;= 18.\nCheck which records have AE_REVIEW == \"Y\".\n\nPart C: Combining conditions\n\nFind participants whose age is at least 18 and whose review flag is \"Y\".\nCheck which week 4 blood-pressure results are missing with is.na().\n\nPart D: Think before running\nPredict the result of:\n\n(AGE &gt;= 18) & (AE_REVIEW == \"Y\")\n\n[1]  TRUE FALSE  TRUE\n\n\nThen run it and compare with your prediction.\n\n\n\n\n\n\nNoteCheck your work\n\n\n\n\n\n\nSYSBP_CHG &lt;- WEEK4_SYSBP - BASE_SYSBP\nSYSBP_CHG\n\n[1]  6 -2 NA\n\nAGE &gt;= 18\n\n[1]  TRUE FALSE  TRUE\n\nAE_REVIEW == \"Y\"\n\n[1]  TRUE FALSE  TRUE\n\n(AGE &gt;= 18) & (AE_REVIEW == \"Y\")\n\n[1]  TRUE FALSE  TRUE\n\nis.na(WEEK4_SYSBP)\n\n[1] FALSE FALSE  TRUE\n\n\nThe change values are 6, -2, and NA. The combined review condition returns TRUE, FALSE, and TRUE. The missing value is retained rather than silently replaced."
+  },
+  {
+    "objectID": "blogs/Operators/operators.html#summary",
+    "href": "blogs/Operators/operators.html#summary",
+    "title": "Arithmetic, Comparison and Logical Operators in R",
+    "section": "Summary",
+    "text": "Summary\n\nArithmetic operators (+, -, *, /, ^, %%, %/%) calculate numeric results.\nComparison operators (==, !=, &lt;, &gt;, &lt;=, &gt;=) return TRUE or FALSE when values are known.\nLogical operators (&, |, !) combine or reverse conditions.\nUse & and | for element-wise checks; && and || are intended for single conditions.\nParentheses improve readability and help avoid mistakes.\nMissing values can produce NA in results. Use is.na() to check for missingness.\nIn clinical work, follow the protocol, dataset specifications, and controlled terminology for real derivations and checks."
+  },
+  {
+    "objectID": "blogs/Operators/operators.html#next-steps",
+    "href": "blogs/Operators/operators.html#next-steps",
+    "title": "Arithmetic, Comparison and Logical Operators in R",
+    "section": "Next steps",
+    "text": "Next steps\nYou have already used c() to work with several fictional participants at once. In the next post, Vectors in R, we will explore what those collections of values are, how to create and inspect them, and how R applies operations across them."
+  },
+  {
+    "objectID": "blogs/Operators/operators.html#references",
+    "href": "blogs/Operators/operators.html#references",
+    "title": "Arithmetic, Comparison and Logical Operators in R",
+    "section": "References",
+    "text": "References\n\nR Core Team. Arithmetic Operators, base R documentation.\nR Core Team. Relational Operators, base R documentation.\nR Core Team. Logical Operators, base R documentation.\nR Core Team. Missing Values, base R documentation.\nR Core Team. R Syntax and Operator Precedence.\nCDISC. Study Data Tabulation Model (SDTM).\nCDISC. Controlled Terminology."
+  },
+  {
+    "objectID": "blogs/Install/install.html",
+    "href": "blogs/Install/install.html",
+    "title": "How to Install R and RStudio on Windows and Mac",
+    "section": "",
+    "text": "R and RStudio are two separate programs, and you need both:\n\nR is the language itself. It does all the calculations.\nRStudio is the editor you write R code in. It gives you a script window, a console, a list of your data objects and a plot window in one place.\n\nRStudio does not include R, so always install R first, then RStudio. Both are free.\n\n\n\n\n\n\nNote\n\n\n\nRStudio is made by Posit (the company changed its name from RStudio to Posit in 2022). The software is still called RStudio, but you download it from posit.co.\n\n\n\n\n\n\n\n\nTipCan’t install software on your work laptop?\n\n\n\nPosit Cloud (posit.cloud) runs RStudio in your web browser with nothing to install. The free plan is enough for working through tutorials."
+  },
+  {
+    "objectID": "blogs/Install/install.html#before-you-start",
+    "href": "blogs/Install/install.html#before-you-start",
+    "title": "How to Install R and RStudio on Windows and Mac",
+    "section": "",
+    "text": "R and RStudio are two separate programs, and you need both:\n\nR is the language itself. It does all the calculations.\nRStudio is the editor you write R code in. It gives you a script window, a console, a list of your data objects and a plot window in one place.\n\nRStudio does not include R, so always install R first, then RStudio. Both are free.\n\n\n\n\n\n\nNote\n\n\n\nRStudio is made by Posit (the company changed its name from RStudio to Posit in 2022). The software is still called RStudio, but you download it from posit.co.\n\n\n\n\n\n\n\n\nTipCan’t install software on your work laptop?\n\n\n\nPosit Cloud (posit.cloud) runs RStudio in your web browser with nothing to install. The free plan is enough for working through tutorials."
+  },
+  {
+    "objectID": "blogs/Install/install.html#windows",
+    "href": "blogs/Install/install.html#windows",
+    "title": "How to Install R and RStudio on Windows and Mac",
+    "section": "Windows",
+    "text": "Windows\n\nStep 1: Download R\n\nGo to the CRAN website: https://cran.r-project.org\nClick Download R for Windows.\nClick base (CRAN describes this as the option to use if you are installing R for the first time).\nClick Download R x.y.z for Windows. The page always shows the latest version.\n\n\n\nStep 2: Install R\n\nOpen the downloaded .exe file.\nChoose your installation language.\nKeep the default options unless you have a specific reason to change them, then click Finish.\n\n\n\n\n\n\n\nNote\n\n\n\nYou don’t need administrator rights. Without them, R installs into your own user folder.\n\n\n\n\nStep 3 (optional): Install Rtools\nMost packages install from ready-made Windows versions and don’t need this step. A few packages, and packages installed from GitHub, need to be built from source code, and that needs Rtools.\n\nGo to https://cran.r-project.org/bin/windows/Rtools/\nDownload the Rtools version that matches your R version (for example, Rtools 4.5 for R 4.5.x).\nRun the installer with the default options.\n\n\n\nStep 4: Download and install RStudio\n\nGo to https://posit.co/download/rstudio-desktop/\nDownload RStudio Desktop for Windows. Check that your version of Windows is supported on that page.\nOpen the downloaded .exe file and keep the default options."
+  },
+  {
+    "objectID": "blogs/Install/install.html#macos",
+    "href": "blogs/Install/install.html#macos",
+    "title": "How to Install R and RStudio on Windows and Mac",
+    "section": "macOS",
+    "text": "macOS\n\nStep 1: Check which type of Mac you have\nClick the Apple menu → About This Mac:\n\nChip: Apple M1, M2, M3… means you have an Apple silicon Mac. You need the arm64 installer.\nProcessor: Intel… means you have an Intel Mac. You need the x86_64 installer.\n\n\n\nStep 2: Download and install R\n\nGo to https://cran.r-project.org and click Download R for macOS.\nDownload the .pkg file that matches your Mac: R-x.y.z-arm64.pkg (Apple silicon) or R-x.y.z-x86_64.pkg (Intel).\nOpen the .pkg file and follow the prompts. Click Continue, then Install, and enter your Mac password when asked.\n\n\n\nStep 3 (optional): Install developer tools\nLike Rtools on Windows, this is only needed for packages that must be built from source code. Most users can skip it.\nOpen Terminal and run:\nxcode-select --install\nFollow the on-screen instructions. Some packages also need XQuartz (graphics) or GNU Fortran. The CRAN macOS page links to both if you need them.\n\n\nStep 4: Download and install RStudio\n\nGo to https://posit.co/download/rstudio-desktop/ and download RStudio Desktop for macOS (.dmg file). Check that your macOS version is supported on that page.\nOpen the .dmg file and drag the RStudio icon into the Applications folder.\nOpen RStudio from Applications. The first time, macOS may ask you to confirm that you want to open an app downloaded from the internet."
+  },
+  {
+    "objectID": "blogs/Install/install.html#linux-quick-note",
+    "href": "blogs/Install/install.html#linux-quick-note",
+    "title": "How to Install R and RStudio on Windows and Mac",
+    "section": "Linux (quick note)",
+    "text": "Linux (quick note)\nOn Ubuntu, R is installed from the CRAN software repository using apt. Follow the copy-and-paste commands on https://cran.r-project.org/bin/linux/ubuntu/, then download the RStudio .deb file from the Posit download page."
+  },
+  {
+    "objectID": "blogs/Install/install.html#check-that-everything-works",
+    "href": "blogs/Install/install.html#check-that-everything-works",
+    "title": "How to Install R and RStudio on Windows and Mac",
+    "section": "Check that everything works",
+    "text": "Check that everything works\nOpen RStudio (not R). Click in the Console pane, type the following and press Enter:\n2 + 2\nR.version.string\nYou should see:\n[1] 4\n[1] \"R version x.y.z (...)\"\nIf you see this, R and RStudio are installed and working together.\n\n\n\n\n\n\nWarning“R not found” message?\n\n\n\nIf RStudio says it can’t find R, R either didn’t install or was installed after RStudio was opened. Reinstall R, then restart RStudio."
+  },
+  {
+    "objectID": "blogs/Install/install.html#tips",
+    "href": "blogs/Install/install.html#tips",
+    "title": "How to Install R and RStudio on Windows and Mac",
+    "section": "Tips",
+    "text": "Tips\n\nKeep your computer’s operating system up to date to avoid compatibility problems.\nUpdate R about once a year. A new R version (x.y.0) comes out each spring. After moving to a new x.y version, you need to reinstall your packages.\nPackage dependencies: some packages need extra system libraries. R normally tells you what’s missing when you install the package.\n\n\n\n\n\n\n\nImportantWorking in pharma? Don’t always upgrade to the latest version\n\n\n\nIn regulated work (for example, clinical trial analysis), teams usually work in a validated environment with fixed versions of R and its packages, so results can be reproduced exactly. Don’t upgrade R or packages on a project without checking your company’s process. For your own projects, the renv package records the exact package versions a project uses so you can rebuild the same setup later."
+  },
+  {
+    "objectID": "blogs/Install/install.html#next-steps",
+    "href": "blogs/Install/install.html#next-steps",
+    "title": "How to Install R and RStudio on Windows and Mac",
+    "section": "Next steps",
+    "text": "Next steps\nNow that R and RStudio are installed, read Getting Started with RGui: R’s Built-in Console to write your first R code."
   },
   {
     "objectID": "blogs/R_program/R.html",
@@ -217,237 +665,6 @@
     "text": "Next steps\nWhen you’re comfortable with RGui, move on to Getting Started with RStudio, which puts your script, console, data and plots in one window and adds many time-saving features. Everything you learned here works the same way in RStudio."
   },
   {
-    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html",
-    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html",
-    "title": "Understanding Data Types in R Using Clinical Trial Data",
-    "section": "",
-    "text": "In this blog, we will use a small clinical trial dataset and inspect the R data types used in a typical study workflow."
-  },
-  {
-    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#a-small-clinical-trial-dataset",
-    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#a-small-clinical-trial-dataset",
-    "title": "Understanding Data Types in R Using Clinical Trial Data",
-    "section": "A small clinical trial dataset",
-    "text": "A small clinical trial dataset\nConsider a blinded, first-in-human study with six participants. The dataset contains the subject identifier, age, dose number, adverse-event status, treatment arm, reference start date, and systolic blood pressure.\n\n# Create a clinical trial dataset\nclinical_trial &lt;- data.frame(\n  subject_id = c(\"P001\", \"P002\", \"P003\", \"P004\", \"P005\", \"P006\"),\n  age = c(42, 57, 63, 48, 55, 71),\n  dose_mg = c(10L, 10L, 20L, 20L, 40L, 40L),\n  adverse_event = c(FALSE, TRUE, FALSE, TRUE, TRUE, FALSE),\n  treatment = c(\"Placebo\", \"Active\", \"Placebo\", \"Active\", \"Placebo\", \"Active\"),\n  RFSTDTC = c(\n    \"2026-01-10\", \"2026-01-10\", \"2026-01-11\",\n    \"2026-01-11\", \"2026-01-12\", \"2026-01-12\"\n  ),\n  systolic_bp = c(118, 126, 132, 124, 129, 136),\n  stringsAsFactors = FALSE\n)\n\nclinical_trial\n\n  subject_id age dose_mg adverse_event treatment    RFSTDTC systolic_bp\n1       P001  42      10         FALSE   Placebo 2026-01-10         118\n2       P002  57      10          TRUE    Active 2026-01-10         126\n3       P003  63      20         FALSE   Placebo 2026-01-11         132\n4       P004  48      20          TRUE    Active 2026-01-11         124\n5       P005  55      40          TRUE   Placebo 2026-01-12         129\n6       P006  71      40         FALSE    Active 2026-01-12         136\n\n\n\n\n\n\n\n\nNote\n\n\n\nA real clinical trial data set would contain many more participants and variables. We are using a small example so that each R data type is easy to inspect."
-  },
-  {
-    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#character-participant-ids-and-text-values",
-    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#character-participant-ids-and-text-values",
-    "title": "Understanding Data Types in R Using Clinical Trial Data",
-    "section": "Character: participant IDs and text values",
-    "text": "Character: participant IDs and text values\nCharacter values are text strings. In R, they are created with quotes and are often identified by the class \"character\".\n\nclinical_trial$subject_id\n\n[1] \"P001\" \"P002\" \"P003\" \"P004\" \"P005\" \"P006\"\n\ntypeof(clinical_trial$subject_id)\n\n[1] \"character\"\n\nclass(clinical_trial$subject_id)\n\n[1] \"character\"\n\n\nFor this dataset, subject_id is a character vector containing values such P001 and P002. Keeping subject identifiers as character values is usually important because identifiers are labels, not quantities. A calculation such as P001 + P002 should not be attempted.\n\ntreatment_labels &lt;- c(\"Placebo\", \"Active\")\ntypeof(treatment_labels)\n\n[1] \"character\"\n\n\nFree-text medical-history values may also be character values, but categorical variables should be checked before they are converted to factors."
-  },
-  {
-    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#numeric-measured-values",
-    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#numeric-measured-values",
-    "title": "Understanding Data Types in R Using Clinical Trial Data",
-    "section": "Numeric: measured values",
-    "text": "Numeric: measured values\nNumeric values can contain whole numbers or decimal values. R stores decimal measurements in a double-precision numeric format and also treats some whole-number values as numeric when they are created with c().\n\nclinical_trial$systolic_bp\n\n[1] 118 126 132 124 129 136\n\ntypeof(clinical_trial$systolic_bp)\n\n[1] \"double\"\n\nclass(clinical_trial$systolic_bp)\n\n[1] \"numeric\"\n\nmean(clinical_trial$systolic_bp)\n\n[1] 127.5\n\n\nThe systolic blood pressure and age columns are numeric or double vectors, so functions such as mean(), min(), max(), and sd() can operate on them.\n\nmean(clinical_trial$age)\n\n[1] 56\n\nrange(clinical_trial$systolic_bp)\n\n[1] 118 136"
-  },
-  {
-    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#integer-exact-whole-number-values",
-    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#integer-exact-whole-number-values",
-    "title": "Understanding Data Types in R Using Clinical Trial Data",
-    "section": "Integer: exact whole-number values",
-    "text": "Integer: exact whole-number values\nAn integer is a whole-number vector stored explicitly with the L suffix.\n\nclinical_trial$dose_mg\n\n[1] 10 10 20 20 40 40\n\ntypeof(clinical_trial$dose_mg)\n\n[1] \"integer\"\n\nclass(clinical_trial$dose_mg)\n\n[1] \"integer\"\n\n\nIn R:\n\n10 is normally a numeric/double value.\n10L is an integer value.\n1:6 creates an integer sequence.\n\nInteger storage is useful for dose levels or counts, although a numeric/double representation is often sufficient for beginner calculations.\n\nc(10, 20, 40)\n\n[1] 10 20 40\n\nc(10L, 20L, 40L)\n\n[1] 10 20 40\n\n\nThe difference can be subtle in everyday work, but typeof() lets us inspect the underlying storage."
-  },
-  {
-    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#logical-true-or-false",
-    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#logical-true-or-false",
-    "title": "Understanding Data Types in R Using Clinical Trial Data",
-    "section": "Logical: TRUE or FALSE",
-    "text": "Logical: TRUE or FALSE\nLogical values represent Boolean states: TRUE or FALSE. They are useful for flags in clinical data, such as whether an adverse event occurred.\nThe logical adverse_event column is a teaching representation in this example. In ADaM, analysis flags such as SAFFL are commonly character values \"Y\" and \"N\"; flags in other clinical source datasets may also be character. Imported values do not automatically become logical just because they look like yes/no flags, so check the metadata and observed values before choosing or converting a representation.\n\nclinical_trial$adverse_event\n\n[1] FALSE  TRUE FALSE  TRUE  TRUE FALSE\n\ntypeof(clinical_trial$adverse_event)\n\n[1] \"logical\"\n\nclass(clinical_trial$adverse_event)\n\n[1] \"logical\"\n\n\nLogical columns can be used directly for filtering and counting.\n\n# Participants with an adverse event\nclinical_trial[clinical_trial$adverse_event == TRUE, ]\n\n  subject_id age dose_mg adverse_event treatment    RFSTDTC systolic_bp\n2       P002  57      10          TRUE    Active 2026-01-10         126\n4       P004  48      20          TRUE    Active 2026-01-11         124\n5       P005  55      40          TRUE   Placebo 2026-01-12         129\n\n# Number of participants with an adverse event\nsum(clinical_trial$adverse_event)\n\n[1] 3\n\n\nR returns a logical vector when we compare a measurement:\n\nclinical_trial$systolic_bp &gt;= 130\n\n[1] FALSE FALSE  TRUE FALSE FALSE  TRUE"
-  },
-  {
-    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#factor-a-finite-set-of-clinical-categories",
-    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#factor-a-finite-set-of-clinical-categories",
-    "title": "Understanding Data Types in R Using Clinical Trial Data",
-    "section": "Factor: a finite set of clinical categories",
-    "text": "Factor: a finite set of clinical categories\nA factor represents a categorical variable with a fixed set of levels. Treatment arm is a clear clinical example.\nClinical source categories are often imported as character values. A factor is an R analysis representation you may choose after checking the metadata, controlled terminology, and values; it is not necessarily the physical type in the source dataset. Here, treatment starts as character and is intentionally converted to a factor with explicitly ordered levels.\n\nclinical_trial$treatment &lt;- factor(\n  clinical_trial$treatment,\n  levels = c(\"Placebo\", \"Active\")\n)\n\nclinical_trial$treatment\n\n[1] Placebo Active  Placebo Active  Placebo Active \nLevels: Placebo Active\n\nclass(clinical_trial$treatment)\n\n[1] \"factor\"\n\nlevels(clinical_trial$treatment)\n\n[1] \"Placebo\" \"Active\" \n\n\nThe levels tell R the categories that can occur, even if a category is absent from the current subset. Factors are often useful for statistical models and grouped tables because R can create category-specific contrasts or counts.\n\ntable(clinical_trial$treatment)\n\n\nPlacebo  Active \n      3       3 \n\n\nBy contrast, an ordinary character variable has no fixed clinical category list. Choose factors deliberately:\n\nUse a factor for treatment arm, visit category, sex category, or disease stage.\nUse a character column for participant IDs, site names, or free text.\n\nWhen factor labels are not in the intended order, specify the levels explicitly.\n\n\n\n\n\n\nImportant\n\n\n\nDo not convert every text column to a factor automatically. Subject identifiers and free-text notes should remain character values."
-  },
-  {
-    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#date-calendar-information",
-    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#date-calendar-information",
-    "title": "Understanding Data Types in R Using Clinical Trial Data",
-    "section": "Date: calendar information",
-    "text": "Date: calendar information\nClinical date variables such as RFSTDTC are commonly stored in source data as ISO 8601 character values, for example \"2026-01-10\". Keep the source value as character, then create a separate R Date variable when you need date arithmetic. Date is an R class layered on an underlying numeric representation.\n\nclinical_trial$RFSTDTC\n\n[1] \"2026-01-10\" \"2026-01-10\" \"2026-01-11\" \"2026-01-11\" \"2026-01-12\"\n[6] \"2026-01-12\"\n\ntypeof(clinical_trial$RFSTDTC)\n\n[1] \"character\"\n\nclass(clinical_trial$RFSTDTC)\n\n[1] \"character\"\n\n\nConvert the ISO 8601 character values to a separate Date vector with as.Date():\n\nrfstdtc_date &lt;- as.Date(clinical_trial$RFSTDTC)\nclass(rfstdtc_date)\n\n[1] \"Date\"\n\ntypeof(rfstdtc_date)\n\n[1] \"double\"\n\nrfstdtc_date - rfstdtc_date[1]\n\nTime differences in days\n[1] 0 0 1 1 2 2\n\n\nThe subtraction returns the number of days from the first reference date. The original clinical_trial$RFSTDTC column remains character, while rfstdtc_date is the separate Date representation used for calculations.\n\nrfstdtc_date + 7\n\n[1] \"2026-01-17\" \"2026-01-17\" \"2026-01-18\" \"2026-01-18\" \"2026-01-19\"\n[6] \"2026-01-19\"\n\n\nFor date-time values that include clocks and time zones, use a package such as lubridate or R’s POSIXct/POSIXlt classes. This blog will remain focused on the base Date class."
-  },
-  {
-    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#distinguishing-the-data-frame-structure",
-    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#distinguishing-the-data-frame-structure",
-    "title": "Understanding Data Types in R Using Clinical Trial Data",
-    "section": "Distinguishing the data-frame structure",
-    "text": "Distinguishing the data-frame structure\nA data frame is an R data structure that organizes vectors into rows and columns. Each column is a vector with one data type, while the data frame combines the columns for tabular analysis.\n\nclass(clinical_trial)\n\n[1] \"data.frame\"\n\ndim(clinical_trial)\n\n[1] 6 7\n\nstr(clinical_trial)\n\n'data.frame':   6 obs. of  7 variables:\n $ subject_id   : chr  \"P001\" \"P002\" \"P003\" \"P004\" ...\n $ age          : num  42 57 63 48 55 71\n $ dose_mg      : int  10 10 20 20 40 40\n $ adverse_event: logi  FALSE TRUE FALSE TRUE TRUE FALSE\n $ treatment    : Factor w/ 2 levels \"Placebo\",\"Active\": 1 2 1 2 1 2\n $ RFSTDTC      : chr  \"2026-01-10\" \"2026-01-10\" \"2026-01-11\" \"2026-01-11\" ...\n $ systolic_bp  : num  118 126 132 124 129 136\n\n\nThe output of str() is especially useful for beginners. It shows the number of observations, the number of variables, and the type of every clinical trial column.\nWe can access one column with $ or [[ ]]:\n\nclinical_trial$systolic_bp\n\n[1] 118 126 132 124 129 136\n\nclinical_trial[[\"treatment\"]]\n\n[1] Placebo Active  Placebo Active  Placebo Active \nLevels: Placebo Active\n\n\nWe can access rows and columns with [row, column]:\n\n# First three participants and selected columns\nclinical_trial[1:3, c(\"subject_id\", \"treatment\", \"systolic_bp\")]\n\n  subject_id treatment systolic_bp\n1       P001   Placebo         118\n2       P002    Active         126\n3       P003   Placebo         132"
-  },
-  {
-    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#missing-clinical-values",
-    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#missing-clinical-values",
-    "title": "Understanding Data Types in R Using Clinical Trial Data",
-    "section": "Missing clinical values",
-    "text": "Missing clinical values\nMissing values are represented by NA, but NA must be handled correctly. It is not the character text \"NA\" and not the number zero.\n\nclinical_trial$weight_kg &lt;- c(68.2, 74.5, NA, 71.1, 80.3, 77.8)\nmean(clinical_trial$weight_kg)\n\n[1] NA\n\nmean(clinical_trial$weight_kg, na.rm = TRUE)\n\n[1] 74.38\n\n\nUsing na.rm = TRUE tells R to remove missing values only for that calculation. Before analysis, decide whether missing data should be excluded, retained for missingness reporting, or handled through an approved statistical method."
-  },
-  {
-    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#reading-the-type-of-a-variable",
-    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#reading-the-type-of-a-variable",
-    "title": "Understanding Data Types in R Using Clinical Trial Data",
-    "section": "Reading the type of a variable",
-    "text": "Reading the type of a variable\nUse these checks to diagnose the representation of a clinical variable:\n\ntypeof(clinical_trial$systolic_bp)\n\n[1] \"double\"\n\nclass(clinical_trial$RFSTDTC)\n\n[1] \"character\"\n\nclass(rfstdtc_date)\n\n[1] \"Date\"\n\nclass(clinical_trial$treatment)\n\n[1] \"factor\"\n\nis.numeric(clinical_trial$age)\n\n[1] TRUE\n\nis.logical(clinical_trial$adverse_event)\n\n[1] TRUE\n\nis.factor(clinical_trial$treatment)\n\n[1] TRUE\n\nis.data.frame(clinical_trial)\n\n[1] TRUE\n\n\nRemember:\n\ntypeof() describes an object’s underlying R storage type.\nclass() describes the object’s broader R behavior and may include classes such as \"Date\" or \"factor\".\nis.numeric() and similar functions test whether a value can behave in a particular way."
-  },
-  {
-    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#clinical-type-checking-checklist",
-    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#clinical-type-checking-checklist",
-    "title": "Understanding Data Types in R Using Clinical Trial Data",
-    "section": "Clinical type-checking checklist",
-    "text": "Clinical type-checking checklist\nBefore moving to later steps such as importing, cleaning, or modeling clinical trial data:\n\nAre subject identifiers stored as character values?\nAre laboratory measurements and vital signs numeric?\nAre counts and dose levels integer or numeric?\nAre adverse-event flags logical?\nAre treatment arms and visit categories factors?\nAre source dates such as RFSTDTC retained as ISO 8601 character values, with separate Date conversions created when needed?\nIs the study table a data frame or a data-frame-compatible structure?\nIs missing information consistently represented as NA?"
-  },
-  {
-    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#summary",
-    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#summary",
-    "title": "Understanding Data Types in R Using Clinical Trial Data",
-    "section": "Summary",
-    "text": "Summary\nR classes can differ from their underlying storage types. For example, a factor has integer storage codes plus its category levels, while a Date has numeric storage but date-specific class behavior. Use class() to check the R class and typeof() to inspect underlying storage; factor codes are not clinical measurements.\n\n\n\n\n\n\n\n\n\nR class or representation\nTypical underlying storage\nClinical example\nTypical use\n\n\n\n\nCharacter\nCharacter\nSubject ID, source RFSTDTC\nLabels, text, and ISO 8601 source values\n\n\nNumeric/double\nDouble\nAge, systolic blood pressure\nMeasurements and calculations\n\n\nInteger\nInteger\nDose count, event count\nWhole-number values\n\n\nLogical\nLogical\nTeaching example: adverse-event flag\nTRUE/FALSE filtering\n\n\nFactor\nInteger codes with levels\nTreatment arm, visit type\nFinite clinical categories\n\n\nDate class\nDouble (days from 1970-01-01)\nConverted rfstdtc_date\nCalendar dates and date arithmetic\n\n\nData frame\nList of equal-length columns\nClinical trial table\nRows of participants and column variables\n\n\n\nCorrect data types make the next R steps safer and more meaningful. A numeric laboratory result can be summarized, a factor can be modeled as a category, a Date can support visit analysis, and a data frame keeps the clinical observations together in a tabular structure."
-  },
-  {
-    "objectID": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#up-next",
-    "href": "blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html#up-next",
-    "title": "Understanding Data Types in R Using Clinical Trial Data",
-    "section": "Up next",
-    "text": "Up next\nVariables and Assignment Operators"
-  },
-  {
-    "objectID": "blogs/Install/install.html",
-    "href": "blogs/Install/install.html",
-    "title": "How to Install R and RStudio on Windows and Mac",
-    "section": "",
-    "text": "R and RStudio are two separate programs, and you need both:\n\nR is the language itself. It does all the calculations.\nRStudio is the editor you write R code in. It gives you a script window, a console, a list of your data objects and a plot window in one place.\n\nRStudio does not include R, so always install R first, then RStudio. Both are free.\n\n\n\n\n\n\nNote\n\n\n\nRStudio is made by Posit (the company changed its name from RStudio to Posit in 2022). The software is still called RStudio, but you download it from posit.co.\n\n\n\n\n\n\n\n\nTipCan’t install software on your work laptop?\n\n\n\nPosit Cloud (posit.cloud) runs RStudio in your web browser with nothing to install. The free plan is enough for working through tutorials."
-  },
-  {
-    "objectID": "blogs/Install/install.html#before-you-start",
-    "href": "blogs/Install/install.html#before-you-start",
-    "title": "How to Install R and RStudio on Windows and Mac",
-    "section": "",
-    "text": "R and RStudio are two separate programs, and you need both:\n\nR is the language itself. It does all the calculations.\nRStudio is the editor you write R code in. It gives you a script window, a console, a list of your data objects and a plot window in one place.\n\nRStudio does not include R, so always install R first, then RStudio. Both are free.\n\n\n\n\n\n\nNote\n\n\n\nRStudio is made by Posit (the company changed its name from RStudio to Posit in 2022). The software is still called RStudio, but you download it from posit.co.\n\n\n\n\n\n\n\n\nTipCan’t install software on your work laptop?\n\n\n\nPosit Cloud (posit.cloud) runs RStudio in your web browser with nothing to install. The free plan is enough for working through tutorials."
-  },
-  {
-    "objectID": "blogs/Install/install.html#windows",
-    "href": "blogs/Install/install.html#windows",
-    "title": "How to Install R and RStudio on Windows and Mac",
-    "section": "Windows",
-    "text": "Windows\n\nStep 1: Download R\n\nGo to the CRAN website: https://cran.r-project.org\nClick Download R for Windows.\nClick base (CRAN describes this as the option to use if you are installing R for the first time).\nClick Download R x.y.z for Windows. The page always shows the latest version.\n\n\n\nStep 2: Install R\n\nOpen the downloaded .exe file.\nChoose your installation language.\nKeep the default options unless you have a specific reason to change them, then click Finish.\n\n\n\n\n\n\n\nNote\n\n\n\nYou don’t need administrator rights. Without them, R installs into your own user folder.\n\n\n\n\nStep 3 (optional): Install Rtools\nMost packages install from ready-made Windows versions and don’t need this step. A few packages, and packages installed from GitHub, need to be built from source code, and that needs Rtools.\n\nGo to https://cran.r-project.org/bin/windows/Rtools/\nDownload the Rtools version that matches your R version (for example, Rtools 4.5 for R 4.5.x).\nRun the installer with the default options.\n\n\n\nStep 4: Download and install RStudio\n\nGo to https://posit.co/download/rstudio-desktop/\nDownload RStudio Desktop for Windows. Check that your version of Windows is supported on that page.\nOpen the downloaded .exe file and keep the default options."
-  },
-  {
-    "objectID": "blogs/Install/install.html#macos",
-    "href": "blogs/Install/install.html#macos",
-    "title": "How to Install R and RStudio on Windows and Mac",
-    "section": "macOS",
-    "text": "macOS\n\nStep 1: Check which type of Mac you have\nClick the Apple menu → About This Mac:\n\nChip: Apple M1, M2, M3… means you have an Apple silicon Mac. You need the arm64 installer.\nProcessor: Intel… means you have an Intel Mac. You need the x86_64 installer.\n\n\n\nStep 2: Download and install R\n\nGo to https://cran.r-project.org and click Download R for macOS.\nDownload the .pkg file that matches your Mac: R-x.y.z-arm64.pkg (Apple silicon) or R-x.y.z-x86_64.pkg (Intel).\nOpen the .pkg file and follow the prompts. Click Continue, then Install, and enter your Mac password when asked.\n\n\n\nStep 3 (optional): Install developer tools\nLike Rtools on Windows, this is only needed for packages that must be built from source code. Most users can skip it.\nOpen Terminal and run:\nxcode-select --install\nFollow the on-screen instructions. Some packages also need XQuartz (graphics) or GNU Fortran. The CRAN macOS page links to both if you need them.\n\n\nStep 4: Download and install RStudio\n\nGo to https://posit.co/download/rstudio-desktop/ and download RStudio Desktop for macOS (.dmg file). Check that your macOS version is supported on that page.\nOpen the .dmg file and drag the RStudio icon into the Applications folder.\nOpen RStudio from Applications. The first time, macOS may ask you to confirm that you want to open an app downloaded from the internet."
-  },
-  {
-    "objectID": "blogs/Install/install.html#linux-quick-note",
-    "href": "blogs/Install/install.html#linux-quick-note",
-    "title": "How to Install R and RStudio on Windows and Mac",
-    "section": "Linux (quick note)",
-    "text": "Linux (quick note)\nOn Ubuntu, R is installed from the CRAN software repository using apt. Follow the copy-and-paste commands on https://cran.r-project.org/bin/linux/ubuntu/, then download the RStudio .deb file from the Posit download page."
-  },
-  {
-    "objectID": "blogs/Install/install.html#check-that-everything-works",
-    "href": "blogs/Install/install.html#check-that-everything-works",
-    "title": "How to Install R and RStudio on Windows and Mac",
-    "section": "Check that everything works",
-    "text": "Check that everything works\nOpen RStudio (not R). Click in the Console pane, type the following and press Enter:\n2 + 2\nR.version.string\nYou should see:\n[1] 4\n[1] \"R version x.y.z (...)\"\nIf you see this, R and RStudio are installed and working together.\n\n\n\n\n\n\nWarning“R not found” message?\n\n\n\nIf RStudio says it can’t find R, R either didn’t install or was installed after RStudio was opened. Reinstall R, then restart RStudio."
-  },
-  {
-    "objectID": "blogs/Install/install.html#tips",
-    "href": "blogs/Install/install.html#tips",
-    "title": "How to Install R and RStudio on Windows and Mac",
-    "section": "Tips",
-    "text": "Tips\n\nKeep your computer’s operating system up to date to avoid compatibility problems.\nUpdate R about once a year. A new R version (x.y.0) comes out each spring. After moving to a new x.y version, you need to reinstall your packages.\nPackage dependencies: some packages need extra system libraries. R normally tells you what’s missing when you install the package.\n\n\n\n\n\n\n\nImportantWorking in pharma? Don’t always upgrade to the latest version\n\n\n\nIn regulated work (for example, clinical trial analysis), teams usually work in a validated environment with fixed versions of R and its packages, so results can be reproduced exactly. Don’t upgrade R or packages on a project without checking your company’s process. For your own projects, the renv package records the exact package versions a project uses so you can rebuild the same setup later."
-  },
-  {
-    "objectID": "blogs/Install/install.html#next-steps",
-    "href": "blogs/Install/install.html#next-steps",
-    "title": "How to Install R and RStudio on Windows and Mac",
-    "section": "Next steps",
-    "text": "Next steps\nNow that R and RStudio are installed, read Getting Started with RGui: R’s Built-in Console to write your first R code."
-  },
-  {
-    "objectID": "blogs/Variables/variables.html",
-    "href": "blogs/Variables/variables.html",
-    "title": "Variables and Assignment Operators",
-    "section": "",
-    "text": "In the previous post, we looked at the kinds of values R can store. Now we will give those values names and assign them to variables, using synthetic clinical trial examples throughout."
-  },
-  {
-    "objectID": "blogs/Variables/variables.html#what-is-a-variable",
-    "href": "blogs/Variables/variables.html#what-is-a-variable",
-    "title": "Variables and Assignment Operators",
-    "section": "What is a variable?",
-    "text": "What is a variable?\nA variable is a name that refers to a value stored in R. In a clinical analysis, useful variable names help us recognize what each value represents, such as a participant identifier, treatment arm, or blood-pressure measurement.\nThe examples in this post are fictional and for learning only. They are not patient data, treatment guidance, or study instructions."
-  },
-  {
-    "objectID": "blogs/Variables/variables.html#create-clinical-variables-with--",
-    "href": "blogs/Variables/variables.html#create-clinical-variables-with--",
-    "title": "Variables and Assignment Operators",
-    "section": "Create clinical variables with <-",
-    "text": "Create clinical variables with &lt;-\nThe left arrow, &lt;-, is the most common assignment operator in R. Read the statement subject_id &lt;- \"SYN-001\" as “assign the text value \"SYN-001\" to the name subject_id.”\n\n# Fictional values for one participant in a practice example\nsubject_id &lt;- \"SYN-001\"\nage_years &lt;- 52\ntreatment_arm &lt;- \"Active\"\nplanned_dose_mg &lt;- 25\nbaseline_systolic_bp &lt;- 128\nweek4_systolic_bp &lt;- 134\nadverse_event_flag &lt;- \"Y\"\n\nR stores a value under each name in the current session. Names are case-sensitive, so subject_id and Subject_id are different names.\n\nsubject_id\n\n[1] \"SYN-001\"\n\ntreatment_arm\n\n[1] \"Active\"\n\nplanned_dose_mg\n\n[1] 25\n\n\nadverse_event_flag is deliberately assigned the character value \"Y\". Clinical source datasets may encode flags with character values such as \"Y\" and \"N\"; do not assume that a clinical flag is automatically a logical TRUE or FALSE.\n\n\n\n\n\n\nNote\n\n\n\nWhen working with standardized clinical data, follow the dataset specification and metadata for variable names and values. The lower-case names in this beginner example are chosen for readability."
-  },
-  {
-    "objectID": "blogs/Variables/variables.html#other-assignment-operators",
-    "href": "blogs/Variables/variables.html#other-assignment-operators",
-    "title": "Variables and Assignment Operators",
-    "section": "Other assignment operators",
-    "text": "Other assignment operators\nR accepts = for assignment in a standalone expression, and the right arrow -&gt; assigns a value to the name on its right. They work, but &lt;- is the convention used throughout this series.\n\nsite_id = \"SITE-01\"\n\"Active\" -&gt; treatment_arm\n\nsite_id\n\n[1] \"SITE-01\"\n\ntreatment_arm\n\n[1] \"Active\"\n\n\nPrefer one style consistently. Using &lt;- makes assignment easy to distinguish from named arguments in function calls, where = is commonly used."
-  },
-  {
-    "objectID": "blogs/Variables/variables.html#assign-a-new-value-without-changing-the-source-value",
-    "href": "blogs/Variables/variables.html#assign-a-new-value-without-changing-the-source-value",
-    "title": "Variables and Assignment Operators",
-    "section": "Assign a new value without changing the source value",
-    "text": "Assign a new value without changing the source value\nAn assignment to a name that already exists replaces its current value. In clinical programming, retain source values and create a separate variable when deriving a new value.\n\n# Keep the two recorded measurements, then derive their difference\nsystolic_bp_change &lt;- week4_systolic_bp - baseline_systolic_bp\nsystolic_bp_change\n\n[1] 6\n\n\nHere, the derived change is 6 mmHg. The two original measurements remain available in baseline_systolic_bp and week4_systolic_bp."
-  },
-  {
-    "objectID": "blogs/Variables/variables.html#choosing-valid-clinical-variable-names",
-    "href": "blogs/Variables/variables.html#choosing-valid-clinical-variable-names",
-    "title": "Variables and Assignment Operators",
-    "section": "Choosing valid clinical variable names",
-    "text": "Choosing valid clinical variable names\nR’s syntactic names must start with a letter or a dot that is not followed by a number. After the first character, they can contain letters, numbers, dots, and underscores. Use descriptive names and a consistent style in clinical analysis code.\n\n\n\n\n\n\n\n\nName\nValid?\nClinical context\n\n\n\n\nsubject_id\nYes\nParticipant identifier; starts with a letter and uses an underscore.\n\n\nage2\nYes\nA letter can be followed by a number.\n\n\nbaseline_bp\nYes\nUnderscore separates parts of a measurement name.\n\n\nvisit.week\nYes\nA dot can separate a visit label.\n\n\n.study_id\nYes\nA leading dot is allowed when the next character is not a number.\n\n\n2visit\nNo\nA name cannot start with a number.\n\n\n_age\nNo\nAn underscore cannot start a syntactic name.\n\n\n.1visit\nNo\nA leading dot cannot be followed by a number.\n\n\nbaseline BP\nNo\nSpaces are not allowed in a syntactic name.\n\n\nweek-4\nNo\nA hyphen is an operator, not part of a syntactic name.\n\n\nif or function\nNo\nReserved R words cannot be used as unquoted names.\n\n\n\nR names are case-sensitive, so subject_id and Subject_id are different names. Although backticks can access names that are not syntactic, such as `baseline BP`, conventional names like baseline_bp are clearer for beginners and easier to use consistently.\nUseful clinical programming habits include:\n\nChoose names that describe the value and, where useful, its units, such as age_years or planned_dose_mg.\nUse one capitalization and separator style consistently.\nFollow dataset specifications when using standardized variable names.\nKeep original values distinct from derived values instead of overwriting them."
-  },
-  {
-    "objectID": "blogs/Variables/variables.html#inspect-assigned-values",
-    "href": "blogs/Variables/variables.html#inspect-assigned-values",
-    "title": "Variables and Assignment Operators",
-    "section": "Inspect assigned values",
-    "text": "Inspect assigned values\nYou can print a variable by entering its name, or check its class and underlying type with class() and typeof().\n\nclass(subject_id)\n\n[1] \"character\"\n\ntypeof(subject_id)\n\n[1] \"character\"\n\nclass(age_years)\n\n[1] \"numeric\"\n\ntypeof(age_years)\n\n[1] \"double\"\n\nclass(adverse_event_flag)\n\n[1] \"character\"\n\ntypeof(adverse_event_flag)\n\n[1] \"character\"\n\n\nThe results show that subject_id and adverse_event_flag are character values, while age_years is numeric. Assignment gives a value a name; it does not by itself convert that value to another type."
-  },
-  {
-    "objectID": "blogs/Variables/variables.html#assignment-is-not-comparison",
-    "href": "blogs/Variables/variables.html#assignment-is-not-comparison",
-    "title": "Variables and Assignment Operators",
-    "section": "Assignment is not comparison",
-    "text": "Assignment is not comparison\nAssignment stores a value under a name. The comparison operator == asks whether two values are equal and returns TRUE or FALSE.\n\ntreatment_arm == \"Active\"\n\n[1] TRUE\n\n\nThis expression checks the treatment-arm value; it does not assign a new treatment arm. We will use arithmetic, comparison, and logical operators more fully in the next post."
-  },
-  {
-    "objectID": "blogs/Variables/variables.html#try-it-yourself",
-    "href": "blogs/Variables/variables.html#try-it-yourself",
-    "title": "Variables and Assignment Operators",
-    "section": "Try it yourself",
-    "text": "Try it yourself\nUsing the fictional participant values above:\n\nAssign a visit label such as \"Week 8\" to visit_name.\nAssign a fictional laboratory value to lab_result_value.\nCreate week8_systolic_bp and derive its change from baseline_systolic_bp in a new variable.\nUse class() and typeof() to inspect each value.\nCheck whether treatment_arm equals \"Active\" with ==."
-  },
-  {
-    "objectID": "blogs/Variables/variables.html#summary",
-    "href": "blogs/Variables/variables.html#summary",
-    "title": "Variables and Assignment Operators",
-    "section": "Summary",
-    "text": "Summary\n\nA variable is a name assigned to a value in R.\n&lt;- is the usual assignment operator; = and -&gt; can also assign values.\nVariable names are case-sensitive, so choose clear and consistent names.\nUse new names for derived clinical values so source values remain available.\nAssignment and comparison are different: &lt;- assigns, while == tests equality."
-  },
-  {
-    "objectID": "blogs/Variables/variables.html#up-next",
-    "href": "blogs/Variables/variables.html#up-next",
-    "title": "Variables and Assignment Operators",
-    "section": "Up next",
-    "text": "Up next\nArithmetic, Comparison and Logical Operators"
-  },
-  {
     "objectID": "blogs/history/history.html",
     "href": "blogs/history/history.html",
     "title": "The History of the R Language: From S to the Pharma Industry",
@@ -523,223 +740,6 @@
     "title": "The History of the R Language: From S to the Pharma Industry",
     "section": "References",
     "text": "References\n\nR Project: What is R? https://www.r-project.org/about.html\nIhaka R., Gentleman R. (1996). R: A Language for Data Analysis and Graphics. Journal of Computational and Graphical Statistics, 5(3), 299–314.\nCRAN: https://cran.r-project.org\npharmaverse: https://pharmaverse.org\nR Consortium R Submissions Working Group: https://rconsortium.github.io/submissions-wg/"
-  },
-  {
-    "objectID": "blogs/Operators/operators.html",
-    "href": "blogs/Operators/operators.html",
-    "title": "Arithmetic, Comparison and Logical Operators in R",
-    "section": "",
-    "text": "In the previous post, we learned how to assign values to variables. The next question is: what can we do with those values? We might calculate the change in a vital-sign measurement, check whether a participant meets an age criterion, or identify records that need review. In R, we do these things with operators.\nThis tutorial uses fictional, simplified clinical trial examples. The records are for learning R, not for making eligibility or safety decisions. Later in the series, we will learn how to apply the same ideas to full datasets.\nBy the end of this post, you’ll be able to:"
-  },
-  {
-    "objectID": "blogs/Operators/operators.html#what-is-an-operator",
-    "href": "blogs/Operators/operators.html#what-is-an-operator",
-    "title": "Arithmetic, Comparison and Logical Operators in R",
-    "section": "1. What is an operator?",
-    "text": "1. What is an operator?\nAn operator is a symbol that tells R to perform an action with one or more values. For example, + adds numbers, &gt; tests whether one value is greater than another, and & tests whether two conditions are both true.\nLet’s set up some fictional measurements and identifiers. We will reuse these examples throughout the post.\n\n# Fictional participant and measurements\nUSUBJID &lt;- \"SYN-001\"\nAGE &lt;- 52\nTRT01A &lt;- \"Drug A\"\nBASE_SYSBP &lt;- 128\nWEEK4_SYSBP &lt;- 134\nAE_REVIEW &lt;- \"Y\"\n\nNames such as USUBJID are familiar in clinical programming, but the variables here are practice objects, not an SDTM or ADaM dataset. AE_REVIEW is a made-up review flag for this lesson, not a standard CDISC variable."
-  },
-  {
-    "objectID": "blogs/Operators/operators.html#arithmetic-operators-performing-calculations",
-    "href": "blogs/Operators/operators.html#arithmetic-operators-performing-calculations",
-    "title": "Arithmetic, Comparison and Logical Operators in R",
-    "section": "2. Arithmetic operators: performing calculations",
-    "text": "2. Arithmetic operators: performing calculations\nArithmetic operators work with numbers. They let us add, subtract, multiply, divide, raise values to a power, and find a remainder.\n\n\n\nOperator\nMeaning\nExample\nResult\n\n\n\n\n+\nAddition\n5 + 2\n7\n\n\n-\nSubtraction\n5 - 2\n3\n\n\n*\nMultiplication\n5 * 2\n10\n\n\n/\nDivision\n5 / 2\n2.5\n\n\n^\nPower\n5 ^ 2\n25\n\n\n%%\nRemainder (modulo)\n5 %% 2\n1\n\n\n%/%\nInteger division\n5 %/% 2\n2\n\n\n\nTry them in the Console:\n\n5 + 2\n\n[1] 7\n\n5 - 2\n\n[1] 3\n\n5 * 2\n\n[1] 10\n\n5 / 2\n\n[1] 2.5\n\n5 ^ 2\n\n[1] 25\n\n5 %% 2\n\n[1] 1\n\n5 %/% 2\n\n[1] 2\n\n\nThese operators are part of base R arithmetic.\n\nCalculate change from baseline\nA common programming task is to calculate the difference between a later measurement and the baseline value. In this simplified example:\n\nSYSBP_CHG &lt;- WEEK4_SYSBP - BASE_SYSBP\nSYSBP_CHG\n\n[1] 6\n\n\nExpected result:\n[1] 6\nThe week 4 systolic blood pressure is 6 mmHg higher than the baseline measurement in this fictional example. We created a new variable, SYSBP_CHG, so the original measurements remain unchanged.\n\n\nCalculate body mass index\nWe can combine several arithmetic operators in one expression. Here the height is recorded in centimeters, so we convert it to meters first:\n\nWEIGHT_KG &lt;- 72\nHEIGHT_CM &lt;- 168\n\nBMI &lt;- WEIGHT_KG / (HEIGHT_CM / 100)^2\nround(BMI, 2)\n\n[1] 25.51\n\n\nExpected result:\n[1] 25.51\nThis is only a calculation demonstration. Real clinical derivations must follow the study’s specifications, measurement units, and analysis rules.\n\n\n\n\n\n\nNoteWhy parentheses matter\n\n\n\nIn WEIGHT_KG / (HEIGHT_CM / 100)^2, R first converts height to meters, then squares it, and finally divides weight by the result. Without the parentheses, you could calculate something quite different."
-  },
-  {
-    "objectID": "blogs/Operators/operators.html#comparison-operators-asking-questions-about-values",
-    "href": "blogs/Operators/operators.html#comparison-operators-asking-questions-about-values",
-    "title": "Arithmetic, Comparison and Logical Operators in R",
-    "section": "3. Comparison operators: asking questions about values",
-    "text": "3. Comparison operators: asking questions about values\nA comparison operator compares two values and produces a logical result: TRUE or FALSE.\n\n\n\nOperator\nQuestion\nExample\n\n\n\n\n==\nAre the values equal?\nAGE == 52\n\n\n!=\nAre they different?\nTRT01A != \"Placebo\"\n\n\n&gt;\nIs the left value greater?\nAGE &gt; 50\n\n\n&lt;\nIs the left value smaller?\nAGE &lt; 65\n\n\n&gt;=\nIs it greater than or equal?\nAGE &gt;= 18\n\n\n&lt;=\nIs it less than or equal?\nAGE &lt;= 65\n\n\n\nRun these statements:\n\nAGE == 52\n\n[1] TRUE\n\nAGE != 52\n\n[1] FALSE\n\nAGE &gt; 50\n\n[1] TRUE\n\nAGE &lt;= 50\n\n[1] FALSE\n\nTRT01A == \"Drug A\"\n\n[1] TRUE\n\nTRT01A == \"Placebo\"\n\n[1] FALSE\n\n\nA comparison does not change the variable being compared. It only returns a result.\n\n= and == are not the same\nThis is one of the most important beginner distinctions:\n\nAGE &lt;- 52          # Assignment: stores 52 in AGE\nAGE == 52          # Comparison: asks whether AGE equals 52\n\n[1] TRUE\n\n\n&lt;- assigns a value, whereas == tests equality. A single = can also be used for assignment in some R expressions; it is not the equality test.\n\n\nCompare character values carefully\n\nTRT01A == \"Drug A\"\n\n[1] TRUE\n\nTRT01A == \"drug a\"\n\n[1] FALSE\n\n\nThe second result is FALSE because R treats uppercase and lowercase letters differently in these examples. When analyzing coded clinical categories, use the values specified in the dataset metadata rather than guessing capitalization or spelling."
-  },
-  {
-    "objectID": "blogs/Operators/operators.html#logical-operators-combining-conditions",
-    "href": "blogs/Operators/operators.html#logical-operators-combining-conditions",
-    "title": "Arithmetic, Comparison and Logical Operators in R",
-    "section": "4. Logical operators: combining conditions",
-    "text": "4. Logical operators: combining conditions\nClinical programming often involves more than one condition. For example, a practice rule might ask whether age falls within a range and a review flag is marked \"Y\".\n\n\n\n\n\n\n\n\nOperator\nMeaning\nExample\n\n\n\n\n&\nAND: both conditions must be true\n(AGE &gt;= 18) & (AGE &lt;= 65)\n\n\n|\nOR: at least one must be true\n(AGE &lt; 18) | (AGE &gt; 65)\n\n\n!\nNOT: reverses TRUE and FALSE\n!(AGE &gt;= 18)\n\n\n\n\nAND (&)\n\n(AGE &gt;= 18) & (AGE &lt;= 65)\n\n[1] TRUE\n\n\nExpected result:\n[1] TRUE\nBoth comparisons are true for the fictional value AGE &lt;- 52.\n\n\nOR (|)\n\n(AGE &lt; 18) | (AGE &gt; 65)\n\n[1] FALSE\n\n\nExpected result:\n[1] FALSE\nNeither comparison is true.\n\n\nNOT (!)\n\n!(TRT01A == \"Placebo\")\n\n[1] TRUE\n\n\nExpected result:\n[1] TRUE\nTRT01A is \"Drug A\", so it is not equal to \"Placebo\".\n\n\nCombine conditions for a simple review check\nThe example below is a made-up review rule, not a protocol-specified inclusion/exclusion criterion:\n\nNEEDS_REVIEW &lt;- (AGE &gt;= 50) & (AE_REVIEW == \"Y\")\nNEEDS_REVIEW\n\n[1] TRUE\n\n\nExpected result:\n[1] TRUE\nNotice that AE_REVIEW contains \"Y\", a character value, not the logical value TRUE. We explicitly compare it with \"Y\" to obtain a logical condition.\n\n\n\n\n\n\nImportantClinical flags are not automatically R logical values\n\n\n\nA variable containing \"Y\" or \"N\" is usually a character variable in R. Use expressions such as AE_REVIEW == \"Y\" when forming a condition. Do not silently replace a study’s controlled terminology or flag conventions with TRUE/FALSE."
-  },
-  {
-    "objectID": "blogs/Operators/operators.html#versus-and-versus",
-    "href": "blogs/Operators/operators.html#versus-and-versus",
-    "title": "Arithmetic, Comparison and Logical Operators in R",
-    "section": "5. & versus &&, and | versus ||",
-    "text": "5. & versus &&, and | versus ||\nR has two versions of AND and OR. They are used in different situations:\n\n& and | compare values element by element, which is useful when checking several records.\n&& and || evaluate a single overall condition, short-circuiting when the outcome is already known. They are commonly used in if statements.\n\nFor example, suppose we have three fictional ages:\n\nAGES &lt;- c(17, 52, 70)\n\nAGES &gt;= 18 & AGES &lt;= 65\n\n[1] FALSE  TRUE FALSE\n\n\nExpected output:\n[1] FALSE  TRUE FALSE\nEach age receives its own result. This behavior becomes especially useful when we learn about vectors and data frames.\nFor one participant, && can also be appropriate:\n\n(AGE &gt;= 18) && (AGE &lt;= 65)\n\n[1] TRUE\n\n\nExpected output:\n[1] TRUE\n\n\n\n\n\n\nWarning\n\n\n\nDo not use && or || expecting one result per row of a dataset. They require single-length logical conditions in modern R. Use & and | for element-wise comparisons."
-  },
-  {
-    "objectID": "blogs/Operators/operators.html#operator-precedence-which-part-runs-first",
-    "href": "blogs/Operators/operators.html#operator-precedence-which-part-runs-first",
-    "title": "Arithmetic, Comparison and Logical Operators in R",
-    "section": "6. Operator precedence: which part runs first?",
-    "text": "6. Operator precedence: which part runs first?\nWhen an expression contains several operators, R follows rules about evaluation order. Arithmetic operators such as ^, *, and / are applied before + and -. Logical AND has higher precedence than logical OR.\nFor example:\n\n2 + 3 * 4\n\n[1] 14\n\n(2 + 3) * 4\n\n[1] 20\n\n\nExpected results are 14 and 20, respectively.\nFor clinical checks, use parentheses even when you know the precedence rules:\n\nIS_ADULT &lt;- AGE &gt;= 18\nIS_ACTIVE &lt;- TRT01A == \"Drug A\"\n\n(IS_ADULT & IS_ACTIVE) | (AE_REVIEW == \"Y\")\n\n[1] TRUE\n\n\nThe parentheses make your intent clearer to people reviewing the program. See the R language syntax reference for the complete precedence rules."
-  },
-  {
-    "objectID": "blogs/Operators/operators.html#what-happens-with-missing-values-na",
-    "href": "blogs/Operators/operators.html#what-happens-with-missing-values-na",
-    "title": "Arithmetic, Comparison and Logical Operators in R",
-    "section": "7. What happens with missing values (NA)?",
-    "text": "7. What happens with missing values (NA)?\nClinical data may contain measurements that were not collected or are unavailable. In R, a missing value is represented by NA.\nTry comparing a missing result:\n\nLBSTRESN &lt;- NA_real_\nLBSTRESN &gt; 10\n\n[1] NA\n\n\nExpected output:\n[1] NA\nR cannot determine whether a missing value is greater than 10. Also, NA == NA returns NA, not TRUE. To test for missingness, use is.na():\n\nis.na(LBSTRESN)\n\n[1] TRUE\n\n!is.na(LBSTRESN)\n\n[1] FALSE\n\n\nExpected results are TRUE and FALSE.\n\nWhat if one logical condition is missing?\n\nNA & FALSE\n\n[1] FALSE\n\nNA & TRUE\n\n[1] NA\n\nNA | TRUE\n\n[1] TRUE\n\nNA | FALSE\n\n[1] NA\n\n\nExpected results, in order:\n[1] FALSE\n[1] NA\n[1] TRUE\n[1] NA\nWhy? With FALSE AND anything, the combined result is already false. Similarly, TRUE OR anything is already true. In the other two cases, the missing value could change the answer.\n\n\n\n\n\n\nTipA beginner-friendly missing-value check\n\n\n\nBefore making a numeric comparison, ask whether a result is available:\n\nRESULT_AVAILABLE &lt;- !is.na(LBSTRESN)\nRESULT_AVAILABLE\n\n[1] FALSE\n\n\nFor study programming, the handling of missing results must follow the analysis specifications. Do not automatically replace missing clinical values with zero."
-  },
-  {
-    "objectID": "blogs/Operators/operators.html#common-beginner-mistakes",
-    "href": "blogs/Operators/operators.html#common-beginner-mistakes",
-    "title": "Arithmetic, Comparison and Logical Operators in R",
-    "section": "8. Common beginner mistakes",
-    "text": "8. Common beginner mistakes\n\n\n\n\n\n\n\nMistake\nBetter approach\n\n\n\n\nUsing = when you mean equality\nUse == to test equality.\n\n\nForgetting parentheses in a combined condition\nWrite (AGE &gt;= 18) & (AGE &lt;= 65).\n\n\nTreating \"Y\" like logical TRUE\nTest AE_REVIEW == \"Y\".\n\n\nUsing && to check several records\nUse & for element-wise checks.\n\n\nComparing a missing value with == NA\nUse is.na(value).\n\n\nAssuming recorded values are always valid numbers\nInspect data types and missingness before calculations."
-  },
-  {
-    "objectID": "blogs/Operators/operators.html#clinical-programming-note",
-    "href": "blogs/Operators/operators.html#clinical-programming-note",
-    "title": "Arithmetic, Comparison and Logical Operators in R",
-    "section": "9. Clinical programming note",
-    "text": "9. Clinical programming note\nArithmetic, comparison and logical operators are building blocks for derivations and data checks. Clinical datasets have formal metadata, controlled terminology, and study-specific programming rules; the beginner examples above are not a replacement for those specifications.\nFor example:\n\nThe change-from-baseline calculation above illustrates subtraction, but a real analysis requires a defined baseline selection rule and visit mapping.\nComparing AGE with an example threshold illustrates logical conditions, but actual eligibility criteria come from the study protocol and must be implemented precisely.\nCharacter flags such as \"Y\" or \"N\" should be interpreted according to the variable’s metadata and applicable standards.\n\nWe will study SDTM and ADaM structures in detail later. For now, focus on understanding what each R expression does and returns."
-  },
-  {
-    "objectID": "blogs/Operators/operators.html#try-it-yourself",
-    "href": "blogs/Operators/operators.html#try-it-yourself",
-    "title": "Arithmetic, Comparison and Logical Operators in R",
-    "section": "10. Try it yourself",
-    "text": "10. Try it yourself\nOpen a clean R script and run this fictional practice dataset:\n\n# Three fictional participants\nUSUBJID &lt;- c(\"SYN-001\", \"SYN-002\", \"SYN-003\")\nAGE &lt;- c(52, 17, 70)\nBASE_SYSBP &lt;- c(128, 120, 142)\nWEEK4_SYSBP &lt;- c(134, 118, NA)\nAE_REVIEW &lt;- c(\"Y\", \"N\", \"Y\")\n\nPart A: Arithmetic\n\nCalculate WEEK4_SYSBP - BASE_SYSBP and save it as SYSBP_CHG.\nPrint SYSBP_CHG. What do you observe for the third participant?\n\nPart B: Comparisons\n\nCheck which ages satisfy AGE &gt;= 18.\nCheck which records have AE_REVIEW == \"Y\".\n\nPart C: Combining conditions\n\nFind participants whose age is at least 18 and whose review flag is \"Y\".\nCheck which week 4 blood-pressure results are missing with is.na().\n\nPart D: Think before running\nPredict the result of:\n\n(AGE &gt;= 18) & (AE_REVIEW == \"Y\")\n\n[1]  TRUE FALSE  TRUE\n\n\nThen run it and compare with your prediction.\n\n\n\n\n\n\nNoteCheck your work\n\n\n\n\n\n\nSYSBP_CHG &lt;- WEEK4_SYSBP - BASE_SYSBP\nSYSBP_CHG\n\n[1]  6 -2 NA\n\nAGE &gt;= 18\n\n[1]  TRUE FALSE  TRUE\n\nAE_REVIEW == \"Y\"\n\n[1]  TRUE FALSE  TRUE\n\n(AGE &gt;= 18) & (AE_REVIEW == \"Y\")\n\n[1]  TRUE FALSE  TRUE\n\nis.na(WEEK4_SYSBP)\n\n[1] FALSE FALSE  TRUE\n\n\nThe change values are 6, -2, and NA. The combined review condition returns TRUE, FALSE, and TRUE. The missing value is retained rather than silently replaced."
-  },
-  {
-    "objectID": "blogs/Operators/operators.html#summary",
-    "href": "blogs/Operators/operators.html#summary",
-    "title": "Arithmetic, Comparison and Logical Operators in R",
-    "section": "Summary",
-    "text": "Summary\n\nArithmetic operators (+, -, *, /, ^, %%, %/%) calculate numeric results.\nComparison operators (==, !=, &lt;, &gt;, &lt;=, &gt;=) return TRUE or FALSE when values are known.\nLogical operators (&, |, !) combine or reverse conditions.\nUse & and | for element-wise checks; && and || are intended for single conditions.\nParentheses improve readability and help avoid mistakes.\nMissing values can produce NA in results. Use is.na() to check for missingness.\nIn clinical work, follow the protocol, dataset specifications, and controlled terminology for real derivations and checks."
-  },
-  {
-    "objectID": "blogs/Operators/operators.html#next-steps",
-    "href": "blogs/Operators/operators.html#next-steps",
-    "title": "Arithmetic, Comparison and Logical Operators in R",
-    "section": "Next steps",
-    "text": "Next steps\nYou have already used c() to work with several fictional participants at once. In the next post, Vectors in R, we will explore what those collections of values are, how to create and inspect them, and how R applies operations across them."
-  },
-  {
-    "objectID": "blogs/Operators/operators.html#references",
-    "href": "blogs/Operators/operators.html#references",
-    "title": "Arithmetic, Comparison and Logical Operators in R",
-    "section": "References",
-    "text": "References\n\nR Core Team. Arithmetic Operators, base R documentation.\nR Core Team. Relational Operators, base R documentation.\nR Core Team. Logical Operators, base R documentation.\nR Core Team. Missing Values, base R documentation.\nR Core Team. R Syntax and Operator Precedence.\nCDISC. Study Data Tabulation Model (SDTM).\nCDISC. Controlled Terminology."
-  },
-  {
-    "objectID": "blogs/Vectors/vectors.html",
-    "href": "blogs/Vectors/vectors.html",
-    "title": "Understanding Vectors in R Using Clinical Trial Examples",
-    "section": "",
-    "text": "In our previous post, we learned how to calculate values and combine conditions with R operators. Now, instead of working with just one participant, we will work with several values at once.\nImagine that a small clinical study collected baseline and follow-up systolic blood pressure measurements for three participants. We need to record their identifiers, calculate changes from baseline, and identify missing results. Vectors make these programming operations possible.\nAll identifiers and measurements in this article are fictional training data, not actual patient records or study analysis rules.\nBy the end of this blog, you’ll be able to:"
-  },
-  {
-    "objectID": "blogs/Vectors/vectors.html#what-is-a-vector",
-    "href": "blogs/Vectors/vectors.html#what-is-a-vector",
-    "title": "Understanding Vectors in R Using Clinical Trial Examples",
-    "section": "1. What is a vector?",
-    "text": "1. What is a vector?\nA vector is a fundamental R data structure. An atomic vector contains an ordered collection of values with one underlying type.\nInstead of storing just one age:\n\nAGE &lt;- 45\nAGE\n\n[1] 45\n\n\nstore several ages:\n\nAGE &lt;- c(45, 62, 38)\nAGE\n\n[1] 45 62 38\n\n\nExpected output:\n[1] 45 62 38\nThe c() function stands for combine. The [1] prefix indicates the index of the first displayed element, not the number of elements.\n\n\n\n\n\n\nNoteAtomic vectors and lists\n\n\n\nR also has lists, which can hold objects of different types. Here, vector means an atomic vector. We will cover lists in a subsequent article."
-  },
-  {
-    "objectID": "blogs/Vectors/vectors.html#creating-vectors-using-c",
-    "href": "blogs/Vectors/vectors.html#creating-vectors-using-c",
-    "title": "Understanding Vectors in R Using Clinical Trial Examples",
-    "section": "2. Creating vectors using c()",
-    "text": "2. Creating vectors using c()\nCreate fictional clinical trial values:\n\nUSUBJID &lt;- c(\"SYN-001\", \"SYN-002\", \"SYN-003\")\nAGE &lt;- c(45, 62, 38)\nBASE_SYSBP &lt;- c(120, 135, 128)\nWEEK4_SYSBP &lt;- c(125, 130, 132)\nREVIEW_FLAG &lt;- c(\"N\", \"Y\", \"N\")\n\nUSUBJID\n\n[1] \"SYN-001\" \"SYN-002\" \"SYN-003\"\n\nBASE_SYSBP\n\n[1] 120 135 128\n\n\nEach position corresponds to the same participant because we deliberately created aligned vectors.\n\n\n\nPosition\nUSUBJID\nAGE\nBASE_SYSBP\nWEEK4_SYSBP\n\n\n\n\n1\nSYN-001\n45\n120\n125\n\n\n2\nSYN-002\n62\n135\n130\n\n\n3\nSYN-003\n38\n128\n132\n\n\n\n\n\n\n\n\n\nImportantPosition is not a subject identifier\n\n\n\nMatching rows by position is useful for this lesson, but real clinical datasets must use explicit participant identifiers and validated record keys when combining records.\n\n\nThe simple illustration used for this article shows the same idea: identifiers, ages, and changes are separate vectors. It is also used as the article’s cover image rather than repeated here."
-  },
-  {
-    "objectID": "blogs/Vectors/vectors.html#common-vector-types",
-    "href": "blogs/Vectors/vectors.html#common-vector-types",
-    "title": "Understanding Vectors in R Using Clinical Trial Examples",
-    "section": "3. Common vector types",
-    "text": "3. Common vector types\n\n\n\nType\nExample\nClinical context\n\n\n\n\nCharacter\nc(\"SYN-001\", \"SYN-002\")\nParticipant identifiers\n\n\nDouble (numeric)\nc(45, 62, 38)\nAges and measurements\n\n\nInteger\nc(1L, 2L, 3L)\nCounts or visit numbers\n\n\nLogical\nc(TRUE, FALSE, TRUE)\nResults of conditions\n\n\n\nRun:\n\nVISITNUM &lt;- c(1L, 2L, 3L)\nIS_ADULT &lt;- AGE &gt;= 18\n\ntypeof(USUBJID)\n\n[1] \"character\"\n\ntypeof(AGE)\n\n[1] \"double\"\n\ntypeof(VISITNUM)\n\n[1] \"integer\"\n\ntypeof(IS_ADULT)\n\n[1] \"logical\"\n\n\nExpected types: \"character\", \"double\", \"integer\", and \"logical\".\n\nWhat happens if you mix types?\nR converts elements of an atomic vector to a common type:\n\nmixed_values &lt;- c(45, \"SYN-001\")\nmixed_values\n\n[1] \"45\"      \"SYN-001\"\n\ntypeof(mixed_values)\n\n[1] \"character\"\n\n\nExpected output:\n[1] \"45\"      \"SYN-001\"\n[1] \"character\"\nThe number 45 became text. Keep identifiers and numeric measurements in their appropriately typed columns when working with real datasets."
-  },
-  {
-    "objectID": "blogs/Vectors/vectors.html#inspecting-vectors",
-    "href": "blogs/Vectors/vectors.html#inspecting-vectors",
-    "title": "Understanding Vectors in R Using Clinical Trial Examples",
-    "section": "4. Inspecting vectors",
-    "text": "4. Inspecting vectors\n\nlength(AGE)     # Number of elements\n\n[1] 3\n\nclass(AGE)      # R class\n\n[1] \"numeric\"\n\ntypeof(AGE)     # Underlying storage type\n\n[1] \"double\"\n\nstr(AGE)        # Compact structure\n\n num [1:3] 45 62 38\n\n\nlength(AGE) returns 3, class(AGE) returns \"numeric\", and typeof(AGE) returns \"double\".\nTo generate a numeric sequence:\n\n1:4\n\n[1] 1 2 3 4\n\nseq(from = 0, to = 12, by = 4)\n\n[1]  0  4  8 12\n\n\nThese are sequences, not clinical visit definitions; study visit meanings come from study metadata."
-  },
-  {
-    "objectID": "blogs/Vectors/vectors.html#selecting-vector-elements",
-    "href": "blogs/Vectors/vectors.html#selecting-vector-elements",
-    "title": "Understanding Vectors in R Using Clinical Trial Examples",
-    "section": "5. Selecting vector elements",
-    "text": "5. Selecting vector elements\nR indexing starts at 1:\n\nUSUBJID[1]\n\n[1] \"SYN-001\"\n\nAGE[2]\n\n[1] 62\n\nAGE[c(1, 3)]\n\n[1] 45 38\n\n\nExpected results:\n[1] \"SYN-001\"\n[1] 62\n[1] 45 38\nYou can select ranges or omit positions:\n\nAGE[1:2]\n\n[1] 45 62\n\nAGE[-2]\n\n[1] 45 38\n\n\n\nSelecting with a logical condition\n\nAGE &gt;= 50\n\n[1] FALSE  TRUE FALSE\n\nUSUBJID[AGE &gt;= 50]\n\n[1] \"SYN-002\"\n\n\nExpected results:\n[1] FALSE  TRUE FALSE\n[1] \"SYN-002\"\nThe logical vector tells R which positions to retain. This selection assumes the vectors are deliberately aligned."
-  },
-  {
-    "objectID": "blogs/Vectors/vectors.html#modifying-and-extending-a-vector",
-    "href": "blogs/Vectors/vectors.html#modifying-and-extending-a-vector",
-    "title": "Understanding Vectors in R Using Clinical Trial Examples",
-    "section": "6. Modifying and extending a vector",
-    "text": "6. Modifying and extending a vector\nReplace the second review flag:\n\nREVIEW_FLAG[2] &lt;- \"N\"\nREVIEW_FLAG\n\n[1] \"N\" \"N\" \"N\"\n\n\nExpected output:\n[1] \"N\" \"N\" \"N\"\nExtend the example IDs without altering the original vector:\n\nUSUBJID_EXTENDED &lt;- c(USUBJID, \"SYN-004\")\nUSUBJID_EXTENDED\n\n[1] \"SYN-001\" \"SYN-002\" \"SYN-003\" \"SYN-004\"\n\n\n\n\n\n\n\n\nWarningProtect actual clinical records\n\n\n\nThese are syntax exercises. Preserve source values and auditability in real clinical programming. Adding one ID to a vector does not create a complete participant record in other variables."
-  },
-  {
-    "objectID": "blogs/Vectors/vectors.html#vector-arithmetic-calculate-changes-at-once",
-    "href": "blogs/Vectors/vectors.html#vector-arithmetic-calculate-changes-at-once",
-    "title": "Understanding Vectors in R Using Clinical Trial Examples",
-    "section": "7. Vector arithmetic: calculate changes at once",
-    "text": "7. Vector arithmetic: calculate changes at once\nR performs arithmetic element by element for aligned vectors:\n\nCHG &lt;- WEEK4_SYSBP - BASE_SYSBP\nCHG\n\n[1]  5 -5  4\n\n\nExpected output:\n[1]  5 -5  4\nA single numeric value also works with every element:\n\nAGE - 18\n\n[1] 27 44 20\n\n\nExpected output:\n[1] 27 44 20\nUseful summaries:\n\nmean(CHG)\n\n[1] 1.333333\n\nmin(CHG)\n\n[1] -5\n\nmax(CHG)\n\n[1] 5\n\nsum(CHG)\n\n[1] 4\n\n\n\n\n\n\n\n\nNoteClinical programming note: change from baseline\n\n\n\nHere, CHG means only week 4 - baseline. In an actual ADaM program, baseline selection, analysis windows, units, and missing-data rules must follow the study’s analysis specifications."
-  },
-  {
-    "objectID": "blogs/Vectors/vectors.html#understanding-vector-recycling",
-    "href": "blogs/Vectors/vectors.html#understanding-vector-recycling",
-    "title": "Understanding Vectors in R Using Clinical Trial Examples",
-    "section": "8. Understanding vector recycling",
-    "text": "8. Understanding vector recycling\nA scalar can be repeated during vector arithmetic:\n\nc(10, 20, 30) + 5\n\n[1] 15 25 35\n\n\nExpected output:\n[1] 15 25 35\nR can also recycle a shorter vector:\n\nc(10, 20, 30, 40) + c(1, 2)\n\n[1] 11 22 31 42\n\n\nExpected output:\n[1] 11 22 31 42\nIf the longer length is not a multiple of the shorter nonzero length, R can issue a warning. For example, run this in the R Console:\nc(10, 20, 30) + c(1, 2)\n\n\n\n\n\n\nWarningAvoid accidental recycling\n\n\n\nUnexpected vector lengths can signal misaligned clinical data. The fact that an operation returns numbers does not mean the records were paired correctly.\n\n\nCheck lengths explicitly:\n\nstopifnot(length(BASE_SYSBP) == length(WEEK4_SYSBP))\n\nThis checks vector lengths, not participant identities."
-  },
-  {
-    "objectID": "blogs/Vectors/vectors.html#missing-values-inside-vectors",
-    "href": "blogs/Vectors/vectors.html#missing-values-inside-vectors",
-    "title": "Understanding Vectors in R Using Clinical Trial Examples",
-    "section": "9. Missing values inside vectors",
-    "text": "9. Missing values inside vectors\nR represents unavailable measurements with NA, not 0 or the character string \"NA\".\n\nLAB_VALUE &lt;- c(8.5, NA_real_, 9.1)\nLAB_VALUE\n\n[1] 8.5  NA 9.1\n\nis.na(LAB_VALUE)\n\n[1] FALSE  TRUE FALSE\n\n\nExpected missingness indicator:\n[1] FALSE TRUE FALSE\n\nmean(LAB_VALUE)\n\n[1] NA\n\nmean(LAB_VALUE, na.rm = TRUE)\n\n[1] 8.8\n\n\nThe first calculation returns NA. The second returns 8.8, the average of only the available values. Use na.rm = TRUE only where this calculation is appropriate, not as an automatic clinical missing-data strategy."
-  },
-  {
-    "objectID": "blogs/Vectors/vectors.html#useful-vector-functions",
-    "href": "blogs/Vectors/vectors.html#useful-vector-functions",
-    "title": "Understanding Vectors in R Using Clinical Trial Examples",
-    "section": "10. Useful vector functions",
-    "text": "10. Useful vector functions\n\n\n\nFunction\nPurpose\nExample\n\n\n\n\nlength()\nCount elements\nlength(AGE)\n\n\nhead()\nShow first values\nhead(USUBJID)\n\n\ntail()\nShow last values\ntail(AGE)\n\n\nunique()\nFind distinct values\nunique(REVIEW_FLAG)\n\n\nsort()\nSort values\nsort(AGE)\n\n\nsum()\nAdd values\nsum(CHG)\n\n\nmean()\nCalculate a mean\nmean(AGE)\n\n\nis.na()\nFind missing values\nis.na(LAB_VALUE)\n\n\n\nTry:\n\nsort(AGE)\n\n[1] 38 45 62\n\nunique(c(\"Placebo\", \"Drug A\", \"Placebo\"))\n\n[1] \"Placebo\" \"Drug A\" \n\nlength(USUBJID)\n\n[1] 3\n\n\nImportant: Sorting one vector independently destroys its positional correspondence with other unsorted vectors. Sort complete data rows together, using verified keys."
-  },
-  {
-    "objectID": "blogs/Vectors/vectors.html#clinical-programming-note",
-    "href": "blogs/Vectors/vectors.html#clinical-programming-note",
-    "title": "Understanding Vectors in R Using Clinical Trial Examples",
-    "section": "11. Clinical programming note",
-    "text": "11. Clinical programming note\nVectors help explain columns in clinical data frames: participant IDs are often character, ages numeric, and the results of comparisons logical.\nAlways remember:\n\nIdentifiers are labels, not numeric quantities.\nCharacter flags \"Y\" and \"N\" are not automatically logical values.\nPosition is not a record key.\nCheck lengths and missingness before calculations.\nReal SDTM and ADaM work follows specifications and controlled terminology."
-  },
-  {
-    "objectID": "blogs/Vectors/vectors.html#try-it-yourself",
-    "href": "blogs/Vectors/vectors.html#try-it-yourself",
-    "title": "Understanding Vectors in R Using Clinical Trial Examples",
-    "section": "12. Try it yourself",
-    "text": "12. Try it yourself\nStart a fresh R script with these fictional values:\n\nUSUBJID_P &lt;- c(\"SYN-101\", \"SYN-102\", \"SYN-103\", \"SYN-104\")\nAGE_P &lt;- c(34, 58, 46, 71)\nBASE_P &lt;- c(122, 136, 119, 141)\nWEEK4_P &lt;- c(125, 132, NA_real_, 138)\nARM_P &lt;- c(\"Placebo\", \"Drug A\", \"Placebo\", \"Drug A\")\n\nCreate and inspect\n\nUse length() to count the participants.\nUse typeof() to inspect USUBJID_P and AGE_P.\nPrint the first and last participant IDs using square brackets.\n\nSelect\n\nDisplay IDs with age at least 50.\nShow treatment arms when age is below 50.\n\nCalculate\n\nCreate CHG_P as week 4 minus baseline.\nIdentify which results are missing.\nCalculate the mean available change with na.rm = TRUE.\n\n\n\n\n\n\n\nNoteCheck your work\n\n\n\n\n\n\nlength(USUBJID_P)\n\n[1] 4\n\ntypeof(USUBJID_P)\n\n[1] \"character\"\n\ntypeof(AGE_P)\n\n[1] \"double\"\n\nUSUBJID_P[c(1, 4)]\n\n[1] \"SYN-101\" \"SYN-104\"\n\nUSUBJID_P[AGE_P &gt;= 50]\n\n[1] \"SYN-102\" \"SYN-104\"\n\nARM_P[AGE_P &lt; 50]\n\n[1] \"Placebo\" \"Placebo\"\n\nCHG_P &lt;- WEEK4_P - BASE_P\nCHG_P\n\n[1]  3 -4 NA -3\n\nis.na(CHG_P)\n\n[1] FALSE FALSE  TRUE FALSE\n\nmean(CHG_P, na.rm = TRUE)\n\n[1] -1.333333\n\n\nExpected changes: 3, -4, NA, and -3. The mean of the three observed values is approximately -1.33."
-  },
-  {
-    "objectID": "blogs/Vectors/vectors.html#summary",
-    "href": "blogs/Vectors/vectors.html#summary",
-    "title": "Understanding Vectors in R Using Clinical Trial Examples",
-    "section": "Summary",
-    "text": "Summary\n\nAtomic vectors contain ordered values of one underlying type.\nCreate vectors with c(); inspect using length(), class(), typeof(), and str().\nSelect and modify elements with 1-based indexing.\nLogical indexing selects values that satisfy conditions.\nVector arithmetic operates element by element.\nBeware of unintentional recycling and record misalignment.\nUse is.na() to inspect missingness.\nIn clinical work, identify records by keys instead of position alone."
-  },
-  {
-    "objectID": "blogs/Vectors/vectors.html#next-steps",
-    "href": "blogs/Vectors/vectors.html#next-steps",
-    "title": "Understanding Vectors in R Using Clinical Trial Examples",
-    "section": "Next steps",
-    "text": "Next steps\nNext, we’ll cover Missing Values (NA) in R, including finding, describing, and handling missing clinical measurements appropriately."
-  },
-  {
-    "objectID": "blogs/Vectors/vectors.html#references",
-    "href": "blogs/Vectors/vectors.html#references",
-    "title": "Understanding Vectors in R Using Clinical Trial Examples",
-    "section": "References",
-    "text": "References\n\nR Core Team. An Introduction to R: Simple Manipulations, Numbers and Vectors.\nR Core Team. Combine Values into a Vector or List (c()).\nR Core Team. Vectors: Creation and Coercion.\nR Core Team. Length of an Object.\nR Core Team. Missing Values (NA).\nR Core Team. The R Language Definition: Vectors, Indexing and Recycling."
-  },
-  {
-    "objectID": "blogs/index.html",
-    "href": "blogs/index.html",
-    "title": "R Blogging",
-    "section": "",
-    "text": "Understanding Vectors in R Using Clinical Trial Examples\n\n\n\nR\n\nR Basics\n\nClinical Trials\n\n\n\n\nLearn how to create, inspect, select, modify, and calculate with R vectors using fictional clinical trial measurements and participant identifiers.\n\n\n\n\n\n\nDec 20, 2026\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nArithmetic, Comparison and Logical Operators in R\n\n\n\nR\n\nR Basics\n\nClinical Trials\n\n\n\n\nLearn R arithmetic, comparison, and logical operators step by step through fictional clinical trial examples, console exercises, and practical checks.\n\n\n\n\n\n\nDec 19, 2026\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nVariables and Assignment Operators\n\n\n\nR\n\nR Basics\n\nClinical Trials\n\n\n\n\nLearn how to create and assign R variables with synthetic clinical trial examples, from participant identifiers to derived vital-sign values.\n\n\n\n\n\n\nDec 13, 2026\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nUnderstanding Data Types in R Using Clinical Trial Data\n\n\n\nR\n\nData Types\n\nClinical Trials\n\n\n\n\n\n\n\n\n\n\n\nDec 12, 2026\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nGetting Started with RStudio\n\n\n\nR Basics\n\nSoftware\n\nSetup\n\n\n\n\nA beginner’s tour of RStudio: the four panes, projects, writing and running scripts, the most useful tabs, settings worth changing on day one, and the keyboard shortcuts that save the most time.\n\n\n\n\n\n\nDec 6, 2026\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nGetting Started with RGui: R’s Built-in Console\n\n\n\nR Basics\n\nSoftware\n\n\n\n\nA complete beginner’s tour of RGui, the window that comes with R on Windows: opening it, running code, writing scripts, every menu and toolbar button, packages, data, plots, help and shortcuts.\n\n\n\n\n\n\nOct 20, 2024\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nHow to Install R and RStudio on Windows and Mac\n\n\n\nSetup\n\nR Basics\n\n\n\n\nA step-by-step guide to installing R and RStudio on Windows and macOS, checking the installation works, and the extra tools some packages need.\n\n\n\n\n\n\nSep 29, 2024\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nThe History of the R Language: From S to the Pharma Industry\n\n\n\nHistory\n\nR Basics\n\nPharma\n\n\n\n\nHow R grew from a university teaching project into one of the main languages for statistics and data science, and why the pharma industry is now adopting it.\n\n\n\n\n\n\nSep 18, 2024\n\n\nArun Kumar Mahesh\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "about.html",
