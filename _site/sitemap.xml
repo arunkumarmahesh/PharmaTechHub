@@ -2,46 +2,50 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://&lt;scrubbed-url-domain&gt;/index.html</loc>
-    <lastmod>2026-12-20T07:53:26.478Z</lastmod>
+    <lastmod>2026-12-25T08:48:10.617Z</lastmod>
   </url>
   <url>
     <loc>https://&lt;scrubbed-url-domain&gt;/blogs/index.html</loc>
-    <lastmod>2026-12-20T07:53:26.476Z</lastmod>
+    <lastmod>2026-12-25T08:48:10.614Z</lastmod>
   </url>
   <url>
     <loc>https://&lt;scrubbed-url-domain&gt;/blogs/Variables/variables.html</loc>
-    <lastmod>2026-12-20T07:53:26.476Z</lastmod>
+    <lastmod>2026-12-25T08:48:10.614Z</lastmod>
   </url>
   <url>
     <loc>https://&lt;scrubbed-url-domain&gt;/blogs/DataTypes/understanding-data-types-in-r-clinical-trials.html</loc>
-    <lastmod>2026-12-20T07:53:26.470Z</lastmod>
+    <lastmod>2026-12-25T08:48:10.607Z</lastmod>
   </url>
   <url>
-    <loc>https://&lt;scrubbed-url-domain&gt;/blogs/RStudio/rstudio.html</loc>
-    <lastmod>2026-12-20T07:53:26.472Z</lastmod>
-  </url>
-  <url>
-    <loc>https://&lt;scrubbed-url-domain&gt;/blogs/Vectors/vectors.html</loc>
-    <lastmod>2026-12-20T07:53:26.476Z</lastmod>
+    <loc>https://&lt;scrubbed-url-domain&gt;/blogs/MissingValues/missing-values.html</loc>
+    <lastmod>2026-12-25T08:48:10.608Z</lastmod>
   </url>
   <url>
     <loc>https://&lt;scrubbed-url-domain&gt;/blogs/Operators/operators.html</loc>
-    <lastmod>2026-12-20T07:53:26.471Z</lastmod>
+    <lastmod>2026-12-25T08:48:10.609Z</lastmod>
+  </url>
+  <url>
+    <loc>https://&lt;scrubbed-url-domain&gt;/blogs/Vectors/vectors.html</loc>
+    <lastmod>2026-12-25T08:48:10.614Z</lastmod>
+  </url>
+  <url>
+    <loc>https://&lt;scrubbed-url-domain&gt;/blogs/RStudio/rstudio.html</loc>
+    <lastmod>2026-12-25T08:48:10.610Z</lastmod>
   </url>
   <url>
     <loc>https://&lt;scrubbed-url-domain&gt;/blogs/Install/install.html</loc>
-    <lastmod>2026-12-20T07:53:26.471Z</lastmod>
+    <lastmod>2026-12-25T08:48:10.608Z</lastmod>
   </url>
   <url>
     <loc>https://&lt;scrubbed-url-domain&gt;/blogs/R_program/R.html</loc>
-    <lastmod>2026-12-20T07:53:26.475Z</lastmod>
+    <lastmod>2026-12-25T08:48:10.613Z</lastmod>
   </url>
   <url>
     <loc>https://&lt;scrubbed-url-domain&gt;/blogs/history/history.html</loc>
-    <lastmod>2026-12-20T07:53:26.476Z</lastmod>
+    <lastmod>2026-12-25T08:48:10.614Z</lastmod>
   </url>
   <url>
     <loc>https://&lt;scrubbed-url-domain&gt;/about.html</loc>
-    <lastmod>2026-12-20T07:53:26.470Z</lastmod>
+    <lastmod>2026-12-25T08:48:10.607Z</lastmod>
   </url>
 </urlset>

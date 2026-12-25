@@ -11,7 +11,7 @@
     "href": "blogs/index.html",
     "title": "R Blogging",
     "section": "",
-    "text": "Understanding Vectors in R Using Clinical Trial Examples\n\n\n\nR\n\nR Basics\n\nClinical Trials\n\n\n\n\nLearn how to create, inspect, select, modify, and calculate with R vectors using fictional clinical trial measurements and participant identifiers.\n\n\n\n\n\n\nDec 20, 2026\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nArithmetic, Comparison and Logical Operators in R\n\n\n\nR\n\nR Basics\n\nClinical Trials\n\n\n\n\nLearn R arithmetic, comparison, and logical operators step by step through fictional clinical trial examples, console exercises, and practical checks.\n\n\n\n\n\n\nDec 19, 2026\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nVariables and Assignment Operators\n\n\n\nR\n\nR Basics\n\nClinical Trials\n\n\n\n\nLearn how to create and assign R variables with synthetic clinical trial examples, from participant identifiers to derived vital-sign values.\n\n\n\n\n\n\nDec 13, 2026\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nUnderstanding Data Types in R Using Clinical Trial Data\n\n\n\nR\n\nData Types\n\nClinical Trials\n\n\n\n\n\n\n\n\n\n\n\nDec 12, 2026\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nGetting Started with RStudio\n\n\n\nR Basics\n\nSoftware\n\nSetup\n\n\n\n\nA beginner’s tour of RStudio: the four panes, projects, writing and running scripts, the most useful tabs, settings worth changing on day one, and the keyboard shortcuts that save the most time.\n\n\n\n\n\n\nDec 6, 2026\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nGetting Started with RGui: R’s Built-in Console\n\n\n\nR Basics\n\nSoftware\n\n\n\n\nA complete beginner’s tour of RGui, the window that comes with R on Windows: opening it, running code, writing scripts, every menu and toolbar button, packages, data, plots, help and shortcuts.\n\n\n\n\n\n\nOct 20, 2024\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nHow to Install R and RStudio on Windows and Mac\n\n\n\nSetup\n\nR Basics\n\n\n\n\nA step-by-step guide to installing R and RStudio on Windows and macOS, checking the installation works, and the extra tools some packages need.\n\n\n\n\n\n\nSep 29, 2024\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nThe History of the R Language: From S to the Pharma Industry\n\n\n\nHistory\n\nR Basics\n\nPharma\n\n\n\n\nHow R grew from a university teaching project into one of the main languages for statistics and data science, and why the pharma industry is now adopting it.\n\n\n\n\n\n\nSep 18, 2024\n\n\nArun Kumar Mahesh\n\n\n\n\n\nNo matching items"
+    "text": "Understanding Vectors in R Using Clinical Trial Examples\n\n\n\nR\n\nR Basics\n\nClinical Trials\n\n\n\n\nLearn how to create, inspect, select, modify, and calculate with R vectors using fictional clinical trial measurements and participant identifiers.\n\n\n\n\n\n\nDec 20, 2026\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nArithmetic, Comparison and Logical Operators in R\n\n\n\nR\n\nR Basics\n\nClinical Trials\n\n\n\n\nLearn R arithmetic, comparison, and logical operators step by step through fictional clinical trial examples, console exercises, and practical checks.\n\n\n\n\n\n\nDec 19, 2026\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nVariables and Assignment Operators\n\n\n\nR\n\nR Basics\n\nClinical Trials\n\n\n\n\nLearn how to create and assign R variables with synthetic clinical trial examples, from participant identifiers to derived vital-sign values.\n\n\n\n\n\n\nDec 13, 2026\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nUnderstanding Data Types in R Using Clinical Trial Data\n\n\n\nR\n\nData Types\n\nClinical Trials\n\n\n\n\n\n\n\n\n\n\n\nDec 12, 2026\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nUnderstanding Missing Values (NA) in R\n\n\n\nR\n\nR Basics\n\nClinical Trials\n\n\n\n\nLearn to identify, count, and handle missing values in R with practical, fictional clinical trial examples.\n\n\n\n\n\n\nDec 12, 2026\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nGetting Started with RStudio\n\n\n\nR Basics\n\nSoftware\n\nSetup\n\n\n\n\nA beginner’s tour of RStudio: the four panes, projects, writing and running scripts, the most useful tabs, settings worth changing on day one, and the keyboard shortcuts that save the most time.\n\n\n\n\n\n\nDec 6, 2026\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nGetting Started with RGui: R’s Built-in Console\n\n\n\nR Basics\n\nSoftware\n\n\n\n\nA complete beginner’s tour of RGui, the window that comes with R on Windows: opening it, running code, writing scripts, every menu and toolbar button, packages, data, plots, help and shortcuts.\n\n\n\n\n\n\nOct 20, 2024\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nHow to Install R and RStudio on Windows and Mac\n\n\n\nSetup\n\nR Basics\n\n\n\n\nA step-by-step guide to installing R and RStudio on Windows and macOS, checking the installation works, and the extra tools some packages need.\n\n\n\n\n\n\nSep 29, 2024\n\n\nArun Kumar Mahesh\n\n\n\n\n\n\n\n\n\n\n\n\nThe History of the R Language: From S to the Pharma Industry\n\n\n\nHistory\n\nR Basics\n\nPharma\n\n\n\n\nHow R grew from a university teaching project into one of the main languages for statistics and data science, and why the pharma industry is now adopting it.\n\n\n\n\n\n\nSep 18, 2024\n\n\nArun Kumar Mahesh\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "blogs/Variables/variables.html",
@@ -189,95 +189,214 @@
     "text": "Up next\nVariables and Assignment Operators"
   },
   {
-    "objectID": "blogs/RStudio/rstudio.html",
-    "href": "blogs/RStudio/rstudio.html",
-    "title": "Getting Started with RStudio",
+    "objectID": "blogs/MissingValues/missing-values.html",
+    "href": "blogs/MissingValues/missing-values.html",
+    "title": "Understanding Missing Values (NA) in R",
     "section": "",
-    "text": "In the RGui post you learned how R itself works: typing code at the prompt, running scripts and installing packages. RStudio does all of that too, but puts everything you need in one window and adds many time-saving features. It’s the editor most R programmers use every day, in pharma and elsewhere.\nBy the end of this post you’ll be able to:"
+    "text": "In our previous article, we learned how to store and calculate with several values using vectors. But clinical data are rarely complete: a participant may miss a visit, a laboratory test may not be collected, or a result may be unavailable. Before calculating summaries, we need to recognize missing values correctly.\nThis lesson uses fictional training data, not actual patient records or study-specific missing-data rules.\nBy the end of this article, you will be able to:"
   },
   {
-    "objectID": "blogs/RStudio/rstudio.html#opening-rstudio",
-    "href": "blogs/RStudio/rstudio.html#opening-rstudio",
-    "title": "Getting Started with RStudio",
-    "section": "1. Opening RStudio",
-    "text": "1. Opening RStudio\nOpen RStudio, not R. On Windows, find it in the Start menu. On a Mac, open it from Applications.\nRStudio finds your R installation automatically. The Console shows the same R version message you saw in RGui, which confirms R is running inside RStudio."
+    "objectID": "blogs/MissingValues/missing-values.html#what-is-a-missing-value",
+    "href": "blogs/MissingValues/missing-values.html#what-is-a-missing-value",
+    "title": "Understanding Missing Values (NA) in R",
+    "section": "1. What is a missing value?",
+    "text": "1. What is a missing value?\nIn R, NA means a value is not available. It is not the same as zero, an empty string, or the text \"NA\".\n\nAGE &lt;- c(45, NA, 62, 38)\nAGE\n\n[1] 45 NA 62 38\n\n\nExpected output:\n[1] 45 NA 62 38\nThe second age is missing. We know the vector has four positions, but the value at position two is unavailable."
   },
   {
-    "objectID": "blogs/RStudio/rstudio.html#the-four-panes",
-    "href": "blogs/RStudio/rstudio.html#the-four-panes",
-    "title": "Getting Started with RStudio",
-    "section": "2. The four panes",
-    "text": "2. The four panes\nRStudio’s window is split into four areas, called panes:\n\n\n\n\n\n\n\n\n\nLeft\nRight\n\n\n\n\nTop\nSource: your scripts and documents\nEnvironment: your data and objects\n\n\nBottom\nConsole: where R runs code\nFiles / Plots / Packages / Help / Viewer\n\n\n\n\n\n\nThe four panes of the RStudio window and what each one is for\n\n\n\n\n\n\n\n\nTip\n\n\n\nThe Source pane only appears once you open or create a file. If you see just three panes, go to File → New File → R Script.\n\n\n\nSource (top left)\nThis is where you write and save code. Each open file gets its own tab. Besides R scripts (.R), you can open Quarto documents (.qmd), CSV files and many other text files here.\n\n\nConsole (bottom left)\nThis is the same R console you used in RGui. Code you run from a script is sent here, and the results appear here. You can also type quick commands directly at the &gt; prompt.\nNext to it are two more tabs:\n\nTerminal: a command line for your computer, useful for Git or Quarto commands.\nBackground Jobs: runs long scripts in the background while you keep working.\n\n\n\nEnvironment (top right)\nThe Environment tab lists every object you’ve created in your session: data frames, vectors, functions and so on. For a data frame it shows the number of rows (obs.) and columns (variables).\n\nClick the blue arrow beside a data frame to see its columns.\nClick its name to open it in a spreadsheet-style viewer.\nClick the broom icon to remove all objects.\n\nThe same pane also has:\n\nHistory: every command you’ve run. Select one and click To Console or To Source to reuse it.\nConnections: connect to databases.\nGit: appears when your project uses Git version control.\n\n\n\nFiles, Plots, Packages, Help and Viewer (bottom right)\n\n\n\n\n\n\n\nTab\nWhat it’s for\n\n\n\n\nFiles\nBrowse, open, create, rename and delete files and folders in your project\n\n\nPlots\nShows charts you create. Use the arrows to move between plots and Export to save one as an image or PDF\n\n\nPackages\nLists installed packages. Tick a box to load a package, or click Install or Update\n\n\nHelp\nShows help pages for functions\n\n\nViewer\nShows web content such as interactive tables, HTML reports and Shiny apps"
+    "objectID": "blogs/MissingValues/missing-values.html#na-nan-and-null-what-is-different",
+    "href": "blogs/MissingValues/missing-values.html#na-nan-and-null-what-is-different",
+    "title": "Understanding Missing Values (NA) in R",
+    "section": "2. NA, NaN, and NULL: what is different?",
+    "text": "2. NA, NaN, and NULL: what is different?\n\n\n\nValue\nMeaning\nExample\n\n\n\n\nNA\nMissing or unavailable value\nc(120, NA, 135)\n\n\nNaN\nUndefined numeric result (Not a Number)\n0 / 0\n\n\nNULL\nAbsence of a value or object component\nNULL\n\n\n\n\nis.na(NA)\n\n[1] TRUE\n\nis.nan(NaN)\n\n[1] TRUE\n\nlength(NULL)\n\n[1] 0\n\n\nExpected results: TRUE, TRUE, and 0.\n\n\n\n\n\n\nNoteA useful distinction\n\n\n\nis.na(NaN) is also TRUE, but is.nan(NA) is FALSE. Use is.nan() when you specifically need to identify undefined numeric results."
   },
   {
-    "objectID": "blogs/RStudio/rstudio.html#projects-keep-each-piece-of-work-in-its-own-folder",
-    "href": "blogs/RStudio/rstudio.html#projects-keep-each-piece-of-work-in-its-own-folder",
-    "title": "Getting Started with RStudio",
-    "section": "3. Projects: keep each piece of work in its own folder",
-    "text": "3. Projects: keep each piece of work in its own folder\nAn RStudio project is a folder that holds everything for one piece of work: scripts, data and outputs. Projects are the single most useful habit to build early.\nWhen you open a project, RStudio:\n\nsets the working directory to the project folder, so you never need setwd()\nreopens the scripts you had open last time\nkeeps each project’s history separate\n\n\nCreate a project\n\nGo to File → New Project…\nChoose New Directory → New Project.\nEnter a folder name, for example my_first_project, and choose where to save it.\nClick Create Project.\n\nRStudio creates the folder and a file ending in .Rproj. To reopen the project later, double-click the .Rproj file, or use File → Recent Projects. The current project’s name is shown in the top-right corner of RStudio.\n\n\n\nA simple project layout\n\n\n\n\n\n\n\n\nTipA simple project layout\n\n\n\nInside your project folder, create subfolders such as data, programs and output. Then refer to files with relative paths, such as read.csv(\"data/adsl.csv\"). Your code will then work on any computer, as long as the project folder is copied as a whole."
+    "objectID": "blogs/MissingValues/missing-values.html#missing-values-in-clinical-trial-vectors",
+    "href": "blogs/MissingValues/missing-values.html#missing-values-in-clinical-trial-vectors",
+    "title": "Understanding Missing Values (NA) in R",
+    "section": "3. Missing values in clinical trial vectors",
+    "text": "3. Missing values in clinical trial vectors\nConsider fictional laboratory results collected at a follow-up visit:\n\nUSUBJID &lt;- c(\"SYN-001\", \"SYN-002\", \"SYN-003\", \"SYN-004\")\nAVAL &lt;- c(120, NA_real_, 135, 128)\n\nAVAL\n\n[1] 120  NA 135 128\n\n\n\n\n\nUSUBJID\nAVAL\n\n\n\n\nSYN-001\n120\n\n\nSYN-002\nMissing\n\n\nSYN-003\n135\n\n\nSYN-004\n128\n\n\n\nNA_real_ is a numeric missing value. The shorter NA also works in this numeric vector."
   },
   {
-    "objectID": "blogs/RStudio/rstudio.html#writing-and-running-scripts",
-    "href": "blogs/RStudio/rstudio.html#writing-and-running-scripts",
-    "title": "Getting Started with RStudio",
-    "section": "4. Writing and running scripts",
-    "text": "4. Writing and running scripts\n\nCreate a script\nGo to File → New File → R Script (or press Ctrl + Shift + N). Type:\n# My first RStudio script\nages &lt;- c(45, 62, 38, 51, 70)\nmean(ages)\nsummary(ages)\nhist(ages, main = \"Age distribution\", xlab = \"Age (years)\")\n\n\nRun code\n\n\n\n\n\n\n\n\nTo run…\nWindows\nMac\n\n\n\n\nThe current line, or the lines you’ve selected\nCtrl + Enter\nCmd + Return\n\n\nThe whole script\nCtrl + Alt + R\nCmd + Option + R\n\n\nThe whole script, using the Source button\nCtrl + Shift + S\nCmd + Shift + S\n\n\n\nYou can also click the Run button at the top of the Source pane.\nAfter running the script above, you’ll see the results in the Console, ages listed in the Environment tab, and a histogram in the Plots tab: all four panes working together.\n\n\nSave the script\nPress Ctrl + S (Cmd + S on a Mac) and give it a name, for example first_script.R. An unsaved script shows its name in red with an asterisk in the tab.\n\n\nHelpful editor features\n\nCode completion: start typing a function or object name and press Tab to see suggestions. Inside a function’s brackets, Tab lists its arguments.\nInstant help: put your cursor on a function name and press F1 to open its help page.\nBracket matching: RStudio adds closing brackets and quotes for you, and highlights matching pairs.\nError markers: a red cross in the margin warns you about a syntax error before you run the code.\nSection headings: a comment ending in four dashes, such as # Load data ----, creates a section you can jump to from the outline (the ≡ button at the top right of the Source pane)."
+    "objectID": "blogs/MissingValues/missing-values.html#find-missing-values-with-is.na",
+    "href": "blogs/MissingValues/missing-values.html#find-missing-values-with-is.na",
+    "title": "Understanding Missing Values (NA) in R",
+    "section": "4. Find missing values with is.na()",
+    "text": "4. Find missing values with is.na()\n\nis.na(AVAL)\n\n[1] FALSE  TRUE FALSE FALSE\n\n\nExpected output:\n[1] FALSE TRUE FALSE FALSE\nTo display the identifiers with missing results:\n\nUSUBJID[is.na(AVAL)]\n\n[1] \"SYN-002\"\n\n\nExpected output:\n[1] \"SYN-002\"\nDo not test for missingness using AVAL == NA:\n\nAVAL == NA\n\n[1] NA NA NA NA\n\n\nThe result is NA at every position, not a useful TRUE/FALSE missingness check. Always use is.na()."
   },
   {
-    "objectID": "blogs/RStudio/rstudio.html#importing-data-without-code",
-    "href": "blogs/RStudio/rstudio.html#importing-data-without-code",
-    "title": "Getting Started with RStudio",
-    "section": "5. Importing data without code",
-    "text": "5. Importing data without code\nThe Environment tab has an Import Dataset button. It can read:\n\nFrom Text (base) or From Text (readr): CSV and other text files\nFrom Excel: .xls and .xlsx files\nFrom SAS, From SPSS and From Stata: statistical software files\n\nA preview window lets you check the data and the column types. The Code Preview box at the bottom shows the R code that does the import. Copy it into your script, so the import is saved and can be rerun.\nFor example, importing a SAS dataset generates code like this:\nlibrary(haven)\nadsl &lt;- read_sas(\"data/adsl.sas7bdat\")\nView(adsl)"
+    "objectID": "blogs/MissingValues/missing-values.html#count-missing-and-available-observations",
+    "href": "blogs/MissingValues/missing-values.html#count-missing-and-available-observations",
+    "title": "Understanding Missing Values (NA) in R",
+    "section": "5. Count missing and available observations",
+    "text": "5. Count missing and available observations\n\nsum(is.na(AVAL))\n\n[1] 1\n\nsum(!is.na(AVAL))\n\n[1] 3\n\nlength(AVAL)\n\n[1] 4\n\n\nExpected results: 1 missing, 3 observed, and 4 total positions.\nYou can also calculate the fraction missing:\n\nmean(is.na(AVAL))\n\n[1] 0.25\n\n\nExpected result: 0.25, or 25% of the four fictional measurements."
   },
   {
-    "objectID": "blogs/RStudio/rstudio.html#settings-to-change-on-day-one",
-    "href": "blogs/RStudio/rstudio.html#settings-to-change-on-day-one",
-    "title": "Getting Started with RStudio",
-    "section": "6. Settings to change on day one",
-    "text": "6. Settings to change on day one\nOpen Tools → Global Options… (on a Mac, also under RStudio → Settings…).\n\nDon’t save your workspace\nGo to General → Basic and:\n\nuntick “Restore .RData into workspace at startup”\nset “Save workspace to .RData on exit” to Never\n\nEach session then starts clean, and everything you need comes from your saved scripts. This is the same advice as in the RGui post: it makes your work reproducible, which is essential in regulated pharma work.\n\n\nOther useful settings\n\n\n\n\n\n\n\n\nWhere\nSetting\nWhy\n\n\n\n\nAppearance\nEditor theme and font size\nA dark theme such as Tomorrow Night is easier on the eyes for long sessions\n\n\nCode → Editing\nUse native pipe operator\nMakes the pipe shortcut insert R’s built-in pipe instead of %&gt;% (needs R 4.1 or later)\n\n\nCode → Display\nUse rainbow parentheses\nGives each pair of brackets its own colour, which makes nested code easier to read\n\n\nPane Layout\nChoose what goes in each pane\nMove panes and tabs to suit the way you work"
+    "objectID": "blogs/MissingValues/missing-values.html#how-missing-values-affect-calculations",
+    "href": "blogs/MissingValues/missing-values.html#how-missing-values-affect-calculations",
+    "title": "Understanding Missing Values (NA) in R",
+    "section": "6. How missing values affect calculations",
+    "text": "6. How missing values affect calculations\n\nmean(AVAL)\n\n[1] NA\n\nsum(AVAL)\n\n[1] NA\n\n\nBoth return NA by default because the vector includes a missing result.\nIf the purpose is to summarize observed values only, use na.rm = TRUE:\n\nmean(AVAL, na.rm = TRUE)\n\n[1] 127.6667\n\nsum(AVAL, na.rm = TRUE)\n\n[1] 383\n\n\nExpected results: approximately 127.67 and 383.\n\n\n\n\n\n\nWarningna.rm = TRUE is not an imputation method\n\n\n\nRemoving missing values from a calculation does not fill them in. In clinical analysis, the choice of denominator and treatment of missing outcomes must follow the study’s statistical analysis plan and programming specifications."
   },
   {
-    "objectID": "blogs/RStudio/rstudio.html#keyboard-shortcuts-worth-learning",
-    "href": "blogs/RStudio/rstudio.html#keyboard-shortcuts-worth-learning",
-    "title": "Getting Started with RStudio",
-    "section": "7. Keyboard shortcuts worth learning",
-    "text": "7. Keyboard shortcuts worth learning\n\n\n\n\n\n\n\n\nAction\nWindows\nMac\n\n\n\n\nRun current line or selection\nCtrl + Enter\nCmd + Return\n\n\nRun whole script\nCtrl + Alt + R\nCmd + Option + R\n\n\nNew R script\nCtrl + Shift + N\nCmd + Shift + N\n\n\nSave\nCtrl + S\nCmd + S\n\n\nInsert assignment arrow &lt;-\nAlt + -\nOption + -\n\n\nInsert pipe\nCtrl + Shift + M\nCmd + Shift + M\n\n\nComment or uncomment lines\nCtrl + Shift + C\nCmd + Shift + C\n\n\nReformat selected code\nCtrl + Shift + A\nCmd + Shift + A\n\n\nClear the console\nCtrl + L\nCtrl + L\n\n\nMove cursor to Source / Console\nCtrl + 1 / Ctrl + 2\nCtrl + 1 / Ctrl + 2\n\n\nHelp for function under cursor\nF1\nF1\n\n\nShow all shortcuts\nAlt + Shift + K\nOption + Shift + K"
+    "objectID": "blogs/MissingValues/missing-values.html#missing-values-in-comparisons-and-conditions",
+    "href": "blogs/MissingValues/missing-values.html#missing-values-in-comparisons-and-conditions",
+    "title": "Understanding Missing Values (NA) in R",
+    "section": "7. Missing values in comparisons and conditions",
+    "text": "7. Missing values in comparisons and conditions\n\nAVAL &gt; 125\n\n[1] FALSE    NA  TRUE  TRUE\n\n\nExpected output:\n[1] FALSE NA TRUE TRUE\nThe comparison for the missing result is unknown, not FALSE.\nIf you want only observed results above 125:\n\nselected &lt;- !is.na(AVAL) & AVAL &gt; 125\nUSUBJID[selected]\n\n[1] \"SYN-003\" \"SYN-004\"\n\n\nExpected output:\n[1] \"SYN-003\" \"SYN-004\"\nThis is a teaching example. Real clinical thresholds and selection rules must come from study documentation."
   },
   {
-    "objectID": "blogs/RStudio/rstudio.html#beyond-scripts-quarto-documents",
-    "href": "blogs/RStudio/rstudio.html#beyond-scripts-quarto-documents",
-    "title": "Getting Started with RStudio",
-    "section": "8. Beyond scripts: Quarto documents",
-    "text": "8. Beyond scripts: Quarto documents\nRStudio can also create Quarto documents (.qmd), which mix text and R code to produce reports in HTML, Word or PDF. Go to File → New File → Quarto Document…, write your text and code, and click Render.\nThis blog is itself written in Quarto documents. Reports like this are a great way to share an analysis with its code and results together. We’ll cover Quarto in a future post."
+    "objectID": "blogs/MissingValues/missing-values.html#find-complete-records-with-complete.cases",
+    "href": "blogs/MissingValues/missing-values.html#find-complete-records-with-complete.cases",
+    "title": "Understanding Missing Values (NA) in R",
+    "section": "8. Find complete records with complete.cases()",
+    "text": "8. Find complete records with complete.cases()\nLet’s create a small fictional dataset:\n\nlb &lt;- data.frame(\n  USUBJID = c(\"SYN-001\", \"SYN-002\", \"SYN-003\", \"SYN-004\"),\n  BASE = c(118, 122, NA, 130),\n  WEEK4 = c(120, NA, 135, 128)\n)\n\nlb\n\n  USUBJID BASE WEEK4\n1 SYN-001  118   120\n2 SYN-002  122    NA\n3 SYN-003   NA   135\n4 SYN-004  130   128\n\ncomplete.cases(lb[c(\"BASE\", \"WEEK4\")])\n\n[1]  TRUE FALSE FALSE  TRUE\n\n\nExpected completeness indicator:\n[1] TRUE FALSE FALSE TRUE\nTo view records where both measurements are present:\n\nlb[complete.cases(lb[c(\"BASE\", \"WEEK4\")]), ]\n\n  USUBJID BASE WEEK4\n1 SYN-001  118   120\n4 SYN-004  130   128\n\n\n\n\n\n\n\n\nImportantDo not silently delete clinical records\n\n\n\nFiltering to complete cases can be useful for exploration, but removing records from an analysis dataset requires an explicit, justified rule. Preserve source records and missingness information for traceability."
   },
   {
-    "objectID": "blogs/RStudio/rstudio.html#rgui-and-rstudio-compared",
-    "href": "blogs/RStudio/rstudio.html#rgui-and-rstudio-compared",
-    "title": "Getting Started with RStudio",
-    "section": "9. RGui and RStudio compared",
-    "text": "9. RGui and RStudio compared\n\n\n\n\n\n\n\n\nTask\nRGui\nRStudio\n\n\n\n\nRun code\nConsole or script window\nConsole or Source pane\n\n\nRun current line\nCtrl + R\nCtrl + Enter\n\n\nSee your objects\nls()\nEnvironment tab\n\n\nView a data frame\nView() in a separate window\nClick its name in Environment\n\n\nPlots\nSeparate graphics window\nPlots tab, with history and Export\n\n\nInstall packages\nPackages menu\nPackages tab, or install.packages()\n\n\nOrganise work\nSet the working folder by hand\nProjects set it automatically\n\n\nCode completion and error checking\nBasic\nBuilt in"
+    "objectID": "blogs/MissingValues/missing-values.html#replacing-missing-values-a-syntax-demonstration",
+    "href": "blogs/MissingValues/missing-values.html#replacing-missing-values-a-syntax-demonstration",
+    "title": "Understanding Missing Values (NA) in R",
+    "section": "9. Replacing missing values: a syntax demonstration",
+    "text": "9. Replacing missing values: a syntax demonstration\nSometimes you need to replace NA in a temporary practice vector:\n\npractice &lt;- c(10, NA_real_, 20)\npractice[is.na(practice)] &lt;- 0\npractice\n\n[1] 10  0 20\n\n\nExpected output:\n[1] 10  0 20\nThis is only a demonstration of R syntax. Replacing an unknown clinical measurement with zero changes its meaning and must not be done without a documented, appropriate derivation rule. For analysis data, distinguish observed, missing, and derived values."
   },
   {
-    "objectID": "blogs/RStudio/rstudio.html#try-it-yourself",
-    "href": "blogs/RStudio/rstudio.html#try-it-yourself",
-    "title": "Getting Started with RStudio",
-    "section": "10. Try it yourself",
-    "text": "10. Try it yourself\n\nCreate a new project called rstudio_practice.\nIn the Files tab, create a folder called programs.\nCreate a new R script and enter:\n\nadsl &lt;- data.frame(\n  USUBJID = c(\"01-001\", \"01-002\", \"01-003\", \"01-004\"),\n  TRT01A  = c(\"Placebo\", \"Drug A\", \"Placebo\", \"Drug A\"),\n  AGE     = c(45, 62, 38, 51)\n)\n\nsummary(adsl$AGE)\ntable(adsl$TRT01A)\nbarplot(table(adsl$TRT01A), main = \"Subjects per treatment\")\n\nSave it as programs/practice.R and run the whole script.\nFind adsl in the Environment tab and click its name to view it.\nExport the bar chart from the Plots tab as a PNG file.\nClose RStudio, reopen the project from its .Rproj file, and check that your script reopens."
+    "objectID": "blogs/MissingValues/missing-values.html#common-beginner-mistakes",
+    "href": "blogs/MissingValues/missing-values.html#common-beginner-mistakes",
+    "title": "Understanding Missing Values (NA) in R",
+    "section": "10. Common beginner mistakes",
+    "text": "10. Common beginner mistakes\n\nUsing == NA instead of is.na().\nTreating 0, \"\", and \"NA\" as interchangeable with actual NA.\nAssuming a missing comparison means FALSE.\nUsing na.rm = TRUE without checking whether an observed-case summary is appropriate.\nReplacing missing clinical results with zero without justification.\nDropping incomplete records without tracking which participants or visits were affected."
   },
   {
-    "objectID": "blogs/RStudio/rstudio.html#summary",
-    "href": "blogs/RStudio/rstudio.html#summary",
-    "title": "Getting Started with RStudio",
+    "objectID": "blogs/MissingValues/missing-values.html#clinical-programming-note",
+    "href": "blogs/MissingValues/missing-values.html#clinical-programming-note",
+    "title": "Understanding Missing Values (NA) in R",
+    "section": "11. Clinical programming note",
+    "text": "11. Clinical programming note\nIn SDTM and ADaM workflows, missingness is more than a coding inconvenience. A missing measurement, an uncollected assessment, and a derived analysis value may require different handling. The study protocol, data standards, statistical analysis plan, and dataset specifications determine the correct approach.\nWhen reviewing data, ask:\n\nWhat is missing? A value, a visit, or an entire record?\nWhy is it missing? Was it not collected, not applicable, or unavailable?\nWhat does the specification require? Retention, derivation, or a documented analysis rule?\nCan we trace the result? Keep source and derivation decisions auditable."
+  },
+  {
+    "objectID": "blogs/MissingValues/missing-values.html#try-it-yourself",
+    "href": "blogs/MissingValues/missing-values.html#try-it-yourself",
+    "title": "Understanding Missing Values (NA) in R",
+    "section": "12. Try it yourself",
+    "text": "12. Try it yourself\nCopy these fictional values into RStudio:\n\nUSUBJID_P &lt;- c(\"SYN-101\", \"SYN-102\", \"SYN-103\", \"SYN-104\", \"SYN-105\")\nBASE_P &lt;- c(120, 132, 125, NA_real_, 140)\nWEEK4_P &lt;- c(124, NA_real_, 123, 130, 138)\n\nTry these tasks:\n\nIdentify missing baseline values using is.na().\nCount missing week 4 values.\nDisplay participant IDs with observed week 4 values.\nCalculate change from baseline using WEEK4_P - BASE_P.\nCount the non-missing changes.\nCalculate the mean of observed changes only.\n\n\n\n\n\n\n\nNoteCheck your work\n\n\n\n\n\n\nis.na(BASE_P)\n\n[1] FALSE FALSE FALSE  TRUE FALSE\n\nsum(is.na(WEEK4_P))\n\n[1] 1\n\nUSUBJID_P[!is.na(WEEK4_P)]\n\n[1] \"SYN-101\" \"SYN-103\" \"SYN-104\" \"SYN-105\"\n\nCHG_P &lt;- WEEK4_P - BASE_P\nCHG_P\n\n[1]  4 NA -2 NA -2\n\nsum(!is.na(CHG_P))\n\n[1] 3\n\nmean(CHG_P, na.rm = TRUE)\n\n[1] 0\n\n\nExpected change vector: 4, NA, -2, NA, -2. There are 3 observed changes, and their mean is 0."
+  },
+  {
+    "objectID": "blogs/MissingValues/missing-values.html#summary",
+    "href": "blogs/MissingValues/missing-values.html#summary",
+    "title": "Understanding Missing Values (NA) in R",
     "section": "Summary",
-    "text": "Summary\n\nRStudio has four panes: Source, Console, Environment and Files/Plots/Packages/Help.\nUse a project for each piece of work, so the working folder is always set correctly.\nWrite code in scripts and run it with Ctrl + Enter.\nTurn off saving and restoring .RData, so every session starts clean.\nLearn a few shortcuts: Ctrl + Enter, Alt + -, Ctrl + Shift + M and F1."
+    "text": "Summary\n\nNA represents missing information in R.\nUse is.na() rather than == NA.\nCount missing values with sum(is.na(x)).\nMissing values can propagate through arithmetic and comparisons.\nna.rm = TRUE calculates summaries from available values; it does not impute missing data.\ncomplete.cases() helps identify rows with observed values in selected columns.\nClinical missing-data decisions must follow documented study rules."
   },
   {
-    "objectID": "blogs/RStudio/rstudio.html#next-steps",
-    "href": "blogs/RStudio/rstudio.html#next-steps",
-    "title": "Getting Started with RStudio",
+    "objectID": "blogs/MissingValues/missing-values.html#next-steps",
+    "href": "blogs/MissingValues/missing-values.html#next-steps",
+    "title": "Understanding Missing Values (NA) in R",
     "section": "Next steps",
-    "text": "Next steps\nNow that your workspace is set up, the next post covers the building blocks of R: objects, vectors, data types and missing values."
+    "text": "Next steps\nIn the next article, we will learn about Factors in R, including categorical values such as treatment groups and how factor levels affect data summaries."
+  },
+  {
+    "objectID": "blogs/MissingValues/missing-values.html#references",
+    "href": "blogs/MissingValues/missing-values.html#references",
+    "title": "Understanding Missing Values (NA) in R",
+    "section": "References",
+    "text": "References\n\nR Core Team. Missing Values (NA).\nR Core Team. Not a Number (NaN) and Infinite Values.\nR Core Team. Find Complete Cases.\nR Core Team. An Introduction to R.\nCDISC. Standards."
+  },
+  {
+    "objectID": "blogs/Operators/operators.html",
+    "href": "blogs/Operators/operators.html",
+    "title": "Arithmetic, Comparison and Logical Operators in R",
+    "section": "",
+    "text": "In the previous post, we learned how to assign values to variables. The next question is: what can we do with those values? We might calculate the change in a vital-sign measurement, check whether a participant meets an age criterion, or identify records that need review. In R, we do these things with operators.\nThis tutorial uses fictional, simplified clinical trial examples. The records are for learning R, not for making eligibility or safety decisions. Later in the series, we will learn how to apply the same ideas to full datasets.\nBy the end of this post, you’ll be able to:"
+  },
+  {
+    "objectID": "blogs/Operators/operators.html#what-is-an-operator",
+    "href": "blogs/Operators/operators.html#what-is-an-operator",
+    "title": "Arithmetic, Comparison and Logical Operators in R",
+    "section": "1. What is an operator?",
+    "text": "1. What is an operator?\nAn operator is a symbol that tells R to perform an action with one or more values. For example, + adds numbers, &gt; tests whether one value is greater than another, and & tests whether two conditions are both true.\nLet’s set up some fictional measurements and identifiers. We will reuse these examples throughout the post.\n\n# Fictional participant and measurements\nUSUBJID &lt;- \"SYN-001\"\nAGE &lt;- 52\nTRT01A &lt;- \"Drug A\"\nBASE_SYSBP &lt;- 128\nWEEK4_SYSBP &lt;- 134\nAE_REVIEW &lt;- \"Y\"\n\nNames such as USUBJID are familiar in clinical programming, but the variables here are practice objects, not an SDTM or ADaM dataset. AE_REVIEW is a made-up review flag for this lesson, not a standard CDISC variable."
+  },
+  {
+    "objectID": "blogs/Operators/operators.html#arithmetic-operators-performing-calculations",
+    "href": "blogs/Operators/operators.html#arithmetic-operators-performing-calculations",
+    "title": "Arithmetic, Comparison and Logical Operators in R",
+    "section": "2. Arithmetic operators: performing calculations",
+    "text": "2. Arithmetic operators: performing calculations\nArithmetic operators work with numbers. They let us add, subtract, multiply, divide, raise values to a power, and find a remainder.\n\n\n\nOperator\nMeaning\nExample\nResult\n\n\n\n\n+\nAddition\n5 + 2\n7\n\n\n-\nSubtraction\n5 - 2\n3\n\n\n*\nMultiplication\n5 * 2\n10\n\n\n/\nDivision\n5 / 2\n2.5\n\n\n^\nPower\n5 ^ 2\n25\n\n\n%%\nRemainder (modulo)\n5 %% 2\n1\n\n\n%/%\nInteger division\n5 %/% 2\n2\n\n\n\nTry them in the Console:\n\n5 + 2\n\n[1] 7\n\n5 - 2\n\n[1] 3\n\n5 * 2\n\n[1] 10\n\n5 / 2\n\n[1] 2.5\n\n5 ^ 2\n\n[1] 25\n\n5 %% 2\n\n[1] 1\n\n5 %/% 2\n\n[1] 2\n\n\nThese operators are part of base R arithmetic.\n\nCalculate change from baseline\nA common programming task is to calculate the difference between a later measurement and the baseline value. In this simplified example:\n\nSYSBP_CHG &lt;- WEEK4_SYSBP - BASE_SYSBP\nSYSBP_CHG\n\n[1] 6\n\n\nExpected result:\n[1] 6\nThe week 4 systolic blood pressure is 6 mmHg higher than the baseline measurement in this fictional example. We created a new variable, SYSBP_CHG, so the original measurements remain unchanged.\n\n\nCalculate body mass index\nWe can combine several arithmetic operators in one expression. Here the height is recorded in centimeters, so we convert it to meters first:\n\nWEIGHT_KG &lt;- 72\nHEIGHT_CM &lt;- 168\n\nBMI &lt;- WEIGHT_KG / (HEIGHT_CM / 100)^2\nround(BMI, 2)\n\n[1] 25.51\n\n\nExpected result:\n[1] 25.51\nThis is only a calculation demonstration. Real clinical derivations must follow the study’s specifications, measurement units, and analysis rules.\n\n\n\n\n\n\nNoteWhy parentheses matter\n\n\n\nIn WEIGHT_KG / (HEIGHT_CM / 100)^2, R first converts height to meters, then squares it, and finally divides weight by the result. Without the parentheses, you could calculate something quite different."
+  },
+  {
+    "objectID": "blogs/Operators/operators.html#comparison-operators-asking-questions-about-values",
+    "href": "blogs/Operators/operators.html#comparison-operators-asking-questions-about-values",
+    "title": "Arithmetic, Comparison and Logical Operators in R",
+    "section": "3. Comparison operators: asking questions about values",
+    "text": "3. Comparison operators: asking questions about values\nA comparison operator compares two values and produces a logical result: TRUE or FALSE.\n\n\n\nOperator\nQuestion\nExample\n\n\n\n\n==\nAre the values equal?\nAGE == 52\n\n\n!=\nAre they different?\nTRT01A != \"Placebo\"\n\n\n&gt;\nIs the left value greater?\nAGE &gt; 50\n\n\n&lt;\nIs the left value smaller?\nAGE &lt; 65\n\n\n&gt;=\nIs it greater than or equal?\nAGE &gt;= 18\n\n\n&lt;=\nIs it less than or equal?\nAGE &lt;= 65\n\n\n\nRun these statements:\n\nAGE == 52\n\n[1] TRUE\n\nAGE != 52\n\n[1] FALSE\n\nAGE &gt; 50\n\n[1] TRUE\n\nAGE &lt;= 50\n\n[1] FALSE\n\nTRT01A == \"Drug A\"\n\n[1] TRUE\n\nTRT01A == \"Placebo\"\n\n[1] FALSE\n\n\nA comparison does not change the variable being compared. It only returns a result.\n\n= and == are not the same\nThis is one of the most important beginner distinctions:\n\nAGE &lt;- 52          # Assignment: stores 52 in AGE\nAGE == 52          # Comparison: asks whether AGE equals 52\n\n[1] TRUE\n\n\n&lt;- assigns a value, whereas == tests equality. A single = can also be used for assignment in some R expressions; it is not the equality test.\n\n\nCompare character values carefully\n\nTRT01A == \"Drug A\"\n\n[1] TRUE\n\nTRT01A == \"drug a\"\n\n[1] FALSE\n\n\nThe second result is FALSE because R treats uppercase and lowercase letters differently in these examples. When analyzing coded clinical categories, use the values specified in the dataset metadata rather than guessing capitalization or spelling."
+  },
+  {
+    "objectID": "blogs/Operators/operators.html#logical-operators-combining-conditions",
+    "href": "blogs/Operators/operators.html#logical-operators-combining-conditions",
+    "title": "Arithmetic, Comparison and Logical Operators in R",
+    "section": "4. Logical operators: combining conditions",
+    "text": "4. Logical operators: combining conditions\nClinical programming often involves more than one condition. For example, a practice rule might ask whether age falls within a range and a review flag is marked \"Y\".\n\n\n\n\n\n\n\n\nOperator\nMeaning\nExample\n\n\n\n\n&\nAND: both conditions must be true\n(AGE &gt;= 18) & (AGE &lt;= 65)\n\n\n|\nOR: at least one must be true\n(AGE &lt; 18) | (AGE &gt; 65)\n\n\n!\nNOT: reverses TRUE and FALSE\n!(AGE &gt;= 18)\n\n\n\n\nAND (&)\n\n(AGE &gt;= 18) & (AGE &lt;= 65)\n\n[1] TRUE\n\n\nExpected result:\n[1] TRUE\nBoth comparisons are true for the fictional value AGE &lt;- 52.\n\n\nOR (|)\n\n(AGE &lt; 18) | (AGE &gt; 65)\n\n[1] FALSE\n\n\nExpected result:\n[1] FALSE\nNeither comparison is true.\n\n\nNOT (!)\n\n!(TRT01A == \"Placebo\")\n\n[1] TRUE\n\n\nExpected result:\n[1] TRUE\nTRT01A is \"Drug A\", so it is not equal to \"Placebo\".\n\n\nCombine conditions for a simple review check\nThe example below is a made-up review rule, not a protocol-specified inclusion/exclusion criterion:\n\nNEEDS_REVIEW &lt;- (AGE &gt;= 50) & (AE_REVIEW == \"Y\")\nNEEDS_REVIEW\n\n[1] TRUE\n\n\nExpected result:\n[1] TRUE\nNotice that AE_REVIEW contains \"Y\", a character value, not the logical value TRUE. We explicitly compare it with \"Y\" to obtain a logical condition.\n\n\n\n\n\n\nImportantClinical flags are not automatically R logical values\n\n\n\nA variable containing \"Y\" or \"N\" is usually a character variable in R. Use expressions such as AE_REVIEW == \"Y\" when forming a condition. Do not silently replace a study’s controlled terminology or flag conventions with TRUE/FALSE."
+  },
+  {
+    "objectID": "blogs/Operators/operators.html#versus-and-versus",
+    "href": "blogs/Operators/operators.html#versus-and-versus",
+    "title": "Arithmetic, Comparison and Logical Operators in R",
+    "section": "5. & versus &&, and | versus ||",
+    "text": "5. & versus &&, and | versus ||\nR has two versions of AND and OR. They are used in different situations:\n\n& and | compare values element by element, which is useful when checking several records.\n&& and || evaluate a single overall condition, short-circuiting when the outcome is already known. They are commonly used in if statements.\n\nFor example, suppose we have three fictional ages:\n\nAGES &lt;- c(17, 52, 70)\n\nAGES &gt;= 18 & AGES &lt;= 65\n\n[1] FALSE  TRUE FALSE\n\n\nExpected output:\n[1] FALSE  TRUE FALSE\nEach age receives its own result. This behavior becomes especially useful when we learn about vectors and data frames.\nFor one participant, && can also be appropriate:\n\n(AGE &gt;= 18) && (AGE &lt;= 65)\n\n[1] TRUE\n\n\nExpected output:\n[1] TRUE\n\n\n\n\n\n\nWarning\n\n\n\nDo not use && or || expecting one result per row of a dataset. They require single-length logical conditions in modern R. Use & and | for element-wise comparisons."
+  },
+  {
+    "objectID": "blogs/Operators/operators.html#operator-precedence-which-part-runs-first",
+    "href": "blogs/Operators/operators.html#operator-precedence-which-part-runs-first",
+    "title": "Arithmetic, Comparison and Logical Operators in R",
+    "section": "6. Operator precedence: which part runs first?",
+    "text": "6. Operator precedence: which part runs first?\nWhen an expression contains several operators, R follows rules about evaluation order. Arithmetic operators such as ^, *, and / are applied before + and -. Logical AND has higher precedence than logical OR.\nFor example:\n\n2 + 3 * 4\n\n[1] 14\n\n(2 + 3) * 4\n\n[1] 20\n\n\nExpected results are 14 and 20, respectively.\nFor clinical checks, use parentheses even when you know the precedence rules:\n\nIS_ADULT &lt;- AGE &gt;= 18\nIS_ACTIVE &lt;- TRT01A == \"Drug A\"\n\n(IS_ADULT & IS_ACTIVE) | (AE_REVIEW == \"Y\")\n\n[1] TRUE\n\n\nThe parentheses make your intent clearer to people reviewing the program. See the R language syntax reference for the complete precedence rules."
+  },
+  {
+    "objectID": "blogs/Operators/operators.html#what-happens-with-missing-values-na",
+    "href": "blogs/Operators/operators.html#what-happens-with-missing-values-na",
+    "title": "Arithmetic, Comparison and Logical Operators in R",
+    "section": "7. What happens with missing values (NA)?",
+    "text": "7. What happens with missing values (NA)?\nClinical data may contain measurements that were not collected or are unavailable. In R, a missing value is represented by NA.\nTry comparing a missing result:\n\nLBSTRESN &lt;- NA_real_\nLBSTRESN &gt; 10\n\n[1] NA\n\n\nExpected output:\n[1] NA\nR cannot determine whether a missing value is greater than 10. Also, NA == NA returns NA, not TRUE. To test for missingness, use is.na():\n\nis.na(LBSTRESN)\n\n[1] TRUE\n\n!is.na(LBSTRESN)\n\n[1] FALSE\n\n\nExpected results are TRUE and FALSE.\n\nWhat if one logical condition is missing?\n\nNA & FALSE\n\n[1] FALSE\n\nNA & TRUE\n\n[1] NA\n\nNA | TRUE\n\n[1] TRUE\n\nNA | FALSE\n\n[1] NA\n\n\nExpected results, in order:\n[1] FALSE\n[1] NA\n[1] TRUE\n[1] NA\nWhy? With FALSE AND anything, the combined result is already false. Similarly, TRUE OR anything is already true. In the other two cases, the missing value could change the answer.\n\n\n\n\n\n\nTipA beginner-friendly missing-value check\n\n\n\nBefore making a numeric comparison, ask whether a result is available:\n\nRESULT_AVAILABLE &lt;- !is.na(LBSTRESN)\nRESULT_AVAILABLE\n\n[1] FALSE\n\n\nFor study programming, the handling of missing results must follow the analysis specifications. Do not automatically replace missing clinical values with zero."
+  },
+  {
+    "objectID": "blogs/Operators/operators.html#common-beginner-mistakes",
+    "href": "blogs/Operators/operators.html#common-beginner-mistakes",
+    "title": "Arithmetic, Comparison and Logical Operators in R",
+    "section": "8. Common beginner mistakes",
+    "text": "8. Common beginner mistakes\n\n\n\n\n\n\n\nMistake\nBetter approach\n\n\n\n\nUsing = when you mean equality\nUse == to test equality.\n\n\nForgetting parentheses in a combined condition\nWrite (AGE &gt;= 18) & (AGE &lt;= 65).\n\n\nTreating \"Y\" like logical TRUE\nTest AE_REVIEW == \"Y\".\n\n\nUsing && to check several records\nUse & for element-wise checks.\n\n\nComparing a missing value with == NA\nUse is.na(value).\n\n\nAssuming recorded values are always valid numbers\nInspect data types and missingness before calculations."
+  },
+  {
+    "objectID": "blogs/Operators/operators.html#clinical-programming-note",
+    "href": "blogs/Operators/operators.html#clinical-programming-note",
+    "title": "Arithmetic, Comparison and Logical Operators in R",
+    "section": "9. Clinical programming note",
+    "text": "9. Clinical programming note\nArithmetic, comparison and logical operators are building blocks for derivations and data checks. Clinical datasets have formal metadata, controlled terminology, and study-specific programming rules; the beginner examples above are not a replacement for those specifications.\nFor example:\n\nThe change-from-baseline calculation above illustrates subtraction, but a real analysis requires a defined baseline selection rule and visit mapping.\nComparing AGE with an example threshold illustrates logical conditions, but actual eligibility criteria come from the study protocol and must be implemented precisely.\nCharacter flags such as \"Y\" or \"N\" should be interpreted according to the variable’s metadata and applicable standards.\n\nWe will study SDTM and ADaM structures in detail later. For now, focus on understanding what each R expression does and returns."
+  },
+  {
+    "objectID": "blogs/Operators/operators.html#try-it-yourself",
+    "href": "blogs/Operators/operators.html#try-it-yourself",
+    "title": "Arithmetic, Comparison and Logical Operators in R",
+    "section": "10. Try it yourself",
+    "text": "10. Try it yourself\nOpen a clean R script and run this fictional practice dataset:\n\n# Three fictional participants\nUSUBJID &lt;- c(\"SYN-001\", \"SYN-002\", \"SYN-003\")\nAGE &lt;- c(52, 17, 70)\nBASE_SYSBP &lt;- c(128, 120, 142)\nWEEK4_SYSBP &lt;- c(134, 118, NA)\nAE_REVIEW &lt;- c(\"Y\", \"N\", \"Y\")\n\nPart A: Arithmetic\n\nCalculate WEEK4_SYSBP - BASE_SYSBP and save it as SYSBP_CHG.\nPrint SYSBP_CHG. What do you observe for the third participant?\n\nPart B: Comparisons\n\nCheck which ages satisfy AGE &gt;= 18.\nCheck which records have AE_REVIEW == \"Y\".\n\nPart C: Combining conditions\n\nFind participants whose age is at least 18 and whose review flag is \"Y\".\nCheck which week 4 blood-pressure results are missing with is.na().\n\nPart D: Think before running\nPredict the result of:\n\n(AGE &gt;= 18) & (AE_REVIEW == \"Y\")\n\n[1]  TRUE FALSE  TRUE\n\n\nThen run it and compare with your prediction.\n\n\n\n\n\n\nNoteCheck your work\n\n\n\n\n\n\nSYSBP_CHG &lt;- WEEK4_SYSBP - BASE_SYSBP\nSYSBP_CHG\n\n[1]  6 -2 NA\n\nAGE &gt;= 18\n\n[1]  TRUE FALSE  TRUE\n\nAE_REVIEW == \"Y\"\n\n[1]  TRUE FALSE  TRUE\n\n(AGE &gt;= 18) & (AE_REVIEW == \"Y\")\n\n[1]  TRUE FALSE  TRUE\n\nis.na(WEEK4_SYSBP)\n\n[1] FALSE FALSE  TRUE\n\n\nThe change values are 6, -2, and NA. The combined review condition returns TRUE, FALSE, and TRUE. The missing value is retained rather than silently replaced."
+  },
+  {
+    "objectID": "blogs/Operators/operators.html#summary",
+    "href": "blogs/Operators/operators.html#summary",
+    "title": "Arithmetic, Comparison and Logical Operators in R",
+    "section": "Summary",
+    "text": "Summary\n\nArithmetic operators (+, -, *, /, ^, %%, %/%) calculate numeric results.\nComparison operators (==, !=, &lt;, &gt;, &lt;=, &gt;=) return TRUE or FALSE when values are known.\nLogical operators (&, |, !) combine or reverse conditions.\nUse & and | for element-wise checks; && and || are intended for single conditions.\nParentheses improve readability and help avoid mistakes.\nMissing values can produce NA in results. Use is.na() to check for missingness.\nIn clinical work, follow the protocol, dataset specifications, and controlled terminology for real derivations and checks."
+  },
+  {
+    "objectID": "blogs/Operators/operators.html#next-steps",
+    "href": "blogs/Operators/operators.html#next-steps",
+    "title": "Arithmetic, Comparison and Logical Operators in R",
+    "section": "Next steps",
+    "text": "Next steps\nYou have already used c() to work with several fictional participants at once. In the next post, Vectors in R, we will explore what those collections of values are, how to create and inspect them, and how R applies operations across them."
+  },
+  {
+    "objectID": "blogs/Operators/operators.html#references",
+    "href": "blogs/Operators/operators.html#references",
+    "title": "Arithmetic, Comparison and Logical Operators in R",
+    "section": "References",
+    "text": "References\n\nR Core Team. Arithmetic Operators, base R documentation.\nR Core Team. Relational Operators, base R documentation.\nR Core Team. Logical Operators, base R documentation.\nR Core Team. Missing Values, base R documentation.\nR Core Team. R Syntax and Operator Precedence.\nCDISC. Study Data Tabulation Model (SDTM).\nCDISC. Controlled Terminology."
   },
   {
     "objectID": "blogs/Vectors/vectors.html",
@@ -392,102 +511,95 @@
     "text": "References\n\nR Core Team. An Introduction to R: Simple Manipulations, Numbers and Vectors.\nR Core Team. Combine Values into a Vector or List (c()).\nR Core Team. Vectors: Creation and Coercion.\nR Core Team. Length of an Object.\nR Core Team. Missing Values (NA).\nR Core Team. The R Language Definition: Vectors, Indexing and Recycling."
   },
   {
-    "objectID": "blogs/Operators/operators.html",
-    "href": "blogs/Operators/operators.html",
-    "title": "Arithmetic, Comparison and Logical Operators in R",
+    "objectID": "blogs/RStudio/rstudio.html",
+    "href": "blogs/RStudio/rstudio.html",
+    "title": "Getting Started with RStudio",
     "section": "",
-    "text": "In the previous post, we learned how to assign values to variables. The next question is: what can we do with those values? We might calculate the change in a vital-sign measurement, check whether a participant meets an age criterion, or identify records that need review. In R, we do these things with operators.\nThis tutorial uses fictional, simplified clinical trial examples. The records are for learning R, not for making eligibility or safety decisions. Later in the series, we will learn how to apply the same ideas to full datasets.\nBy the end of this post, you’ll be able to:"
+    "text": "In the RGui post you learned how R itself works: typing code at the prompt, running scripts and installing packages. RStudio does all of that too, but puts everything you need in one window and adds many time-saving features. It’s the editor most R programmers use every day, in pharma and elsewhere.\nBy the end of this post you’ll be able to:"
   },
   {
-    "objectID": "blogs/Operators/operators.html#what-is-an-operator",
-    "href": "blogs/Operators/operators.html#what-is-an-operator",
-    "title": "Arithmetic, Comparison and Logical Operators in R",
-    "section": "1. What is an operator?",
-    "text": "1. What is an operator?\nAn operator is a symbol that tells R to perform an action with one or more values. For example, + adds numbers, &gt; tests whether one value is greater than another, and & tests whether two conditions are both true.\nLet’s set up some fictional measurements and identifiers. We will reuse these examples throughout the post.\n\n# Fictional participant and measurements\nUSUBJID &lt;- \"SYN-001\"\nAGE &lt;- 52\nTRT01A &lt;- \"Drug A\"\nBASE_SYSBP &lt;- 128\nWEEK4_SYSBP &lt;- 134\nAE_REVIEW &lt;- \"Y\"\n\nNames such as USUBJID are familiar in clinical programming, but the variables here are practice objects, not an SDTM or ADaM dataset. AE_REVIEW is a made-up review flag for this lesson, not a standard CDISC variable."
+    "objectID": "blogs/RStudio/rstudio.html#opening-rstudio",
+    "href": "blogs/RStudio/rstudio.html#opening-rstudio",
+    "title": "Getting Started with RStudio",
+    "section": "1. Opening RStudio",
+    "text": "1. Opening RStudio\nOpen RStudio, not R. On Windows, find it in the Start menu. On a Mac, open it from Applications.\nRStudio finds your R installation automatically. The Console shows the same R version message you saw in RGui, which confirms R is running inside RStudio."
   },
   {
-    "objectID": "blogs/Operators/operators.html#arithmetic-operators-performing-calculations",
-    "href": "blogs/Operators/operators.html#arithmetic-operators-performing-calculations",
-    "title": "Arithmetic, Comparison and Logical Operators in R",
-    "section": "2. Arithmetic operators: performing calculations",
-    "text": "2. Arithmetic operators: performing calculations\nArithmetic operators work with numbers. They let us add, subtract, multiply, divide, raise values to a power, and find a remainder.\n\n\n\nOperator\nMeaning\nExample\nResult\n\n\n\n\n+\nAddition\n5 + 2\n7\n\n\n-\nSubtraction\n5 - 2\n3\n\n\n*\nMultiplication\n5 * 2\n10\n\n\n/\nDivision\n5 / 2\n2.5\n\n\n^\nPower\n5 ^ 2\n25\n\n\n%%\nRemainder (modulo)\n5 %% 2\n1\n\n\n%/%\nInteger division\n5 %/% 2\n2\n\n\n\nTry them in the Console:\n\n5 + 2\n\n[1] 7\n\n5 - 2\n\n[1] 3\n\n5 * 2\n\n[1] 10\n\n5 / 2\n\n[1] 2.5\n\n5 ^ 2\n\n[1] 25\n\n5 %% 2\n\n[1] 1\n\n5 %/% 2\n\n[1] 2\n\n\nThese operators are part of base R arithmetic.\n\nCalculate change from baseline\nA common programming task is to calculate the difference between a later measurement and the baseline value. In this simplified example:\n\nSYSBP_CHG &lt;- WEEK4_SYSBP - BASE_SYSBP\nSYSBP_CHG\n\n[1] 6\n\n\nExpected result:\n[1] 6\nThe week 4 systolic blood pressure is 6 mmHg higher than the baseline measurement in this fictional example. We created a new variable, SYSBP_CHG, so the original measurements remain unchanged.\n\n\nCalculate body mass index\nWe can combine several arithmetic operators in one expression. Here the height is recorded in centimeters, so we convert it to meters first:\n\nWEIGHT_KG &lt;- 72\nHEIGHT_CM &lt;- 168\n\nBMI &lt;- WEIGHT_KG / (HEIGHT_CM / 100)^2\nround(BMI, 2)\n\n[1] 25.51\n\n\nExpected result:\n[1] 25.51\nThis is only a calculation demonstration. Real clinical derivations must follow the study’s specifications, measurement units, and analysis rules.\n\n\n\n\n\n\nNoteWhy parentheses matter\n\n\n\nIn WEIGHT_KG / (HEIGHT_CM / 100)^2, R first converts height to meters, then squares it, and finally divides weight by the result. Without the parentheses, you could calculate something quite different."
+    "objectID": "blogs/RStudio/rstudio.html#the-four-panes",
+    "href": "blogs/RStudio/rstudio.html#the-four-panes",
+    "title": "Getting Started with RStudio",
+    "section": "2. The four panes",
+    "text": "2. The four panes\nRStudio’s window is split into four areas, called panes:\n\n\n\n\n\n\n\n\n\nLeft\nRight\n\n\n\n\nTop\nSource: your scripts and documents\nEnvironment: your data and objects\n\n\nBottom\nConsole: where R runs code\nFiles / Plots / Packages / Help / Viewer\n\n\n\n\n\n\nThe four panes of the RStudio window and what each one is for\n\n\n\n\n\n\n\n\nTip\n\n\n\nThe Source pane only appears once you open or create a file. If you see just three panes, go to File → New File → R Script.\n\n\n\nSource (top left)\nThis is where you write and save code. Each open file gets its own tab. Besides R scripts (.R), you can open Quarto documents (.qmd), CSV files and many other text files here.\n\n\nConsole (bottom left)\nThis is the same R console you used in RGui. Code you run from a script is sent here, and the results appear here. You can also type quick commands directly at the &gt; prompt.\nNext to it are two more tabs:\n\nTerminal: a command line for your computer, useful for Git or Quarto commands.\nBackground Jobs: runs long scripts in the background while you keep working.\n\n\n\nEnvironment (top right)\nThe Environment tab lists every object you’ve created in your session: data frames, vectors, functions and so on. For a data frame it shows the number of rows (obs.) and columns (variables).\n\nClick the blue arrow beside a data frame to see its columns.\nClick its name to open it in a spreadsheet-style viewer.\nClick the broom icon to remove all objects.\n\nThe same pane also has:\n\nHistory: every command you’ve run. Select one and click To Console or To Source to reuse it.\nConnections: connect to databases.\nGit: appears when your project uses Git version control.\n\n\n\nFiles, Plots, Packages, Help and Viewer (bottom right)\n\n\n\n\n\n\n\nTab\nWhat it’s for\n\n\n\n\nFiles\nBrowse, open, create, rename and delete files and folders in your project\n\n\nPlots\nShows charts you create. Use the arrows to move between plots and Export to save one as an image or PDF\n\n\nPackages\nLists installed packages. Tick a box to load a package, or click Install or Update\n\n\nHelp\nShows help pages for functions\n\n\nViewer\nShows web content such as interactive tables, HTML reports and Shiny apps"
   },
   {
-    "objectID": "blogs/Operators/operators.html#comparison-operators-asking-questions-about-values",
-    "href": "blogs/Operators/operators.html#comparison-operators-asking-questions-about-values",
-    "title": "Arithmetic, Comparison and Logical Operators in R",
-    "section": "3. Comparison operators: asking questions about values",
-    "text": "3. Comparison operators: asking questions about values\nA comparison operator compares two values and produces a logical result: TRUE or FALSE.\n\n\n\nOperator\nQuestion\nExample\n\n\n\n\n==\nAre the values equal?\nAGE == 52\n\n\n!=\nAre they different?\nTRT01A != \"Placebo\"\n\n\n&gt;\nIs the left value greater?\nAGE &gt; 50\n\n\n&lt;\nIs the left value smaller?\nAGE &lt; 65\n\n\n&gt;=\nIs it greater than or equal?\nAGE &gt;= 18\n\n\n&lt;=\nIs it less than or equal?\nAGE &lt;= 65\n\n\n\nRun these statements:\n\nAGE == 52\n\n[1] TRUE\n\nAGE != 52\n\n[1] FALSE\n\nAGE &gt; 50\n\n[1] TRUE\n\nAGE &lt;= 50\n\n[1] FALSE\n\nTRT01A == \"Drug A\"\n\n[1] TRUE\n\nTRT01A == \"Placebo\"\n\n[1] FALSE\n\n\nA comparison does not change the variable being compared. It only returns a result.\n\n= and == are not the same\nThis is one of the most important beginner distinctions:\n\nAGE &lt;- 52          # Assignment: stores 52 in AGE\nAGE == 52          # Comparison: asks whether AGE equals 52\n\n[1] TRUE\n\n\n&lt;- assigns a value, whereas == tests equality. A single = can also be used for assignment in some R expressions; it is not the equality test.\n\n\nCompare character values carefully\n\nTRT01A == \"Drug A\"\n\n[1] TRUE\n\nTRT01A == \"drug a\"\n\n[1] FALSE\n\n\nThe second result is FALSE because R treats uppercase and lowercase letters differently in these examples. When analyzing coded clinical categories, use the values specified in the dataset metadata rather than guessing capitalization or spelling."
+    "objectID": "blogs/RStudio/rstudio.html#projects-keep-each-piece-of-work-in-its-own-folder",
+    "href": "blogs/RStudio/rstudio.html#projects-keep-each-piece-of-work-in-its-own-folder",
+    "title": "Getting Started with RStudio",
+    "section": "3. Projects: keep each piece of work in its own folder",
+    "text": "3. Projects: keep each piece of work in its own folder\nAn RStudio project is a folder that holds everything for one piece of work: scripts, data and outputs. Projects are the single most useful habit to build early.\nWhen you open a project, RStudio:\n\nsets the working directory to the project folder, so you never need setwd()\nreopens the scripts you had open last time\nkeeps each project’s history separate\n\n\nCreate a project\n\nGo to File → New Project…\nChoose New Directory → New Project.\nEnter a folder name, for example my_first_project, and choose where to save it.\nClick Create Project.\n\nRStudio creates the folder and a file ending in .Rproj. To reopen the project later, double-click the .Rproj file, or use File → Recent Projects. The current project’s name is shown in the top-right corner of RStudio.\n\n\n\nA simple project layout\n\n\n\n\n\n\n\n\nTipA simple project layout\n\n\n\nInside your project folder, create subfolders such as data, programs and output. Then refer to files with relative paths, such as read.csv(\"data/adsl.csv\"). Your code will then work on any computer, as long as the project folder is copied as a whole."
   },
   {
-    "objectID": "blogs/Operators/operators.html#logical-operators-combining-conditions",
-    "href": "blogs/Operators/operators.html#logical-operators-combining-conditions",
-    "title": "Arithmetic, Comparison and Logical Operators in R",
-    "section": "4. Logical operators: combining conditions",
-    "text": "4. Logical operators: combining conditions\nClinical programming often involves more than one condition. For example, a practice rule might ask whether age falls within a range and a review flag is marked \"Y\".\n\n\n\n\n\n\n\n\nOperator\nMeaning\nExample\n\n\n\n\n&\nAND: both conditions must be true\n(AGE &gt;= 18) & (AGE &lt;= 65)\n\n\n|\nOR: at least one must be true\n(AGE &lt; 18) | (AGE &gt; 65)\n\n\n!\nNOT: reverses TRUE and FALSE\n!(AGE &gt;= 18)\n\n\n\n\nAND (&)\n\n(AGE &gt;= 18) & (AGE &lt;= 65)\n\n[1] TRUE\n\n\nExpected result:\n[1] TRUE\nBoth comparisons are true for the fictional value AGE &lt;- 52.\n\n\nOR (|)\n\n(AGE &lt; 18) | (AGE &gt; 65)\n\n[1] FALSE\n\n\nExpected result:\n[1] FALSE\nNeither comparison is true.\n\n\nNOT (!)\n\n!(TRT01A == \"Placebo\")\n\n[1] TRUE\n\n\nExpected result:\n[1] TRUE\nTRT01A is \"Drug A\", so it is not equal to \"Placebo\".\n\n\nCombine conditions for a simple review check\nThe example below is a made-up review rule, not a protocol-specified inclusion/exclusion criterion:\n\nNEEDS_REVIEW &lt;- (AGE &gt;= 50) & (AE_REVIEW == \"Y\")\nNEEDS_REVIEW\n\n[1] TRUE\n\n\nExpected result:\n[1] TRUE\nNotice that AE_REVIEW contains \"Y\", a character value, not the logical value TRUE. We explicitly compare it with \"Y\" to obtain a logical condition.\n\n\n\n\n\n\nImportantClinical flags are not automatically R logical values\n\n\n\nA variable containing \"Y\" or \"N\" is usually a character variable in R. Use expressions such as AE_REVIEW == \"Y\" when forming a condition. Do not silently replace a study’s controlled terminology or flag conventions with TRUE/FALSE."
+    "objectID": "blogs/RStudio/rstudio.html#writing-and-running-scripts",
+    "href": "blogs/RStudio/rstudio.html#writing-and-running-scripts",
+    "title": "Getting Started with RStudio",
+    "section": "4. Writing and running scripts",
+    "text": "4. Writing and running scripts\n\nCreate a script\nGo to File → New File → R Script (or press Ctrl + Shift + N). Type:\n# My first RStudio script\nages &lt;- c(45, 62, 38, 51, 70)\nmean(ages)\nsummary(ages)\nhist(ages, main = \"Age distribution\", xlab = \"Age (years)\")\n\n\nRun code\n\n\n\n\n\n\n\n\nTo run…\nWindows\nMac\n\n\n\n\nThe current line, or the lines you’ve selected\nCtrl + Enter\nCmd + Return\n\n\nThe whole script\nCtrl + Alt + R\nCmd + Option + R\n\n\nThe whole script, using the Source button\nCtrl + Shift + S\nCmd + Shift + S\n\n\n\nYou can also click the Run button at the top of the Source pane.\nAfter running the script above, you’ll see the results in the Console, ages listed in the Environment tab, and a histogram in the Plots tab: all four panes working together.\n\n\nSave the script\nPress Ctrl + S (Cmd + S on a Mac) and give it a name, for example first_script.R. An unsaved script shows its name in red with an asterisk in the tab.\n\n\nHelpful editor features\n\nCode completion: start typing a function or object name and press Tab to see suggestions. Inside a function’s brackets, Tab lists its arguments.\nInstant help: put your cursor on a function name and press F1 to open its help page.\nBracket matching: RStudio adds closing brackets and quotes for you, and highlights matching pairs.\nError markers: a red cross in the margin warns you about a syntax error before you run the code.\nSection headings: a comment ending in four dashes, such as # Load data ----, creates a section you can jump to from the outline (the ≡ button at the top right of the Source pane)."
   },
   {
-    "objectID": "blogs/Operators/operators.html#versus-and-versus",
-    "href": "blogs/Operators/operators.html#versus-and-versus",
-    "title": "Arithmetic, Comparison and Logical Operators in R",
-    "section": "5. & versus &&, and | versus ||",
-    "text": "5. & versus &&, and | versus ||\nR has two versions of AND and OR. They are used in different situations:\n\n& and | compare values element by element, which is useful when checking several records.\n&& and || evaluate a single overall condition, short-circuiting when the outcome is already known. They are commonly used in if statements.\n\nFor example, suppose we have three fictional ages:\n\nAGES &lt;- c(17, 52, 70)\n\nAGES &gt;= 18 & AGES &lt;= 65\n\n[1] FALSE  TRUE FALSE\n\n\nExpected output:\n[1] FALSE  TRUE FALSE\nEach age receives its own result. This behavior becomes especially useful when we learn about vectors and data frames.\nFor one participant, && can also be appropriate:\n\n(AGE &gt;= 18) && (AGE &lt;= 65)\n\n[1] TRUE\n\n\nExpected output:\n[1] TRUE\n\n\n\n\n\n\nWarning\n\n\n\nDo not use && or || expecting one result per row of a dataset. They require single-length logical conditions in modern R. Use & and | for element-wise comparisons."
+    "objectID": "blogs/RStudio/rstudio.html#importing-data-without-code",
+    "href": "blogs/RStudio/rstudio.html#importing-data-without-code",
+    "title": "Getting Started with RStudio",
+    "section": "5. Importing data without code",
+    "text": "5. Importing data without code\nThe Environment tab has an Import Dataset button. It can read:\n\nFrom Text (base) or From Text (readr): CSV and other text files\nFrom Excel: .xls and .xlsx files\nFrom SAS, From SPSS and From Stata: statistical software files\n\nA preview window lets you check the data and the column types. The Code Preview box at the bottom shows the R code that does the import. Copy it into your script, so the import is saved and can be rerun.\nFor example, importing a SAS dataset generates code like this:\nlibrary(haven)\nadsl &lt;- read_sas(\"data/adsl.sas7bdat\")\nView(adsl)"
   },
   {
-    "objectID": "blogs/Operators/operators.html#operator-precedence-which-part-runs-first",
-    "href": "blogs/Operators/operators.html#operator-precedence-which-part-runs-first",
-    "title": "Arithmetic, Comparison and Logical Operators in R",
-    "section": "6. Operator precedence: which part runs first?",
-    "text": "6. Operator precedence: which part runs first?\nWhen an expression contains several operators, R follows rules about evaluation order. Arithmetic operators such as ^, *, and / are applied before + and -. Logical AND has higher precedence than logical OR.\nFor example:\n\n2 + 3 * 4\n\n[1] 14\n\n(2 + 3) * 4\n\n[1] 20\n\n\nExpected results are 14 and 20, respectively.\nFor clinical checks, use parentheses even when you know the precedence rules:\n\nIS_ADULT &lt;- AGE &gt;= 18\nIS_ACTIVE &lt;- TRT01A == \"Drug A\"\n\n(IS_ADULT & IS_ACTIVE) | (AE_REVIEW == \"Y\")\n\n[1] TRUE\n\n\nThe parentheses make your intent clearer to people reviewing the program. See the R language syntax reference for the complete precedence rules."
+    "objectID": "blogs/RStudio/rstudio.html#settings-to-change-on-day-one",
+    "href": "blogs/RStudio/rstudio.html#settings-to-change-on-day-one",
+    "title": "Getting Started with RStudio",
+    "section": "6. Settings to change on day one",
+    "text": "6. Settings to change on day one\nOpen Tools → Global Options… (on a Mac, also under RStudio → Settings…).\n\nDon’t save your workspace\nGo to General → Basic and:\n\nuntick “Restore .RData into workspace at startup”\nset “Save workspace to .RData on exit” to Never\n\nEach session then starts clean, and everything you need comes from your saved scripts. This is the same advice as in the RGui post: it makes your work reproducible, which is essential in regulated pharma work.\n\n\nOther useful settings\n\n\n\n\n\n\n\n\nWhere\nSetting\nWhy\n\n\n\n\nAppearance\nEditor theme and font size\nA dark theme such as Tomorrow Night is easier on the eyes for long sessions\n\n\nCode → Editing\nUse native pipe operator\nMakes the pipe shortcut insert R’s built-in pipe instead of %&gt;% (needs R 4.1 or later)\n\n\nCode → Display\nUse rainbow parentheses\nGives each pair of brackets its own colour, which makes nested code easier to read\n\n\nPane Layout\nChoose what goes in each pane\nMove panes and tabs to suit the way you work"
   },
   {
-    "objectID": "blogs/Operators/operators.html#what-happens-with-missing-values-na",
-    "href": "blogs/Operators/operators.html#what-happens-with-missing-values-na",
-    "title": "Arithmetic, Comparison and Logical Operators in R",
-    "section": "7. What happens with missing values (NA)?",
-    "text": "7. What happens with missing values (NA)?\nClinical data may contain measurements that were not collected or are unavailable. In R, a missing value is represented by NA.\nTry comparing a missing result:\n\nLBSTRESN &lt;- NA_real_\nLBSTRESN &gt; 10\n\n[1] NA\n\n\nExpected output:\n[1] NA\nR cannot determine whether a missing value is greater than 10. Also, NA == NA returns NA, not TRUE. To test for missingness, use is.na():\n\nis.na(LBSTRESN)\n\n[1] TRUE\n\n!is.na(LBSTRESN)\n\n[1] FALSE\n\n\nExpected results are TRUE and FALSE.\n\nWhat if one logical condition is missing?\n\nNA & FALSE\n\n[1] FALSE\n\nNA & TRUE\n\n[1] NA\n\nNA | TRUE\n\n[1] TRUE\n\nNA | FALSE\n\n[1] NA\n\n\nExpected results, in order:\n[1] FALSE\n[1] NA\n[1] TRUE\n[1] NA\nWhy? With FALSE AND anything, the combined result is already false. Similarly, TRUE OR anything is already true. In the other two cases, the missing value could change the answer.\n\n\n\n\n\n\nTipA beginner-friendly missing-value check\n\n\n\nBefore making a numeric comparison, ask whether a result is available:\n\nRESULT_AVAILABLE &lt;- !is.na(LBSTRESN)\nRESULT_AVAILABLE\n\n[1] FALSE\n\n\nFor study programming, the handling of missing results must follow the analysis specifications. Do not automatically replace missing clinical values with zero."
+    "objectID": "blogs/RStudio/rstudio.html#keyboard-shortcuts-worth-learning",
+    "href": "blogs/RStudio/rstudio.html#keyboard-shortcuts-worth-learning",
+    "title": "Getting Started with RStudio",
+    "section": "7. Keyboard shortcuts worth learning",
+    "text": "7. Keyboard shortcuts worth learning\n\n\n\n\n\n\n\n\nAction\nWindows\nMac\n\n\n\n\nRun current line or selection\nCtrl + Enter\nCmd + Return\n\n\nRun whole script\nCtrl + Alt + R\nCmd + Option + R\n\n\nNew R script\nCtrl + Shift + N\nCmd + Shift + N\n\n\nSave\nCtrl + S\nCmd + S\n\n\nInsert assignment arrow &lt;-\nAlt + -\nOption + -\n\n\nInsert pipe\nCtrl + Shift + M\nCmd + Shift + M\n\n\nComment or uncomment lines\nCtrl + Shift + C\nCmd + Shift + C\n\n\nReformat selected code\nCtrl + Shift + A\nCmd + Shift + A\n\n\nClear the console\nCtrl + L\nCtrl + L\n\n\nMove cursor to Source / Console\nCtrl + 1 / Ctrl + 2\nCtrl + 1 / Ctrl + 2\n\n\nHelp for function under cursor\nF1\nF1\n\n\nShow all shortcuts\nAlt + Shift + K\nOption + Shift + K"
   },
   {
-    "objectID": "blogs/Operators/operators.html#common-beginner-mistakes",
-    "href": "blogs/Operators/operators.html#common-beginner-mistakes",
-    "title": "Arithmetic, Comparison and Logical Operators in R",
-    "section": "8. Common beginner mistakes",
-    "text": "8. Common beginner mistakes\n\n\n\n\n\n\n\nMistake\nBetter approach\n\n\n\n\nUsing = when you mean equality\nUse == to test equality.\n\n\nForgetting parentheses in a combined condition\nWrite (AGE &gt;= 18) & (AGE &lt;= 65).\n\n\nTreating \"Y\" like logical TRUE\nTest AE_REVIEW == \"Y\".\n\n\nUsing && to check several records\nUse & for element-wise checks.\n\n\nComparing a missing value with == NA\nUse is.na(value).\n\n\nAssuming recorded values are always valid numbers\nInspect data types and missingness before calculations."
+    "objectID": "blogs/RStudio/rstudio.html#beyond-scripts-quarto-documents",
+    "href": "blogs/RStudio/rstudio.html#beyond-scripts-quarto-documents",
+    "title": "Getting Started with RStudio",
+    "section": "8. Beyond scripts: Quarto documents",
+    "text": "8. Beyond scripts: Quarto documents\nRStudio can also create Quarto documents (.qmd), which mix text and R code to produce reports in HTML, Word or PDF. Go to File → New File → Quarto Document…, write your text and code, and click Render.\nThis blog is itself written in Quarto documents. Reports like this are a great way to share an analysis with its code and results together. We’ll cover Quarto in a future post."
   },
   {
-    "objectID": "blogs/Operators/operators.html#clinical-programming-note",
-    "href": "blogs/Operators/operators.html#clinical-programming-note",
-    "title": "Arithmetic, Comparison and Logical Operators in R",
-    "section": "9. Clinical programming note",
-    "text": "9. Clinical programming note\nArithmetic, comparison and logical operators are building blocks for derivations and data checks. Clinical datasets have formal metadata, controlled terminology, and study-specific programming rules; the beginner examples above are not a replacement for those specifications.\nFor example:\n\nThe change-from-baseline calculation above illustrates subtraction, but a real analysis requires a defined baseline selection rule and visit mapping.\nComparing AGE with an example threshold illustrates logical conditions, but actual eligibility criteria come from the study protocol and must be implemented precisely.\nCharacter flags such as \"Y\" or \"N\" should be interpreted according to the variable’s metadata and applicable standards.\n\nWe will study SDTM and ADaM structures in detail later. For now, focus on understanding what each R expression does and returns."
+    "objectID": "blogs/RStudio/rstudio.html#rgui-and-rstudio-compared",
+    "href": "blogs/RStudio/rstudio.html#rgui-and-rstudio-compared",
+    "title": "Getting Started with RStudio",
+    "section": "9. RGui and RStudio compared",
+    "text": "9. RGui and RStudio compared\n\n\n\n\n\n\n\n\nTask\nRGui\nRStudio\n\n\n\n\nRun code\nConsole or script window\nConsole or Source pane\n\n\nRun current line\nCtrl + R\nCtrl + Enter\n\n\nSee your objects\nls()\nEnvironment tab\n\n\nView a data frame\nView() in a separate window\nClick its name in Environment\n\n\nPlots\nSeparate graphics window\nPlots tab, with history and Export\n\n\nInstall packages\nPackages menu\nPackages tab, or install.packages()\n\n\nOrganise work\nSet the working folder by hand\nProjects set it automatically\n\n\nCode completion and error checking\nBasic\nBuilt in"
   },
   {
-    "objectID": "blogs/Operators/operators.html#try-it-yourself",
-    "href": "blogs/Operators/operators.html#try-it-yourself",
-    "title": "Arithmetic, Comparison and Logical Operators in R",
+    "objectID": "blogs/RStudio/rstudio.html#try-it-yourself",
+    "href": "blogs/RStudio/rstudio.html#try-it-yourself",
+    "title": "Getting Started with RStudio",
     "section": "10. Try it yourself",
-    "text": "10. Try it yourself\nOpen a clean R script and run this fictional practice dataset:\n\n# Three fictional participants\nUSUBJID &lt;- c(\"SYN-001\", \"SYN-002\", \"SYN-003\")\nAGE &lt;- c(52, 17, 70)\nBASE_SYSBP &lt;- c(128, 120, 142)\nWEEK4_SYSBP &lt;- c(134, 118, NA)\nAE_REVIEW &lt;- c(\"Y\", \"N\", \"Y\")\n\nPart A: Arithmetic\n\nCalculate WEEK4_SYSBP - BASE_SYSBP and save it as SYSBP_CHG.\nPrint SYSBP_CHG. What do you observe for the third participant?\n\nPart B: Comparisons\n\nCheck which ages satisfy AGE &gt;= 18.\nCheck which records have AE_REVIEW == \"Y\".\n\nPart C: Combining conditions\n\nFind participants whose age is at least 18 and whose review flag is \"Y\".\nCheck which week 4 blood-pressure results are missing with is.na().\n\nPart D: Think before running\nPredict the result of:\n\n(AGE &gt;= 18) & (AE_REVIEW == \"Y\")\n\n[1]  TRUE FALSE  TRUE\n\n\nThen run it and compare with your prediction.\n\n\n\n\n\n\nNoteCheck your work\n\n\n\n\n\n\nSYSBP_CHG &lt;- WEEK4_SYSBP - BASE_SYSBP\nSYSBP_CHG\n\n[1]  6 -2 NA\n\nAGE &gt;= 18\n\n[1]  TRUE FALSE  TRUE\n\nAE_REVIEW == \"Y\"\n\n[1]  TRUE FALSE  TRUE\n\n(AGE &gt;= 18) & (AE_REVIEW == \"Y\")\n\n[1]  TRUE FALSE  TRUE\n\nis.na(WEEK4_SYSBP)\n\n[1] FALSE FALSE  TRUE\n\n\nThe change values are 6, -2, and NA. The combined review condition returns TRUE, FALSE, and TRUE. The missing value is retained rather than silently replaced."
+    "text": "10. Try it yourself\n\nCreate a new project called rstudio_practice.\nIn the Files tab, create a folder called programs.\nCreate a new R script and enter:\n\nadsl &lt;- data.frame(\n  USUBJID = c(\"01-001\", \"01-002\", \"01-003\", \"01-004\"),\n  TRT01A  = c(\"Placebo\", \"Drug A\", \"Placebo\", \"Drug A\"),\n  AGE     = c(45, 62, 38, 51)\n)\n\nsummary(adsl$AGE)\ntable(adsl$TRT01A)\nbarplot(table(adsl$TRT01A), main = \"Subjects per treatment\")\n\nSave it as programs/practice.R and run the whole script.\nFind adsl in the Environment tab and click its name to view it.\nExport the bar chart from the Plots tab as a PNG file.\nClose RStudio, reopen the project from its .Rproj file, and check that your script reopens."
   },
   {
-    "objectID": "blogs/Operators/operators.html#summary",
-    "href": "blogs/Operators/operators.html#summary",
-    "title": "Arithmetic, Comparison and Logical Operators in R",
+    "objectID": "blogs/RStudio/rstudio.html#summary",
+    "href": "blogs/RStudio/rstudio.html#summary",
+    "title": "Getting Started with RStudio",
     "section": "Summary",
-    "text": "Summary\n\nArithmetic operators (+, -, *, /, ^, %%, %/%) calculate numeric results.\nComparison operators (==, !=, &lt;, &gt;, &lt;=, &gt;=) return TRUE or FALSE when values are known.\nLogical operators (&, |, !) combine or reverse conditions.\nUse & and | for element-wise checks; && and || are intended for single conditions.\nParentheses improve readability and help avoid mistakes.\nMissing values can produce NA in results. Use is.na() to check for missingness.\nIn clinical work, follow the protocol, dataset specifications, and controlled terminology for real derivations and checks."
+    "text": "Summary\n\nRStudio has four panes: Source, Console, Environment and Files/Plots/Packages/Help.\nUse a project for each piece of work, so the working folder is always set correctly.\nWrite code in scripts and run it with Ctrl + Enter.\nTurn off saving and restoring .RData, so every session starts clean.\nLearn a few shortcuts: Ctrl + Enter, Alt + -, Ctrl + Shift + M and F1."
   },
   {
-    "objectID": "blogs/Operators/operators.html#next-steps",
-    "href": "blogs/Operators/operators.html#next-steps",
-    "title": "Arithmetic, Comparison and Logical Operators in R",
+    "objectID": "blogs/RStudio/rstudio.html#next-steps",
+    "href": "blogs/RStudio/rstudio.html#next-steps",
+    "title": "Getting Started with RStudio",
     "section": "Next steps",
-    "text": "Next steps\nYou have already used c() to work with several fictional participants at once. In the next post, Vectors in R, we will explore what those collections of values are, how to create and inspect them, and how R applies operations across them."
-  },
-  {
-    "objectID": "blogs/Operators/operators.html#references",
-    "href": "blogs/Operators/operators.html#references",
-    "title": "Arithmetic, Comparison and Logical Operators in R",
-    "section": "References",
-    "text": "References\n\nR Core Team. Arithmetic Operators, base R documentation.\nR Core Team. Relational Operators, base R documentation.\nR Core Team. Logical Operators, base R documentation.\nR Core Team. Missing Values, base R documentation.\nR Core Team. R Syntax and Operator Precedence.\nCDISC. Study Data Tabulation Model (SDTM).\nCDISC. Controlled Terminology."
+    "text": "Next steps\nNow that your workspace is set up, the next post covers the building blocks of R: objects, vectors, data types and missing values."
   },
   {
     "objectID": "blogs/Install/install.html",
