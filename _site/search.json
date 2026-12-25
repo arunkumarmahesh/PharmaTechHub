@@ -399,6 +399,76 @@
     "text": "References\n\nR Core Team. Arithmetic Operators, base R documentation.\nR Core Team. Relational Operators, base R documentation.\nR Core Team. Logical Operators, base R documentation.\nR Core Team. Missing Values, base R documentation.\nR Core Team. R Syntax and Operator Precedence.\nCDISC. Study Data Tabulation Model (SDTM).\nCDISC. Controlled Terminology."
   },
   {
+    "objectID": "BLOG_WRITING_GUIDELINES.html",
+    "href": "BLOG_WRITING_GUIDELINES.html",
+    "title": "PharmaTechHub Blog Writing and Publishing Rules",
+    "section": "",
+    "text": "This is the standing editorial checklist for all future PharmaTechHub articles. Read it before writing each new blog, and complete the publication checks before reporting success.\n\n\n\nTeach R from scratch first; SAS-to-R migration is a later track.\nFollow the existing sequence without repeating already-published topics.\nUse fictional clinical trial examples, preferably CDISC/SDTM/ADaM-inspired, while accurately distinguishing these standards.\nExplain unfamiliar terminology. Do not present teaching simplifications as official CDISC requirements.\nNext planned article after Blog 9 (Missing Values): Blog 10, Factors in R.\n\n\n\n\n\nYAML metadata (title, description, author, intended publication date, categories, image, TOC)\nIntroduction linked to the preceding lesson\nLearning objectives\nNumbered beginner-friendly explanations and runnable R examples\nRelevant common mistakes and callouts\nClinical Programming Note\nTry It Yourself exercises (one practice section only)\nSummary\nNext Steps\nReferences\n\nNo separate PharmaTechHub Challenge section. Keep practice inside Try It Yourself.\n\n\n\n\nClear, concise, professional, and friendly. Explain what code does and why.\nShow accurate expected outputs, and validate calculations.\nPrefer base R for foundational lessons. Keep examples self-contained and reproducible.\nUse synthetic identifiers (SYN-001, etc.); never imply training data are real patients.\nAvoid unnecessary theory, repetitive filler, and unexplained packages.\nMake study-dependent rules explicit, especially baseline selection, missing-data handling, visit windows, and population flags.\nDistinguish SDTM character date/time variables from R Date objects; avoid misleading examples.\n\n\n\n\n\nEach blog must have one cover image in the simple pastel, clean clinical-data style used for Data Types and Variables.\nLight background, restrained colors, readable text, simple data table and at most a few concept labels. No flashy or overcrowded graphics.\nDo not repeat the cover as an unnecessary figure inside the article.\nDo not publish an SVG solely because it was saved to GitHub. Validate its XML syntax and preview its rendered appearance first.\nUse the exact SVG namespace http://&lt;scrubbed-url-domain&gt;/2000/svg%60 and properly escape XML special characters (&,&lt;,&gt;`) in content and attributes.\nCheck the actual committed SVG file, not just the intended source string. If the repository tool modifies or sanitizes XML, verify the raw committed file and correct it.\nTest both the GitHub preview (where available) and the direct image URL/browser display. A valid-looking source is not proof that the image renders.\nConfirm the Quarto image: field points to the exact committed filename and case-sensitive path.\nIf image generation was used, keep Visual in this file was generated with Microsoft Copilot. in a non-visible source comment or appropriate source location, not as a visible end-of-blog Image source section.\n\n\n\n\n\nAuthor must be Arun Kumar Mahesh.\nNever copy the date from the preceding blog or use a hardcoded template date. Verify the actual intended publication date in the user’s timezone (India, IST) immediately before committing.\nConfirm the final .qmd YAML date after GitHub commit, not merely in the draft.\nVerify the date displayed on the website listing and the article page after deployment.\nThe previous error to avoid: Blog 9 accidentally displayed 2026-12-12 when the intended publication date was 2026-12-25.\n\n\n\n\n---\ntitle: \"Understanding [Topic] in R\"\ndescription: \"Specific learning outcome with clinical programming context.\"\nauthor: \"Arun Kumar Mahesh\"\ndate: YYYY-MM-DD  # replace with VERIFIED intended publication date\ncategories: [R, R Basics, Clinical Trials]\nimage: topic-clinical-trials.svg\ntoc: true\ntoc-depth: 3\nexecute:\n  echo: true\n  warning: false\n---\n\n\n\n\nPrefer official R manuals, Posit documentation, and CDISC standards.\nVerify each URL and claim; avoid broken or placeholder links.\nKeep references at the end and link directly to the relevant documentation.\n\n\n\n\n\nInspect the current GitHub repository, existing blog style, and next curriculum topic.\nWrite the .qmd and create a matching simple SVG cover.\nValidate R code, output, Quarto syntax, references, relative links, and SVG XML.\nRender the article and preview its image locally if possible.\nCommit directly to main; do not create a separate branch.\nReopen both committed files and verify date, author, cover path, image source, and article content.\nCheck build/deployment status and inspect the live website article and blog listing, including image, date, author, figures, and links.\nIf live checks cannot be completed, report that clearly. Never call the website verified based only on a successful GitHub commit.\n\n\n\n\n\nCorrect article title, author, and verified publication date\nOne clean cover SVG that parses and renders successfully\nImage path and case match the committed asset\nNo broken figures or redundant cover image\nRunnable R examples and accurate expected outputs\nClinical Programming Note and one Try It Yourself section\nSummary, Next Steps, and valid References\nNo visible end-of-article AI image attribution block\nBoth files committed to main and reopened\nWebsite listing and article page visually checked after deployment, or explicitly marked not verified\n\nGolden rule: PharmaTechHub should feel like learning R through clinical trial programming, with dependable publication quality, not generic tutorials or repeated avoidable date and image mistakes."
+  },
+  {
+    "objectID": "BLOG_WRITING_GUIDELINES.html#audience-and-curriculum",
+    "href": "BLOG_WRITING_GUIDELINES.html#audience-and-curriculum",
+    "title": "PharmaTechHub Blog Writing and Publishing Rules",
+    "section": "",
+    "text": "Teach R from scratch first; SAS-to-R migration is a later track.\nFollow the existing sequence without repeating already-published topics.\nUse fictional clinical trial examples, preferably CDISC/SDTM/ADaM-inspired, while accurately distinguishing these standards.\nExplain unfamiliar terminology. Do not present teaching simplifications as official CDISC requirements.\nNext planned article after Blog 9 (Missing Values): Blog 10, Factors in R."
+  },
+  {
+    "objectID": "BLOG_WRITING_GUIDELINES.html#standard-article-layout",
+    "href": "BLOG_WRITING_GUIDELINES.html#standard-article-layout",
+    "title": "PharmaTechHub Blog Writing and Publishing Rules",
+    "section": "",
+    "text": "YAML metadata (title, description, author, intended publication date, categories, image, TOC)\nIntroduction linked to the preceding lesson\nLearning objectives\nNumbered beginner-friendly explanations and runnable R examples\nRelevant common mistakes and callouts\nClinical Programming Note\nTry It Yourself exercises (one practice section only)\nSummary\nNext Steps\nReferences\n\nNo separate PharmaTechHub Challenge section. Keep practice inside Try It Yourself."
+  },
+  {
+    "objectID": "BLOG_WRITING_GUIDELINES.html#writing-quality",
+    "href": "BLOG_WRITING_GUIDELINES.html#writing-quality",
+    "title": "PharmaTechHub Blog Writing and Publishing Rules",
+    "section": "",
+    "text": "Clear, concise, professional, and friendly. Explain what code does and why.\nShow accurate expected outputs, and validate calculations.\nPrefer base R for foundational lessons. Keep examples self-contained and reproducible.\nUse synthetic identifiers (SYN-001, etc.); never imply training data are real patients.\nAvoid unnecessary theory, repetitive filler, and unexplained packages.\nMake study-dependent rules explicit, especially baseline selection, missing-data handling, visit windows, and population flags.\nDistinguish SDTM character date/time variables from R Date objects; avoid misleading examples."
+  },
+  {
+    "objectID": "BLOG_WRITING_GUIDELINES.html#visual-design-and-svg-validation-mandatory",
+    "href": "BLOG_WRITING_GUIDELINES.html#visual-design-and-svg-validation-mandatory",
+    "title": "PharmaTechHub Blog Writing and Publishing Rules",
+    "section": "",
+    "text": "Each blog must have one cover image in the simple pastel, clean clinical-data style used for Data Types and Variables.\nLight background, restrained colors, readable text, simple data table and at most a few concept labels. No flashy or overcrowded graphics.\nDo not repeat the cover as an unnecessary figure inside the article.\nDo not publish an SVG solely because it was saved to GitHub. Validate its XML syntax and preview its rendered appearance first.\nUse the exact SVG namespace http://&lt;scrubbed-url-domain&gt;/2000/svg%60 and properly escape XML special characters (&,&lt;,&gt;`) in content and attributes.\nCheck the actual committed SVG file, not just the intended source string. If the repository tool modifies or sanitizes XML, verify the raw committed file and correct it.\nTest both the GitHub preview (where available) and the direct image URL/browser display. A valid-looking source is not proof that the image renders.\nConfirm the Quarto image: field points to the exact committed filename and case-sensitive path.\nIf image generation was used, keep Visual in this file was generated with Microsoft Copilot. in a non-visible source comment or appropriate source location, not as a visible end-of-blog Image source section."
+  },
+  {
+    "objectID": "BLOG_WRITING_GUIDELINES.html#date-and-author-rules-mandatory",
+    "href": "BLOG_WRITING_GUIDELINES.html#date-and-author-rules-mandatory",
+    "title": "PharmaTechHub Blog Writing and Publishing Rules",
+    "section": "",
+    "text": "Author must be Arun Kumar Mahesh.\nNever copy the date from the preceding blog or use a hardcoded template date. Verify the actual intended publication date in the user’s timezone (India, IST) immediately before committing.\nConfirm the final .qmd YAML date after GitHub commit, not merely in the draft.\nVerify the date displayed on the website listing and the article page after deployment.\nThe previous error to avoid: Blog 9 accidentally displayed 2026-12-12 when the intended publication date was 2026-12-25."
+  },
+  {
+    "objectID": "BLOG_WRITING_GUIDELINES.html#quarto-front-matter-template",
+    "href": "BLOG_WRITING_GUIDELINES.html#quarto-front-matter-template",
+    "title": "PharmaTechHub Blog Writing and Publishing Rules",
+    "section": "",
+    "text": "---\ntitle: \"Understanding [Topic] in R\"\ndescription: \"Specific learning outcome with clinical programming context.\"\nauthor: \"Arun Kumar Mahesh\"\ndate: YYYY-MM-DD  # replace with VERIFIED intended publication date\ncategories: [R, R Basics, Clinical Trials]\nimage: topic-clinical-trials.svg\ntoc: true\ntoc-depth: 3\nexecute:\n  echo: true\n  warning: false\n---"
+  },
+  {
+    "objectID": "BLOG_WRITING_GUIDELINES.html#references",
+    "href": "BLOG_WRITING_GUIDELINES.html#references",
+    "title": "PharmaTechHub Blog Writing and Publishing Rules",
+    "section": "",
+    "text": "Prefer official R manuals, Posit documentation, and CDISC standards.\nVerify each URL and claim; avoid broken or placeholder links.\nKeep references at the end and link directly to the relevant documentation."
+  },
+  {
+    "objectID": "BLOG_WRITING_GUIDELINES.html#publishing-process-main-branch-only",
+    "href": "BLOG_WRITING_GUIDELINES.html#publishing-process-main-branch-only",
+    "title": "PharmaTechHub Blog Writing and Publishing Rules",
+    "section": "",
+    "text": "Inspect the current GitHub repository, existing blog style, and next curriculum topic.\nWrite the .qmd and create a matching simple SVG cover.\nValidate R code, output, Quarto syntax, references, relative links, and SVG XML.\nRender the article and preview its image locally if possible.\nCommit directly to main; do not create a separate branch.\nReopen both committed files and verify date, author, cover path, image source, and article content.\nCheck build/deployment status and inspect the live website article and blog listing, including image, date, author, figures, and links.\nIf live checks cannot be completed, report that clearly. Never call the website verified based only on a successful GitHub commit."
+  },
+  {
+    "objectID": "BLOG_WRITING_GUIDELINES.html#release-gate-do-not-declare-publication-visually-complete-until",
+    "href": "BLOG_WRITING_GUIDELINES.html#release-gate-do-not-declare-publication-visually-complete-until",
+    "title": "PharmaTechHub Blog Writing and Publishing Rules",
+    "section": "",
+    "text": "Correct article title, author, and verified publication date\nOne clean cover SVG that parses and renders successfully\nImage path and case match the committed asset\nNo broken figures or redundant cover image\nRunnable R examples and accurate expected outputs\nClinical Programming Note and one Try It Yourself section\nSummary, Next Steps, and valid References\nNo visible end-of-article AI image attribution block\nBoth files committed to main and reopened\nWebsite listing and article page visually checked after deployment, or explicitly marked not verified\n\nGolden rule: PharmaTechHub should feel like learning R through clinical trial programming, with dependable publication quality, not generic tutorials or repeated avoidable date and image mistakes."
+  },
+  {
     "objectID": "blogs/Vectors/vectors.html",
     "href": "blogs/Vectors/vectors.html",
     "title": "Understanding Vectors in R Using Clinical Trial Examples",
