@@ -2,7 +2,7 @@
 title: "Understanding Missing Values (NA) in R"
 description: "Learn to identify, count, and handle missing values in R with practical, fictional clinical trial examples."
 author: "Arun Kumar Mahesh"
-date: 2026-12-12
+date: 2026-12-25
 categories: [R, R Basics, Clinical Trials]
 image: missing-values-clinical-trials.svg
 toc: true
