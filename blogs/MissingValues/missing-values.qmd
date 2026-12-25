@@ -1,0 +1,319 @@
+---
+title: "Understanding Missing Values (NA) in R"
+description: "Learn to identify, count, and handle missing values in R with practical, fictional clinical trial examples."
+author: "Arun Kumar Mahesh"
+date: 2026-12-12
+categories: [R, R Basics, Clinical Trials]
+image: missing-values-clinical-trials.svg
+toc: true
+toc-depth: 3
+execute:
+  echo: true
+  warning: false
+---
+
+<!-- Visual in this file was generated with Microsoft Copilot. -->
+
+In our [previous article](../Vectors/vectors.qmd), we learned how to store and calculate with several values using vectors. But clinical data are rarely complete: a participant may miss a visit, a laboratory test may not be collected, or a result may be unavailable. Before calculating summaries, we need to recognize **missing values** correctly.
+
+This lesson uses **fictional training data**, not actual patient records or study-specific missing-data rules.
+
+By the end of this article, you will be able to:
+
+- recognize `NA`, `NaN`, and `NULL` in R
+- identify and count missing observations
+- understand how missing values affect comparisons and calculations
+- use `na.rm`, `complete.cases()`, and careful replacement techniques
+- recognize why clinical missingness must be handled according to study specifications
+
+::: {.callout-tip}
+## Practice in RStudio
+Run the examples in the RStudio Console or a new R script. All examples use **base R**; no additional packages are needed.
+:::
+
+## 1. What is a missing value?
+
+In R, `NA` means a value is **not available**. It is not the same as zero, an empty string, or the text `"NA"`.
+
+```{r}
+AGE <- c(45, NA, 62, 38)
+AGE
+```
+
+Expected output:
+
+```text
+[1] 45 NA 62 38
+```
+
+The second age is missing. We know the vector has four positions, but the value at position two is unavailable.
+
+## 2. `NA`, `NaN`, and `NULL`: what is different?
+
+| Value | Meaning | Example |
+|---|---|---|
+| `NA` | Missing or unavailable value | `c(120, NA, 135)` |
+| `NaN` | Undefined numeric result (Not a Number) | `0 / 0` |
+| `NULL` | Absence of a value or object component | `NULL` |
+
+```{r}
+is.na(NA)
+is.nan(NaN)
+length(NULL)
+```
+
+Expected results: `TRUE`, `TRUE`, and `0`.
+
+::: {.callout-note}
+## A useful distinction
+`is.na(NaN)` is also `TRUE`, but `is.nan(NA)` is `FALSE`. Use `is.nan()` when you specifically need to identify undefined numeric results.
+:::
+
+## 3. Missing values in clinical trial vectors
+
+Consider fictional laboratory results collected at a follow-up visit:
+
+```{r}
+USUBJID <- c("SYN-001", "SYN-002", "SYN-003", "SYN-004")
+AVAL <- c(120, NA_real_, 135, 128)
+
+AVAL
+```
+
+| USUBJID | AVAL |
+|---|---:|
+| SYN-001 | 120 |
+| SYN-002 | Missing |
+| SYN-003 | 135 |
+| SYN-004 | 128 |
+
+`NA_real_` is a numeric missing value. The shorter `NA` also works in this numeric vector.
+
+## 4. Find missing values with `is.na()`
+
+```{r}
+is.na(AVAL)
+```
+
+Expected output:
+
+```text
+[1] FALSE TRUE FALSE FALSE
+```
+
+To display the identifiers with missing results:
+
+```{r}
+USUBJID[is.na(AVAL)]
+```
+
+Expected output:
+
+```text
+[1] "SYN-002"
+```
+
+**Do not** test for missingness using `AVAL == NA`:
+
+```{r}
+AVAL == NA
+```
+
+The result is `NA` at every position, not a useful TRUE/FALSE missingness check. Always use `is.na()`.
+
+## 5. Count missing and available observations
+
+```{r}
+sum(is.na(AVAL))
+sum(!is.na(AVAL))
+length(AVAL)
+```
+
+Expected results: `1` missing, `3` observed, and `4` total positions.
+
+You can also calculate the fraction missing:
+
+```{r}
+mean(is.na(AVAL))
+```
+
+Expected result: `0.25`, or 25% of the four fictional measurements.
+
+## 6. How missing values affect calculations
+
+```{r}
+mean(AVAL)
+sum(AVAL)
+```
+
+Both return `NA` by default because the vector includes a missing result.
+
+If the purpose is to summarize **observed values only**, use `na.rm = TRUE`:
+
+```{r}
+mean(AVAL, na.rm = TRUE)
+sum(AVAL, na.rm = TRUE)
+```
+
+Expected results: approximately `127.67` and `383`.
+
+::: {.callout-warning}
+## `na.rm = TRUE` is not an imputation method
+Removing missing values from a calculation does not fill them in. In clinical analysis, the choice of denominator and treatment of missing outcomes must follow the study's statistical analysis plan and programming specifications.
+:::
+
+## 7. Missing values in comparisons and conditions
+
+```{r}
+AVAL > 125
+```
+
+Expected output:
+
+```text
+[1] FALSE NA TRUE TRUE
+```
+
+The comparison for the missing result is unknown, not `FALSE`.
+
+If you want only observed results above 125:
+
+```{r}
+selected <- !is.na(AVAL) & AVAL > 125
+USUBJID[selected]
+```
+
+Expected output:
+
+```text
+[1] "SYN-003" "SYN-004"
+```
+
+This is a teaching example. Real clinical thresholds and selection rules must come from study documentation.
+
+## 8. Find complete records with `complete.cases()`
+
+Let's create a small fictional dataset:
+
+```{r}
+lb <- data.frame(
+  USUBJID = c("SYN-001", "SYN-002", "SYN-003", "SYN-004"),
+  BASE = c(118, 122, NA, 130),
+  WEEK4 = c(120, NA, 135, 128)
+)
+
+lb
+complete.cases(lb[c("BASE", "WEEK4")])
+```
+
+Expected completeness indicator:
+
+```text
+[1] TRUE FALSE FALSE TRUE
+```
+
+To view records where both measurements are present:
+
+```{r}
+lb[complete.cases(lb[c("BASE", "WEEK4")]), ]
+```
+
+::: {.callout-important}
+## Do not silently delete clinical records
+Filtering to complete cases can be useful for exploration, but removing records from an analysis dataset requires an explicit, justified rule. Preserve source records and missingness information for traceability.
+:::
+
+## 9. Replacing missing values: a syntax demonstration
+
+Sometimes you need to replace `NA` in a temporary practice vector:
+
+```{r}
+practice <- c(10, NA_real_, 20)
+practice[is.na(practice)] <- 0
+practice
+```
+
+Expected output:
+
+```text
+[1] 10  0 20
+```
+
+**This is only a demonstration of R syntax.** Replacing an unknown clinical measurement with zero changes its meaning and must not be done without a documented, appropriate derivation rule. For analysis data, distinguish observed, missing, and derived values.
+
+## 10. Common beginner mistakes
+
+- Using `== NA` instead of `is.na()`.
+- Treating `0`, `""`, and `"NA"` as interchangeable with actual `NA`.
+- Assuming a missing comparison means `FALSE`.
+- Using `na.rm = TRUE` without checking whether an observed-case summary is appropriate.
+- Replacing missing clinical results with zero without justification.
+- Dropping incomplete records without tracking which participants or visits were affected.
+
+## 11. Clinical programming note
+
+In SDTM and ADaM workflows, missingness is more than a coding inconvenience. A missing measurement, an uncollected assessment, and a derived analysis value may require different handling. The study protocol, data standards, statistical analysis plan, and dataset specifications determine the correct approach.
+
+When reviewing data, ask:
+
+1. **What is missing?** A value, a visit, or an entire record?
+2. **Why is it missing?** Was it not collected, not applicable, or unavailable?
+3. **What does the specification require?** Retention, derivation, or a documented analysis rule?
+4. **Can we trace the result?** Keep source and derivation decisions auditable.
+
+## 12. Try it yourself
+
+Copy these fictional values into RStudio:
+
+```{r}
+USUBJID_P <- c("SYN-101", "SYN-102", "SYN-103", "SYN-104", "SYN-105")
+BASE_P <- c(120, 132, 125, NA_real_, 140)
+WEEK4_P <- c(124, NA_real_, 123, 130, 138)
+```
+
+Try these tasks:
+
+1. Identify missing baseline values using `is.na()`.
+2. Count missing week 4 values.
+3. Display participant IDs with observed week 4 values.
+4. Calculate change from baseline using `WEEK4_P - BASE_P`.
+5. Count the non-missing changes.
+6. Calculate the mean of observed changes only.
+
+::: {.callout-note collapse="true"}
+## Check your work
+
+```{r}
+is.na(BASE_P)
+sum(is.na(WEEK4_P))
+USUBJID_P[!is.na(WEEK4_P)]
+CHG_P <- WEEK4_P - BASE_P
+CHG_P
+sum(!is.na(CHG_P))
+mean(CHG_P, na.rm = TRUE)
+```
+
+Expected change vector: `4`, `NA`, `-2`, `NA`, `-2`. There are `3` observed changes, and their mean is `0`.
+:::
+
+## Summary
+
+- `NA` represents missing information in R.
+- Use `is.na()` rather than `== NA`.
+- Count missing values with `sum(is.na(x))`.
+- Missing values can propagate through arithmetic and comparisons.
+- `na.rm = TRUE` calculates summaries from available values; it does not impute missing data.
+- `complete.cases()` helps identify rows with observed values in selected columns.
+- Clinical missing-data decisions must follow documented study rules.
+
+## Next steps
+
+In the next article, we will learn about **Factors in R**, including categorical values such as treatment groups and how factor levels affect data summaries.
+
+## References
+
+1. R Core Team. [Missing Values (`NA`)](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/NA.html).
+2. R Core Team. [Not a Number (`NaN`) and Infinite Values](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/is.finite.html).
+3. R Core Team. [Find Complete Cases](https://<scrubbed-url-domain>/R-manual/R-devel/library/stats/html/complete.cases.html).
+4. R Core Team. [An Introduction to R](https://<scrubbed-url-domain>/doc/manuals/r-release/R-intro.html).
+5. CDISC. [Standards](https://<scrubbed-url-domain>/standards).
