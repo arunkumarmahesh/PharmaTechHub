@@ -2,6 +2,7 @@
   {
     "listing": "/blogs/index.html",
     "items": [
+      "/blogs/Factors/factors.html",
       "/blogs/MissingValues/missing-values.html",
       "/blogs/Vectors/vectors.html",
       "/blogs/Operators/operators.html",
