@@ -1,0 +1,334 @@
+---
+title: "Understanding Factors in R Using Clinical Trial Examples"
+description: "Learn to create, inspect, reorder, and use factors in R with fictional treatment groups and clinical trial categories."
+author: "Arun Kumar Mahesh"
+date: 2026-12-26
+categories: [R, R Basics, Clinical Trials]
+image: factors-clinical-trials.svg
+toc: true
+toc-depth: 3
+execute:
+  echo: true
+  warning: false
+---
+
+<!-- Visual in this file was generated with Microsoft Copilot. -->
+
+In our [previous lesson](../MissingValues/missing-values.qmd), we learned how R represents missing observations. Now let's explore a different kind of information: **categories**. Clinical trial data often contain treatment groups, sex categories, visit labels, and response categories. In R, **factors** provide a structured way to represent categorical values.
+
+All participant identifiers and treatments below are **fictional examples for learning**, not real patient records or study specifications.
+
+By the end of this article, you will be able to:
+
+- explain what a factor is and why levels matter
+- create factors using `factor()`
+- inspect, order, and relabel factor levels
+- distinguish factors from character vectors
+- handle missing categories and avoid conversion mistakes
+- practise with fictional clinical trial treatment groups
+
+::: {.callout-tip}
+## Practice along in RStudio
+Open the RStudio Console or a new R script. All examples use **base R** and require no additional packages.
+:::
+
+## 1. What is a factor?
+
+A **factor** is an R data structure for categorical data. It stores category labels called **levels**, alongside underlying integer codes. The levels define which categories exist and, importantly, their order.
+
+```{r}
+TRT01A <- c("Placebo", "Drug A", "Placebo", "Drug A")
+TRT_FACTOR <- factor(TRT01A)
+TRT_FACTOR
+```
+
+Expected output:
+
+```text
+[1] Placebo Drug A  Placebo Drug A 
+Levels: Drug A Placebo
+```
+
+By default, R sorts these text levels alphabetically. **That default order may not be the order you want in a clinical report.**
+
+## 2. Why use factors?
+
+Factors are helpful when a variable represents a **limited set of categories** rather than free text.
+
+Examples include:
+
+- treatment groups (`Placebo`, `Drug A`)
+- visit labels (`Baseline`, `Week 4`, `Week 8`)
+- response categories (`Complete`, `Partial`, `None`)
+
+A factor helps control display order and can be used in tables, models, and plots. The categories and their order should reflect the study's specifications, not assumptions made by the programmer.
+
+## 3. Creating a factor with explicit levels
+
+Use `levels` to set the order deliberately:
+
+```{r}
+TRT_FACTOR <- factor(
+  TRT01A,
+  levels = c("Placebo", "Drug A")
+)
+TRT_FACTOR
+```
+
+Expected output:
+
+```text
+[1] Placebo Drug A  Placebo Drug A 
+Levels: Placebo Drug A
+```
+
+The data values have not changed; only the category order is specified.
+
+::: {.callout-note}
+## Clinical programming note
+`TRT01A` is an ADaM-style treatment variable name. The values here are illustrative. In real work, derive treatment variables according to the analysis dataset specifications and use the approved ordering for tables and figures.
+:::
+
+## 4. Character vectors versus factors
+
+```{r}
+class(TRT01A)
+class(TRT_FACTOR)
+typeof(TRT_FACTOR)
+levels(TRT_FACTOR)
+```
+
+Expected results:
+
+```text
+[1] "character"
+[1] "factor"
+[1] "integer"
+[1] "Placebo" "Drug A"
+```
+
+A factor prints category labels, even though it uses integer codes internally. **Those codes are not the clinical values** and should not be treated as such.
+
+## 5. Inspecting and counting categories
+
+```{r}
+nlevels(TRT_FACTOR)
+levels(TRT_FACTOR)
+table(TRT_FACTOR)
+```
+
+Expected counts:
+
+```text
+TRT_FACTOR
+Placebo  Drug A 
+      2       2
+```
+
+`table()` is useful for quick exploratory counts. Later lessons will cover more detailed data summaries.
+
+## 6. Changing the order of factor levels
+
+Suppose the factor was created with alphabetical levels. You can change the display order using `factor()` again:
+
+```{r}
+TRT_ALPHA <- factor(TRT01A)
+TRT_ORDERED_FOR_DISPLAY <- factor(
+  TRT_ALPHA,
+  levels = c("Placebo", "Drug A")
+)
+levels(TRT_ORDERED_FOR_DISPLAY)
+```
+
+Expected output:
+
+```text
+[1] "Placebo" "Drug A"
+```
+
+Be careful: if you supply a `levels` list that **omits an existing category**, values in that category become `NA`.
+
+## 7. Renaming levels safely
+
+To change display labels, use `levels()` with a named mapping:
+
+```{r}
+TRT_LABELLED <- TRT_FACTOR
+levels(TRT_LABELLED) <- c(
+  "Placebo" = "Placebo group",
+  "Drug A" = "Active treatment"
+)
+TRT_LABELLED
+```
+
+This changes the labels in the copied object. It does **not** modify the original `TRT_FACTOR`.
+
+::: {.callout-warning}
+## Preserve original clinical values
+Relabelling a factor for display is different from changing the source or analysis dataset variable. Keep traceability to the original category and follow study-approved terminology.
+:::
+
+## 8. Ordered factors
+
+Some categories have a meaningful ranking, such as a fictional severity scale:
+
+```{r}
+SEVERITY <- c("Mild", "Severe", "Moderate", "Mild")
+SEVERITY_FACTOR <- factor(
+  SEVERITY,
+  levels = c("Mild", "Moderate", "Severe"),
+  ordered = TRUE
+)
+SEVERITY_FACTOR
+SEVERITY_FACTOR[1] < SEVERITY_FACTOR[2]
+```
+
+Expected comparison result:
+
+```text
+[1] TRUE
+```
+
+An **ordered factor** expresses a ranking. Use it only when the category order is meaningful and documented. A treatment group is normally a category, **not** a severity ranking.
+
+## 9. Converting factors to character and numeric
+
+Converting a factor to character gives its displayed labels:
+
+```{r}
+as.character(TRT_FACTOR)
+```
+
+Expected output:
+
+```text
+[1] "Placebo" "Drug A"  "Placebo" "Drug A"
+```
+
+Be especially careful with numeric-looking factors:
+
+```{r}
+SCORE_FACTOR <- factor(c("10", "20", "10"))
+as.integer(SCORE_FACTOR)
+as.numeric(as.character(SCORE_FACTOR))
+```
+
+Expected results:
+
+```text
+[1] 1 2 1
+[1] 10 20 10
+```
+
+`as.integer()` returned **factor codes**, not the original numbers. Convert to character first when you truly need numeric values.
+
+## 10. Missing values in factors
+
+```{r}
+RESPONSE <- factor(
+  c("Responder", NA, "Non-responder", "Responder"),
+  levels = c("Non-responder", "Responder")
+)
+is.na(RESPONSE)
+table(RESPONSE, useNA = "ifany")
+```
+
+Expected missingness indicator:
+
+```text
+[1] FALSE TRUE FALSE FALSE
+```
+
+`table(..., useNA = "ifany")` includes the missing category in the frequency table. A missing response is not automatically equivalent to `Non-responder`; follow the study's analysis rules.
+
+## 11. Common beginner mistakes
+
+- Relying on alphabetical levels when a report needs a specified order.
+- Treating `as.integer(factor_variable)` as the original numeric data.
+- Accidentally creating `NA` by omitting an existing category from `levels`.
+- Assuming every category is naturally ordered.
+- Relabelling source clinical values without preserving traceability.
+- Confusing a missing category with an observed category such as `Unknown`.
+
+## 12. Clinical programming example
+
+Let's combine fictional participant IDs with a treatment factor:
+
+```{r}
+adsl_demo <- data.frame(
+  USUBJID = c("SYN-101", "SYN-102", "SYN-103", "SYN-104", "SYN-105"),
+  TRT01A = c("Placebo", "Drug A", "Placebo", "Drug A", "Placebo"),
+  stringsAsFactors = FALSE
+)
+
+adsl_demo$TRT_GROUP <- factor(
+  adsl_demo$TRT01A,
+  levels = c("Placebo", "Drug A")
+)
+
+table(adsl_demo$TRT_GROUP)
+```
+
+Expected counts:
+
+```text
+Placebo  Drug A 
+      3       2
+```
+
+Here `TRT_GROUP` is a **derived display factor** for the lesson, not a replacement for the original treatment variable. Real ADaM specifications govern treatment derivation and reporting categories.
+
+## 13. Try it yourself
+
+Run this fictional example:
+
+```{r}
+USUBJID_P <- c("SYN-201", "SYN-202", "SYN-203", "SYN-204", "SYN-205")
+VISIT_P <- c("Week 4", "Baseline", "Week 8", "Week 4", NA)
+```
+
+1. Create `VISIT_FACTOR` with levels `Baseline`, `Week 4`, `Week 8` in that order.
+2. Inspect its class and levels.
+3. Count each visit, including missing values.
+4. Display the IDs with a missing visit label.
+5. Convert `VISIT_FACTOR` back to character.
+
+::: {.callout-note collapse="true"}
+## Check your work
+
+```{r}
+VISIT_FACTOR <- factor(
+  VISIT_P,
+  levels = c("Baseline", "Week 4", "Week 8")
+)
+class(VISIT_FACTOR)
+levels(VISIT_FACTOR)
+table(VISIT_FACTOR, useNA = "ifany")
+USUBJID_P[is.na(VISIT_FACTOR)]
+as.character(VISIT_FACTOR)
+```
+
+There is one `Baseline`, two `Week 4`, one `Week 8`, and one missing visit. The missing label belongs to `SYN-205`.
+:::
+
+## Summary
+
+- Factors represent categorical values with defined levels.
+- Use `factor()` to create factors and `levels()` to inspect or relabel them.
+- Set category order explicitly when presentation order matters.
+- Ordered factors represent meaningful rankings, not arbitrary treatment categories.
+- Convert numeric-looking factors through character to avoid confusing codes with values.
+- Use `is.na()` and `table(..., useNA = "ifany")` to inspect missing categories.
+- Follow study metadata and specifications for real clinical data.
+
+## Next steps
+
+Next, we'll explore **Lists in R**, which can hold multiple kinds of objects together.
+
+## References
+
+1. R Core Team. [Factors](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/factor.html).
+2. R Core Team. [Levels of a Factor](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/levels.html).
+3. R Core Team. [Frequency Tables (`table`)](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/table.html).
+4. R Core Team. [An Introduction to R](https://<scrubbed-url-domain>/doc/manuals/r-release/R-intro.html).
+5. CDISC. [Standards](https://<scrubbed-url-domain>/standards).
