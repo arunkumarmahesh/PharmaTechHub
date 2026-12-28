@@ -301,8 +301,8 @@ In the next lesson, we will learn about **Matrices in R**, including their rows,
 
 ## References
 
-1. R Core Team. [Lists](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/list.html).
-2. R Core Team. [Extract or Replace Parts of an Object](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/Extract.html).
-3. R Core Team. [Apply a Function over a List or Vector](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/lapply.html).
-4. R Core Team. [An Introduction to R](https://<scrubbed-url-domain>/doc/manuals/r-release/R-intro.html).
-5. CDISC. [Standards](https://<scrubbed-url-domain>/standards).
+1. R Core Team. [Lists](https://stat.ethz.ch/R-manual/R-devel/library/base/html/list.html).
+2. R Core Team. [Extract or Replace Parts of an Object](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Extract.html).
+3. R Core Team. [Apply a Function over a List or Vector](https://stat.ethz.ch/R-manual/R-devel/library/base/html/lapply.html).
+4. R Core Team. [An Introduction to R](https://cran.r-project.org/doc/manuals/r-release/R-intro.html).
+5. CDISC. [Standards](https://www.cdisc.org/standards).

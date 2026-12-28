@@ -327,8 +327,8 @@ Next, we'll explore **Lists in R**, which can hold multiple kinds of objects tog
 
 ## References
 
-1. R Core Team. [Factors](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/factor.html).
-2. R Core Team. [Levels of a Factor](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/levels.html).
-3. R Core Team. [Frequency Tables (`table`)](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/table.html).
-4. R Core Team. [An Introduction to R](https://<scrubbed-url-domain>/doc/manuals/r-release/R-intro.html).
-5. CDISC. [Standards](https://<scrubbed-url-domain>/standards).
+1. R Core Team. [Factors](https://stat.ethz.ch/R-manual/R-devel/library/base/html/factor.html).
+2. R Core Team. [Levels of a Factor](https://stat.ethz.ch/R-manual/R-devel/library/base/html/levels.html).
+3. R Core Team. [Frequency Tables (`table`)](https://stat.ethz.ch/R-manual/R-devel/library/base/html/table.html).
+4. R Core Team. [An Introduction to R](https://cran.r-project.org/doc/manuals/r-release/R-intro.html).
+5. CDISC. [Standards](https://www.cdisc.org/standards).

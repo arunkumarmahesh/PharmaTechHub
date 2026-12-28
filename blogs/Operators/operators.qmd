@@ -74,7 +74,7 @@ Try them in the Console:
 5 %/% 2
 ```
 
-These operators are part of [base R arithmetic](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/Arithmetic.html).
+These operators are part of [base R arithmetic](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Arithmetic.html).
 
 ### Calculate change from baseline
 
@@ -299,7 +299,7 @@ IS_ACTIVE <- TRT01A == "Drug A"
 (IS_ADULT & IS_ACTIVE) | (AE_REVIEW == "Y")
 ```
 
-The parentheses make your intent clearer to people reviewing the program. See the [R language syntax reference](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/Syntax.html) for the complete precedence rules.
+The parentheses make your intent clearer to people reviewing the program. See the [R language syntax reference](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Syntax.html) for the complete precedence rules.
 
 ## 7. What happens with missing values (`NA`)?
 
@@ -451,10 +451,10 @@ You have already used `c()` to work with several fictional participants at once.
 
 ## References
 
-1. R Core Team. [Arithmetic Operators, base R documentation](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/Arithmetic.html).
-2. R Core Team. [Relational Operators, base R documentation](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/Comparison.html).
-3. R Core Team. [Logical Operators, base R documentation](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/Logic.html).
-4. R Core Team. [Missing Values, base R documentation](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/NA.html).
-5. R Core Team. [R Syntax and Operator Precedence](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/Syntax.html).
-6. CDISC. [Study Data Tabulation Model (SDTM)](https://<scrubbed-url-domain>/standards/foundational/sdtm).
-7. CDISC. [Controlled Terminology](https://<scrubbed-url-domain>/standards/terminology/controlled-terminology).
+1. R Core Team. [Arithmetic Operators, base R documentation](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Arithmetic.html).
+2. R Core Team. [Relational Operators, base R documentation](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Comparison.html).
+3. R Core Team. [Logical Operators, base R documentation](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Logic.html).
+4. R Core Team. [Missing Values, base R documentation](https://stat.ethz.ch/R-manual/R-devel/library/base/html/NA.html).
+5. R Core Team. [R Syntax and Operator Precedence](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Syntax.html).
+6. CDISC. [Study Data Tabulation Model (SDTM)](https://www.cdisc.org/standards/foundational/sdtm).
+7. CDISC. [Controlled Terminology](https://www.cdisc.org/standards/terminology/controlled-terminology).

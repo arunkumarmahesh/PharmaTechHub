@@ -312,8 +312,8 @@ In the next article, we will learn about **Factors in R**, including categorical
 
 ## References
 
-1. R Core Team. [Missing Values (`NA`)](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/NA.html).
-2. R Core Team. [Not a Number (`NaN`) and Infinite Values](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/is.finite.html).
-3. R Core Team. [Find Complete Cases](https://<scrubbed-url-domain>/R-manual/R-devel/library/stats/html/complete.cases.html).
-4. R Core Team. [An Introduction to R](https://<scrubbed-url-domain>/doc/manuals/r-release/R-intro.html).
-5. CDISC. [Standards](https://<scrubbed-url-domain>/standards).
+1. R Core Team. [Missing Values (`NA`)](https://stat.ethz.ch/R-manual/R-devel/library/base/html/NA.html).
+2. R Core Team. [Not a Number (`NaN`) and Infinite Values](https://stat.ethz.ch/R-manual/R-devel/library/base/html/is.finite.html).
+3. R Core Team. [Find Complete Cases](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/complete.cases.html).
+4. R Core Team. [An Introduction to R](https://cran.r-project.org/doc/manuals/r-release/R-intro.html).
+5. CDISC. [Standards](https://www.cdisc.org/standards).

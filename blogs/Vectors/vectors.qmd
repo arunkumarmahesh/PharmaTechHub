@@ -435,9 +435,9 @@ Next, we'll cover **Missing Values (`NA`) in R**, including finding, describing,
 
 ## References
 
-1. R Core Team. [An Introduction to R: Simple Manipulations, Numbers and Vectors](https://<scrubbed-url-domain>/doc/manuals/r-release/R-intro.html).
-2. R Core Team. [Combine Values into a Vector or List (`c()`)](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/c.html).
-3. R Core Team. [Vectors: Creation and Coercion](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/vector.html).
-4. R Core Team. [Length of an Object](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/length.html).
-5. R Core Team. [Missing Values (`NA`)](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/NA.html).
-6. R Core Team. [The R Language Definition: Vectors, Indexing and Recycling](https://<scrubbed-url-domain>/doc/manuals/r-release/R-lang.html).
+1. R Core Team. [An Introduction to R: Simple Manipulations, Numbers and Vectors](https://cran.r-project.org/doc/manuals/r-release/R-intro.html).
+2. R Core Team. [Combine Values into a Vector or List (`c()`)](https://stat.ethz.ch/R-manual/R-devel/library/base/html/c.html).
+3. R Core Team. [Vectors: Creation and Coercion](https://stat.ethz.ch/R-manual/R-devel/library/base/html/vector.html).
+4. R Core Team. [Length of an Object](https://stat.ethz.ch/R-manual/R-devel/library/base/html/length.html).
+5. R Core Team. [Missing Values (`NA`)](https://stat.ethz.ch/R-manual/R-devel/library/base/html/NA.html).
+6. R Core Team. [The R Language Definition: Vectors, Indexing and Recycling](https://cran.r-project.org/doc/manuals/r-release/R-lang.html).
