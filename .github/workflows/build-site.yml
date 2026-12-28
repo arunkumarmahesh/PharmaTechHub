@@ -1,12 +1,10 @@
 name: Build site
 
-# Rebuilds the Quarto website into _site whenever posts change on main,
-# then commits the rebuilt _site back to main so the live site updates.
 on:
   push:
     branches: [main]
     paths-ignore:
-      - "_site/**"
+      - '_site/**'
   workflow_dispatch:
 
 permissions:
@@ -20,33 +18,43 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out the repository
+      - name: Check out repository
         uses: actions/checkout@v4
-
+        with:
+          fetch-depth: 0
       - name: Set up R
         uses: r-lib/actions/setup-r@v2
         with:
-          r-version: "4.3.1"
-
+          r-version: '4.3.1'
       - name: Restore R dependencies
         run: Rscript -e "renv::restore(prompt = FALSE)"
-
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
-
-      - name: Render the website (clean rebuild)
+      - name: Synchronize latest main before rendering
+        run: |
+          git fetch origin main
+          git checkout -B main origin/main
+      - name: Render website
         run: |
           rm -rf _site
           quarto render
-
-      - name: Commit the rebuilt site
+      - name: Commit rebuilt site with push retry
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898333+github-actions[bot]@users.noreply.github.com'
           git add -A _site
           if git diff --cached --quiet; then
-            echo "Site is already up to date."
-          else
-            git commit -m "Rebuild site"
-            git push
+            echo 'Site already up to date.'
+            exit 0
           fi
+          git commit -m 'Rebuild site'
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Concurrent update detected, rebasing (attempt ${attempt})"
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; exit 1; }
+          done
+          echo 'Unable to push rebuilt site after retries.'
+          exit 1
