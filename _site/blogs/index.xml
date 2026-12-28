@@ -733,11 +733,11 @@ font-style: inherit;">names</span>(patient)</span></code></pre></div></div>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
 <ol type="1">
-<li>R Core Team. <a href="https://%3Cscrubbed-url-domain%3E/R-manual/R-devel/library/base/html/list.html">Lists</a>.</li>
-<li>R Core Team. <a href="https://%3Cscrubbed-url-domain%3E/R-manual/R-devel/library/base/html/Extract.html">Extract or Replace Parts of an Object</a>.</li>
-<li>R Core Team. <a href="https://%3Cscrubbed-url-domain%3E/R-manual/R-devel/library/base/html/lapply.html">Apply a Function over a List or Vector</a>.</li>
-<li>R Core Team. <a href="https://%3Cscrubbed-url-domain%3E/doc/manuals/r-release/R-intro.html">An Introduction to R</a>.</li>
-<li>CDISC. <a href="https://%3Cscrubbed-url-domain%3E/standards">Standards</a>.</li>
+<li>R Core Team. <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/list.html">Lists</a>.</li>
+<li>R Core Team. <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/Extract.html">Extract or Replace Parts of an Object</a>.</li>
+<li>R Core Team. <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/lapply.html">Apply a Function over a List or Vector</a>.</li>
+<li>R Core Team. <a href="https://cran.r-project.org/doc/manuals/r-release/R-intro.html">An Introduction to R</a>.</li>
+<li>CDISC. <a href="https://www.cdisc.org/standards">Standards</a>.</li>
 </ol>
 
 
@@ -1413,11 +1413,11 @@ font-style: inherit;">as.character</span>(VISIT_FACTOR)</span></code></pre></div
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
 <ol type="1">
-<li>R Core Team. <a href="https://%3Cscrubbed-url-domain%3E/R-manual/R-devel/library/base/html/factor.html">Factors</a>.</li>
-<li>R Core Team. <a href="https://%3Cscrubbed-url-domain%3E/R-manual/R-devel/library/base/html/levels.html">Levels of a Factor</a>.</li>
-<li>R Core Team. <a href="https://%3Cscrubbed-url-domain%3E/R-manual/R-devel/library/base/html/table.html">Frequency Tables (<code>table</code>)</a>.</li>
-<li>R Core Team. <a href="https://%3Cscrubbed-url-domain%3E/doc/manuals/r-release/R-intro.html">An Introduction to R</a>.</li>
-<li>CDISC. <a href="https://%3Cscrubbed-url-domain%3E/standards">Standards</a>.</li>
+<li>R Core Team. <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/factor.html">Factors</a>.</li>
+<li>R Core Team. <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/levels.html">Levels of a Factor</a>.</li>
+<li>R Core Team. <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/table.html">Frequency Tables (<code>table</code>)</a>.</li>
+<li>R Core Team. <a href="https://cran.r-project.org/doc/manuals/r-release/R-intro.html">An Introduction to R</a>.</li>
+<li>CDISC. <a href="https://www.cdisc.org/standards">Standards</a>.</li>
 </ol>
 
 
@@ -2101,11 +2101,11 @@ font-style: inherit;">TRUE</span>)</span></code></pre></div></div>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
 <ol type="1">
-<li>R Core Team. <a href="https://%3Cscrubbed-url-domain%3E/R-manual/R-devel/library/base/html/NA.html">Missing Values (<code>NA</code>)</a>.</li>
-<li>R Core Team. <a href="https://%3Cscrubbed-url-domain%3E/R-manual/R-devel/library/base/html/is.finite.html">Not a Number (<code>NaN</code>) and Infinite Values</a>.</li>
-<li>R Core Team. <a href="https://%3Cscrubbed-url-domain%3E/R-manual/R-devel/library/stats/html/complete.cases.html">Find Complete Cases</a>.</li>
-<li>R Core Team. <a href="https://%3Cscrubbed-url-domain%3E/doc/manuals/r-release/R-intro.html">An Introduction to R</a>.</li>
-<li>CDISC. <a href="https://%3Cscrubbed-url-domain%3E/standards">Standards</a>.</li>
+<li>R Core Team. <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/NA.html">Missing Values (<code>NA</code>)</a>.</li>
+<li>R Core Team. <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/is.finite.html">Not a Number (<code>NaN</code>) and Infinite Values</a>.</li>
+<li>R Core Team. <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/complete.cases.html">Find Complete Cases</a>.</li>
+<li>R Core Team. <a href="https://cran.r-project.org/doc/manuals/r-release/R-intro.html">An Introduction to R</a>.</li>
+<li>CDISC. <a href="https://www.cdisc.org/standards">Standards</a>.</li>
 </ol>
 
 
@@ -3133,12 +3133,12 @@ font-style: inherit;">TRUE</span>)</span></code></pre></div></div>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
 <ol type="1">
-<li>R Core Team. <a href="https://%3Cscrubbed-url-domain%3E/doc/manuals/r-release/R-intro.html">An Introduction to R: Simple Manipulations, Numbers and Vectors</a>.</li>
-<li>R Core Team. <a href="https://%3Cscrubbed-url-domain%3E/R-manual/R-devel/library/base/html/c.html">Combine Values into a Vector or List (<code>c()</code>)</a>.</li>
-<li>R Core Team. <a href="https://%3Cscrubbed-url-domain%3E/R-manual/R-devel/library/base/html/vector.html">Vectors: Creation and Coercion</a>.</li>
-<li>R Core Team. <a href="https://%3Cscrubbed-url-domain%3E/R-manual/R-devel/library/base/html/length.html">Length of an Object</a>.</li>
-<li>R Core Team. <a href="https://%3Cscrubbed-url-domain%3E/R-manual/R-devel/library/base/html/NA.html">Missing Values (<code>NA</code>)</a>.</li>
-<li>R Core Team. <a href="https://%3Cscrubbed-url-domain%3E/doc/manuals/r-release/R-lang.html">The R Language Definition: Vectors, Indexing and Recycling</a>.</li>
+<li>R Core Team. <a href="https://cran.r-project.org/doc/manuals/r-release/R-intro.html">An Introduction to R: Simple Manipulations, Numbers and Vectors</a>.</li>
+<li>R Core Team. <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/c.html">Combine Values into a Vector or List (<code>c()</code>)</a>.</li>
+<li>R Core Team. <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/vector.html">Vectors: Creation and Coercion</a>.</li>
+<li>R Core Team. <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/length.html">Length of an Object</a>.</li>
+<li>R Core Team. <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/NA.html">Missing Values (<code>NA</code>)</a>.</li>
+<li>R Core Team. <a href="https://cran.r-project.org/doc/manuals/r-release/R-lang.html">The R Language Definition: Vectors, Indexing and Recycling</a>.</li>
 </ol>
 
 
@@ -3357,7 +3357,7 @@ font-style: inherit;">2</span></span></code></pre></div></div>
 <pre><code>[1] 2</code></pre>
 </div>
 </div>
-<p>These operators are part of <a href="https://%3Cscrubbed-url-domain%3E/R-manual/R-devel/library/base/html/Arithmetic.html">base R arithmetic</a>.</p>
+<p>These operators are part of <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/Arithmetic.html">base R arithmetic</a>.</p>
 <section id="calculate-change-from-baseline" class="level3">
 <h3 class="anchored" data-anchor-id="calculate-change-from-baseline">Calculate change from baseline</h3>
 <p>A common programming task is to calculate the difference between a later measurement and the baseline value. In this simplified example:</p>
@@ -3847,7 +3847,7 @@ font-style: inherit;">"Y"</span>)</span></code></pre></div></div>
 <pre><code>[1] TRUE</code></pre>
 </div>
 </div>
-<p>The parentheses make your intent clearer to people reviewing the program. See the <a href="https://%3Cscrubbed-url-domain%3E/R-manual/R-devel/library/base/html/Syntax.html">R language syntax reference</a> for the complete precedence rules.</p>
+<p>The parentheses make your intent clearer to people reviewing the program. See the <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/Syntax.html">R language syntax reference</a> for the complete precedence rules.</p>
 </section>
 <section id="what-happens-with-missing-values-na" class="level2">
 <h2 class="anchored" data-anchor-id="what-happens-with-missing-values-na">7. What happens with missing values (<code>NA</code>)?</h2>
@@ -4199,13 +4199,13 @@ font-style: inherit;">is.na</span>(WEEK4_SYSBP)</span></code></pre></div></div>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
 <ol type="1">
-<li>R Core Team. <a href="https://%3Cscrubbed-url-domain%3E/R-manual/R-devel/library/base/html/Arithmetic.html">Arithmetic Operators, base R documentation</a>.</li>
-<li>R Core Team. <a href="https://%3Cscrubbed-url-domain%3E/R-manual/R-devel/library/base/html/Comparison.html">Relational Operators, base R documentation</a>.</li>
-<li>R Core Team. <a href="https://%3Cscrubbed-url-domain%3E/R-manual/R-devel/library/base/html/Logic.html">Logical Operators, base R documentation</a>.</li>
-<li>R Core Team. <a href="https://%3Cscrubbed-url-domain%3E/R-manual/R-devel/library/base/html/NA.html">Missing Values, base R documentation</a>.</li>
-<li>R Core Team. <a href="https://%3Cscrubbed-url-domain%3E/R-manual/R-devel/library/base/html/Syntax.html">R Syntax and Operator Precedence</a>.</li>
-<li>CDISC. <a href="https://%3Cscrubbed-url-domain%3E/standards/foundational/sdtm">Study Data Tabulation Model (SDTM)</a>.</li>
-<li>CDISC. <a href="https://%3Cscrubbed-url-domain%3E/standards/terminology/controlled-terminology">Controlled Terminology</a>.</li>
+<li>R Core Team. <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/Arithmetic.html">Arithmetic Operators, base R documentation</a>.</li>
+<li>R Core Team. <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/Comparison.html">Relational Operators, base R documentation</a>.</li>
+<li>R Core Team. <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/Logic.html">Logical Operators, base R documentation</a>.</li>
+<li>R Core Team. <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/NA.html">Missing Values, base R documentation</a>.</li>
+<li>R Core Team. <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/Syntax.html">R Syntax and Operator Precedence</a>.</li>
+<li>CDISC. <a href="https://www.cdisc.org/standards/foundational/sdtm">Study Data Tabulation Model (SDTM)</a>.</li>
+<li>CDISC. <a href="https://www.cdisc.org/standards/terminology/controlled-terminology">Controlled Terminology</a>.</li>
 </ol>
 
 
