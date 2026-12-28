@@ -10,7 +10,747 @@
 <atom:link href="https://&lt;scrubbed-url-domain&gt;/blogs/index.xml" rel="self" type="application/rss+xml"/>
 <description></description>
 <generator>quarto-1.11.10</generator>
-<lastBuildDate>Sat, 26 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Sun, 27 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>Understanding Lists in R Using Clinical Trial Examples</title>
+  <dc:creator>Arun Kumar Mahesh</dc:creator>
+  <link>https://<scrubbed-url-domain>/blogs/Lists/lists.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<!-- Visual in this file was generated with Microsoft Copilot. -->
+<p>In our <a href="../../blogs/Factors/factors.html">previous lesson</a>, we explored categorical data using factors. Now imagine you want to keep a participant’s identifier, age, treatment group, and several laboratory measurements together. These values have different types, so an ordinary atomic vector is not the best container. <strong>Lists</strong> let us group different kinds of R objects in one place.</p>
+<p>All examples in this article use <strong>fictional training data</strong>. They do not represent real patients or approved study derivation rules.</p>
+<p>By the end of this lesson, you will be able to:</p>
+<ul>
+<li>explain how lists differ from atomic vectors</li>
+<li>create lists with <code>list()</code> and name their components</li>
+<li>access components using <code>$</code>, <code>[[ ]]</code>, and <code>[ ]</code></li>
+<li>modify, add, and remove list components</li>
+<li>understand nested lists and useful inspection functions</li>
+<li>practise with fictional clinical trial data</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Practice in RStudio
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Open the RStudio Console or a new R script. All examples use base R and require no additional packages.</p>
+</div>
+</div>
+<section id="what-is-a-list-in-r" class="level2">
+<h2 class="anchored" data-anchor-id="what-is-a-list-in-r">1. What is a list in R?</h2>
+<p>A <strong>list</strong> is an ordered collection of components. Unlike an atomic vector, its components can contain different types and lengths.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1">subject <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">list</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"SYN-001"</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">45</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Placebo"</span>)</span>
+<span id="cb1-2">subject</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[[1]]
+[1] "SYN-001"
+
+[[2]]
+[1] 45
+
+[[3]]
+[1] "Placebo"</code></pre>
+</div>
+</div>
+<p>This list contains a character identifier, a numeric age, and a character treatment label. Each component remains its own object.</p>
+</section>
+<section id="lists-versus-vectors" class="level2">
+<h2 class="anchored" data-anchor-id="lists-versus-vectors">2. Lists versus vectors</h2>
+<p>An atomic vector converts elements to a common type when necessary:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">45</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Placebo"</span>)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "45"      "Placebo"</code></pre>
+</div>
+</div>
+<p>Expected output:</p>
+<pre class="text"><code>[1] "45"      "Placebo"</code></pre>
+<p>A list preserves the individual types:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1">mixed <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">list</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">45</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Placebo"</span>, <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>)</span>
+<span id="cb6-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sapply</span>(mixed, typeof)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "double"    "character" "logical"  </code></pre>
+</div>
+</div>
+<p>Expected output:</p>
+<pre class="text"><code>[1] "double"    "character" "logical"</code></pre>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Clinical context
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A list can group related information for programming convenience. It is <strong>not</strong> itself an SDTM or ADaM dataset structure. Clinical analysis datasets are typically organized as records and variables with defined metadata.</p>
+</div>
+</div>
+</section>
+<section id="creating-a-named-list" class="level2">
+<h2 class="anchored" data-anchor-id="creating-a-named-list">3. Creating a named list</h2>
+<p>Named components are easier to understand and access:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1">subject <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">list</span>(</span>
+<span id="cb9-2">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">USUBJID =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"SYN-001"</span>,</span>
+<span id="cb9-3">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">AGE =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">45</span>,</span>
+<span id="cb9-4">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">TRT01A =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Placebo"</span>,</span>
+<span id="cb9-5">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">AVAL =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">120</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">125</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">123</span>)</span>
+<span id="cb9-6">)</span>
+<span id="cb9-7">subject</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$USUBJID
+[1] "SYN-001"
+
+$AGE
+[1] 45
+
+$TRT01A
+[1] "Placebo"
+
+$AVAL
+[1] 120 125 123</code></pre>
+</div>
+</div>
+<p>Here <code>AVAL</code> is a numeric vector of three fictional measurements, while the other components contain single values.</p>
+</section>
+<section id="inspecting-lists" class="level2">
+<h2 class="anchored" data-anchor-id="inspecting-lists">4. Inspecting lists</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">class</span>(subject)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "list"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">length</span>(subject)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 4</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">names</span>(subject)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "USUBJID" "AGE"     "TRT01A"  "AVAL"   </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">str</span>(subject)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>List of 4
+ $ USUBJID: chr "SYN-001"
+ $ AGE    : num 45
+ $ TRT01A : chr "Placebo"
+ $ AVAL   : num [1:3] 120 125 123</code></pre>
+</div>
+</div>
+<p><code>class(subject)</code> returns <code>"list"</code>, and <code>length(subject)</code> returns <code>4</code> because the list has four top-level components. <code>str()</code> provides a compact view of each component’s type and content.</p>
+</section>
+<section id="accessing-components-and" class="level2">
+<h2 class="anchored" data-anchor-id="accessing-components-and">5. Accessing components: <code>$</code>, <code>[[ ]]</code>, and <code>[ ]</code></h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1">subject<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>AGE</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 45</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1">subject[[<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"AGE"</span>]]</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 45</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1">subject[<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"AGE"</span>]</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$AGE
+[1] 45</code></pre>
+</div>
+</div>
+<p>The first two return the <strong>numeric value</strong> <code>45</code>. The third returns a <strong>one-component list</strong> containing <code>AGE</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">class</span>(subject[[<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"AGE"</span>]])</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "numeric"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">class</span>(subject[<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"AGE"</span>])</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "list"</code></pre>
+</div>
+</div>
+<p>Expected output:</p>
+<pre class="text"><code>[1] "numeric"
+[1] "list"</code></pre>
+<p>This distinction matters when you pass values to calculations or functions.</p>
+<section id="accessing-a-component-by-position" class="level3">
+<h3 class="anchored" data-anchor-id="accessing-a-component-by-position">Accessing a component by position</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1">subject[[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>]]</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "SYN-001"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1">subject[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>]</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$USUBJID
+[1] "SYN-001"</code></pre>
+</div>
+</div>
+<p><code>[[1]]</code> extracts the first component; <code>[1]</code> keeps a list containing the first component. Named access is generally clearer for clinical examples.</p>
+</section>
+</section>
+<section id="accessing-values-inside-a-list-component" class="level2">
+<h2 class="anchored" data-anchor-id="accessing-values-inside-a-list-component">6. Accessing values inside a list component</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1">subject<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>AVAL</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 120 125 123</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1">subject<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>AVAL[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>]</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 125</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mean</span>(subject<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>AVAL)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 122.6667</code></pre>
+</div>
+</div>
+<p>Expected measurement values are <code>120</code>, <code>125</code>, and <code>123</code>. The second value is <code>125</code>, and their mean is approximately <code>122.67</code>.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Measurements need context
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A list of numbers alone does not define visits, units, parameters, or record keys. Real clinical data require appropriate metadata and traceability before analysis.</p>
+</div>
+</div>
+</section>
+<section id="modifying-list-components" class="level2">
+<h2 class="anchored" data-anchor-id="modifying-list-components">7. Modifying list components</h2>
+<p>Create a copy before changing the practice object:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1">updated_subject <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> subject</span>
+<span id="cb40-2">updated_subject<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>AGE <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">46</span></span>
+<span id="cb40-3">updated_subject<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>AGE</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 46</code></pre>
+</div>
+</div>
+<p>Expected output:</p>
+<pre class="text"><code>[1] 46</code></pre>
+<p>The original <code>subject$AGE</code> remains <code>45</code>.</p>
+</section>
+<section id="adding-and-removing-components" class="level2">
+<h2 class="anchored" data-anchor-id="adding-and-removing-components">8. Adding and removing components</h2>
+<p>Add a fictional review label:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1">updated_subject<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>REVIEW <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Pending"</span></span>
+<span id="cb43-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">names</span>(updated_subject)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "USUBJID" "AGE"     "TRT01A"  "AVAL"    "REVIEW" </code></pre>
+</div>
+</div>
+<p>Remove it with <code>NULL</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1">updated_subject<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>REVIEW <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">NULL</span></span>
+<span id="cb45-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">names</span>(updated_subject)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "USUBJID" "AGE"     "TRT01A"  "AVAL"   </code></pre>
+</div>
+</div>
+<p>Assigning <code>NULL</code> this way <strong>removes the component</strong>. If you need to retain a component that represents a missing measurement, use an appropriate <code>NA</code> value instead.</p>
+</section>
+<section id="nested-lists" class="level2">
+<h2 class="anchored" data-anchor-id="nested-lists">9. Nested lists</h2>
+<p>A list can contain another list:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1">subject_details <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">list</span>(</span>
+<span id="cb47-2">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">USUBJID =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"SYN-002"</span>,</span>
+<span id="cb47-3">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">DEMOGRAPHICS =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">list</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">AGE =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">52</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">SEX =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"F"</span>),</span>
+<span id="cb47-4">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">LAB =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">list</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">BASE =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">118</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">WEEK4 =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">121</span>)</span>
+<span id="cb47-5">)</span>
+<span id="cb47-6">subject_details<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>DEMOGRAPHICS<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>AGE</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 52</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1">subject_details<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>LAB<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>WEEK4 <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> subject_details<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>LAB<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>BASE</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3</code></pre>
+</div>
+</div>
+<p>Expected results: age <code>52</code> and fictional change from baseline <code>3</code>.</p>
+<p>Nested lists can help organize programming settings or intermediate results. The meanings of baseline and follow-up values still depend on study specifications.</p>
+</section>
+<section id="useful-list-functions" class="level2">
+<h2 class="anchored" data-anchor-id="useful-list-functions">10. Useful list functions</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>list()</code></td>
+<td>Create a list</td>
+</tr>
+<tr class="even">
+<td><code>names()</code></td>
+<td>View or set component names</td>
+</tr>
+<tr class="odd">
+<td><code>length()</code></td>
+<td>Count top-level components</td>
+</tr>
+<tr class="even">
+<td><code>str()</code></td>
+<td>Inspect structure</td>
+</tr>
+<tr class="odd">
+<td><code>lapply()</code></td>
+<td>Apply a function to each component, returning a list</td>
+</tr>
+<tr class="even">
+<td><code>unlist()</code></td>
+<td>Flatten components into a vector when appropriate</td>
+</tr>
+</tbody>
+</table>
+<p>Try:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">lapply</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">list</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>), <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>)), length)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[[1]]
+[1] 2
+
+[[2]]
+[1] 3</code></pre>
+</div>
+</div>
+<p>This returns a list containing <code>2</code> and <code>3</code>. Be cautious with <code>unlist()</code>: flattening mixed types may convert numeric values to character values.</p>
+</section>
+<section id="common-beginner-mistakes" class="level2">
+<h2 class="anchored" data-anchor-id="common-beginner-mistakes">11. Common beginner mistakes</h2>
+<ul>
+<li>Confusing <code>[ ]</code> (sublist) with <code>[[ ]]</code> (component).</li>
+<li>Assuming every list component has the same type or length.</li>
+<li>Using <code>NULL</code> when you mean a missing numeric value <code>NA_real_</code>.</li>
+<li>Flattening mixed data with <code>unlist()</code> without checking type conversion.</li>
+<li>Treating a nested list as a validated clinical dataset.</li>
+<li>Calculating with measurements without checking units, visits, and identifiers.</li>
+</ul>
+</section>
+<section id="clinical-programming-note" class="level2">
+<h2 class="anchored" data-anchor-id="clinical-programming-note">12. Clinical programming note</h2>
+<p>Lists are especially useful for keeping <strong>programming inputs or results</strong> together, such as a dataset, metadata, and validation messages:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1">review_bundle <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">list</span>(</span>
+<span id="cb53-2">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">DATA =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">data.frame</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">USUBJID =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"SYN-101"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"SYN-102"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">AGE =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">44</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">59</span>)),</span>
+<span id="cb53-3">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">DOMAIN =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"ADSL"</span>,</span>
+<span id="cb53-4">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">CHECKS =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Identifiers present"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Ages reviewed"</span>)</span>
+<span id="cb53-5">)</span>
+<span id="cb53-6"></span>
+<span id="cb53-7"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">names</span>(review_bundle)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "DATA"   "DOMAIN" "CHECKS"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1">review_bundle<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>DATA</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  USUBJID AGE
+1 SYN-101  44
+2 SYN-102  59</code></pre>
+</div>
+</div>
+<p>This is a learning example of an R container, <strong>not</strong> a claim that the object is a CDISC-compliant ADSL dataset. In actual clinical programming, follow dataset specifications and retain a reproducible audit trail.</p>
+</section>
+<section id="try-it-yourself" class="level2">
+<h2 class="anchored" data-anchor-id="try-it-yourself">13. Try it yourself</h2>
+<p>Create the following fictional list:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1">patient <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">list</span>(</span>
+<span id="cb57-2">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">USUBJID =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"SYN-201"</span>,</span>
+<span id="cb57-3">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">AGE =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">60</span>,</span>
+<span id="cb57-4">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">TRT01A =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Drug A"</span>,</span>
+<span id="cb57-5">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">LAB =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">8.4</span>, <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">NA_real_</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">9.1</span>)</span>
+<span id="cb57-6">)</span></code></pre></div></div>
+</div>
+<ol type="1">
+<li>Print the participant identifier using <code>$</code>.</li>
+<li>Extract <code>AGE</code> as a numeric value using <code>[[ ]]</code>.</li>
+<li>Count the top-level components.</li>
+<li>Count the missing laboratory measurements.</li>
+<li>Calculate the mean of observed laboratory measurements.</li>
+<li>Add a component named <code>STATUS</code> with the value <code>"Reviewed"</code>, then remove it.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your work
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1">patient<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>USUBJID</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "SYN-201"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1">patient[[<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"AGE"</span>]]</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 60</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">length</span>(patient)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 4</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sum</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">is.na</span>(patient<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>LAB))</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mean</span>(patient<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>LAB, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">na.rm =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 8.75</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1">patient<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>STATUS <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Reviewed"</span></span>
+<span id="cb68-2">patient<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>STATUS <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">NULL</span></span>
+<span id="cb68-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">names</span>(patient)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "USUBJID" "AGE"     "TRT01A"  "LAB"    </code></pre>
+</div>
+</div>
+<p>Expected results: identifier <code>"SYN-201"</code>, age <code>60</code>, four components, one missing laboratory value, and observed mean <code>8.75</code>. The <code>STATUS</code> component is removed at the end.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="summary" class="level2">
+<h2 class="anchored" data-anchor-id="summary">Summary</h2>
+<ul>
+<li>Lists can hold objects with different types and lengths.</li>
+<li>Use <code>list()</code> to create lists and names to organize components.</li>
+<li><code>$</code> and <code>[[ ]]</code> extract components; <code>[ ]</code> returns a sublist.</li>
+<li>Lists can be modified, extended, and nested.</li>
+<li><code>NULL</code> removes a component when assigned with <code>$</code>.</li>
+<li>Lists are useful R containers, but clinical data still require validated structures and specifications.</li>
+</ul>
+</section>
+<section id="next-steps" class="level2">
+<h2 class="anchored" data-anchor-id="next-steps">Next steps</h2>
+<p>In the next lesson, we will learn about <strong>Matrices in R</strong>, including their rows, columns, indexing, and calculations.</p>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ol type="1">
+<li>R Core Team. <a href="https://%3Cscrubbed-url-domain%3E/R-manual/R-devel/library/base/html/list.html">Lists</a>.</li>
+<li>R Core Team. <a href="https://%3Cscrubbed-url-domain%3E/R-manual/R-devel/library/base/html/Extract.html">Extract or Replace Parts of an Object</a>.</li>
+<li>R Core Team. <a href="https://%3Cscrubbed-url-domain%3E/R-manual/R-devel/library/base/html/lapply.html">Apply a Function over a List or Vector</a>.</li>
+<li>R Core Team. <a href="https://%3Cscrubbed-url-domain%3E/doc/manuals/r-release/R-intro.html">An Introduction to R</a>.</li>
+<li>CDISC. <a href="https://%3Cscrubbed-url-domain%3E/standards">Standards</a>.</li>
+</ol>
+
+
+</section>
+
+ ]]></description>
+  <category>R</category>
+  <category>R Basics</category>
+  <category>Clinical Trials</category>
+  <guid>https://<scrubbed-url-domain>/blogs/Lists/lists.html</guid>
+  <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+  <media:content url="https://&lt;scrubbed-url-domain&gt;/blogs/Lists/lists-clinical-trials.svg" medium="image" type="image/svg+xml"/>
+</item>
 <item>
   <title>Understanding Factors in R Using Clinical Trial Examples</title>
   <dc:creator>Arun Kumar Mahesh</dc:creator>
