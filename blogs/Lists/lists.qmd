@@ -1,0 +1,308 @@
+---
+title: "Understanding Lists in R Using Clinical Trial Examples"
+description: "Learn how to create, inspect, access and modify lists in R using fictional clinical trial data."
+author: "Arun Kumar Mahesh"
+date: 2026-12-27
+categories: [R, R Basics, Clinical Trials]
+image: lists-clinical-trials.svg
+toc: true
+toc-depth: 3
+execute:
+  echo: true
+  warning: false
+---
+
+<!-- Visual in this file was generated with Microsoft Copilot. -->
+
+In our [previous lesson](../Factors/factors.qmd), we explored categorical data using factors. Now imagine you want to keep a participant's identifier, age, treatment group, and several laboratory measurements together. These values have different types, so an ordinary atomic vector is not the best container. **Lists** let us group different kinds of R objects in one place.
+
+All examples in this article use **fictional training data**. They do not represent real patients or approved study derivation rules.
+
+By the end of this lesson, you will be able to:
+
+- explain how lists differ from atomic vectors
+- create lists with `list()` and name their components
+- access components using `$`, `[[ ]]`, and `[ ]`
+- modify, add, and remove list components
+- understand nested lists and useful inspection functions
+- practise with fictional clinical trial data
+
+::: {.callout-tip}
+## Practice in RStudio
+Open the RStudio Console or a new R script. All examples use base R and require no additional packages.
+:::
+
+## 1. What is a list in R?
+
+A **list** is an ordered collection of components. Unlike an atomic vector, its components can contain different types and lengths.
+
+```{r}
+subject <- list("SYN-001", 45, "Placebo")
+subject
+```
+
+This list contains a character identifier, a numeric age, and a character treatment label. Each component remains its own object.
+
+## 2. Lists versus vectors
+
+An atomic vector converts elements to a common type when necessary:
+
+```{r}
+c(45, "Placebo")
+```
+
+Expected output:
+
+```text
+[1] "45"      "Placebo"
+```
+
+A list preserves the individual types:
+
+```{r}
+mixed <- list(45, "Placebo", TRUE)
+sapply(mixed, typeof)
+```
+
+Expected output:
+
+```text
+[1] "double"    "character" "logical"
+```
+
+::: {.callout-note}
+## Clinical context
+A list can group related information for programming convenience. It is **not** itself an SDTM or ADaM dataset structure. Clinical analysis datasets are typically organized as records and variables with defined metadata.
+:::
+
+## 3. Creating a named list
+
+Named components are easier to understand and access:
+
+```{r}
+subject <- list(
+  USUBJID = "SYN-001",
+  AGE = 45,
+  TRT01A = "Placebo",
+  AVAL = c(120, 125, 123)
+)
+subject
+```
+
+Here `AVAL` is a numeric vector of three fictional measurements, while the other components contain single values.
+
+## 4. Inspecting lists
+
+```{r}
+class(subject)
+length(subject)
+names(subject)
+str(subject)
+```
+
+`class(subject)` returns `"list"`, and `length(subject)` returns `4` because the list has four top-level components. `str()` provides a compact view of each component's type and content.
+
+## 5. Accessing components: `$`, `[[ ]]`, and `[ ]`
+
+```{r}
+subject$AGE
+subject[["AGE"]]
+subject["AGE"]
+```
+
+The first two return the **numeric value** `45`. The third returns a **one-component list** containing `AGE`.
+
+```{r}
+class(subject[["AGE"]])
+class(subject["AGE"])
+```
+
+Expected output:
+
+```text
+[1] "numeric"
+[1] "list"
+```
+
+This distinction matters when you pass values to calculations or functions.
+
+### Accessing a component by position
+
+```{r}
+subject[[1]]
+subject[1]
+```
+
+`[[1]]` extracts the first component; `[1]` keeps a list containing the first component. Named access is generally clearer for clinical examples.
+
+## 6. Accessing values inside a list component
+
+```{r}
+subject$AVAL
+subject$AVAL[2]
+mean(subject$AVAL)
+```
+
+Expected measurement values are `120`, `125`, and `123`. The second value is `125`, and their mean is approximately `122.67`.
+
+::: {.callout-warning}
+## Measurements need context
+A list of numbers alone does not define visits, units, parameters, or record keys. Real clinical data require appropriate metadata and traceability before analysis.
+:::
+
+## 7. Modifying list components
+
+Create a copy before changing the practice object:
+
+```{r}
+updated_subject <- subject
+updated_subject$AGE <- 46
+updated_subject$AGE
+```
+
+Expected output:
+
+```text
+[1] 46
+```
+
+The original `subject$AGE` remains `45`.
+
+## 8. Adding and removing components
+
+Add a fictional review label:
+
+```{r}
+updated_subject$REVIEW <- "Pending"
+names(updated_subject)
+```
+
+Remove it with `NULL`:
+
+```{r}
+updated_subject$REVIEW <- NULL
+names(updated_subject)
+```
+
+Assigning `NULL` this way **removes the component**. If you need to retain a component that represents a missing measurement, use an appropriate `NA` value instead.
+
+## 9. Nested lists
+
+A list can contain another list:
+
+```{r}
+subject_details <- list(
+  USUBJID = "SYN-002",
+  DEMOGRAPHICS = list(AGE = 52, SEX = "F"),
+  LAB = list(BASE = 118, WEEK4 = 121)
+)
+subject_details$DEMOGRAPHICS$AGE
+subject_details$LAB$WEEK4 - subject_details$LAB$BASE
+```
+
+Expected results: age `52` and fictional change from baseline `3`.
+
+Nested lists can help organize programming settings or intermediate results. The meanings of baseline and follow-up values still depend on study specifications.
+
+## 10. Useful list functions
+
+| Function | Purpose |
+|---|---|
+| `list()` | Create a list |
+| `names()` | View or set component names |
+| `length()` | Count top-level components |
+| `str()` | Inspect structure |
+| `lapply()` | Apply a function to each component, returning a list |
+| `unlist()` | Flatten components into a vector when appropriate |
+
+Try:
+
+```{r}
+lapply(list(c(1, 2), c(3, 4, 5)), length)
+```
+
+This returns a list containing `2` and `3`. Be cautious with `unlist()`: flattening mixed types may convert numeric values to character values.
+
+## 11. Common beginner mistakes
+
+- Confusing `[ ]` (sublist) with `[[ ]]` (component).
+- Assuming every list component has the same type or length.
+- Using `NULL` when you mean a missing numeric value `NA_real_`.
+- Flattening mixed data with `unlist()` without checking type conversion.
+- Treating a nested list as a validated clinical dataset.
+- Calculating with measurements without checking units, visits, and identifiers.
+
+## 12. Clinical programming note
+
+Lists are especially useful for keeping **programming inputs or results** together, such as a dataset, metadata, and validation messages:
+
+```{r}
+review_bundle <- list(
+  DATA = data.frame(USUBJID = c("SYN-101", "SYN-102"), AGE = c(44, 59)),
+  DOMAIN = "ADSL",
+  CHECKS = c("Identifiers present", "Ages reviewed")
+)
+
+names(review_bundle)
+review_bundle$DATA
+```
+
+This is a learning example of an R container, **not** a claim that the object is a CDISC-compliant ADSL dataset. In actual clinical programming, follow dataset specifications and retain a reproducible audit trail.
+
+## 13. Try it yourself
+
+Create the following fictional list:
+
+```{r}
+patient <- list(
+  USUBJID = "SYN-201",
+  AGE = 60,
+  TRT01A = "Drug A",
+  LAB = c(8.4, NA_real_, 9.1)
+)
+```
+
+1. Print the participant identifier using `$`.
+2. Extract `AGE` as a numeric value using `[[ ]]`.
+3. Count the top-level components.
+4. Count the missing laboratory measurements.
+5. Calculate the mean of observed laboratory measurements.
+6. Add a component named `STATUS` with the value `"Reviewed"`, then remove it.
+
+::: {.callout-note collapse="true"}
+## Check your work
+
+```{r}
+patient$USUBJID
+patient[["AGE"]]
+length(patient)
+sum(is.na(patient$LAB))
+mean(patient$LAB, na.rm = TRUE)
+patient$STATUS <- "Reviewed"
+patient$STATUS <- NULL
+names(patient)
+```
+
+Expected results: identifier `"SYN-201"`, age `60`, four components, one missing laboratory value, and observed mean `8.75`. The `STATUS` component is removed at the end.
+:::
+
+## Summary
+
+- Lists can hold objects with different types and lengths.
+- Use `list()` to create lists and names to organize components.
+- `$` and `[[ ]]` extract components; `[ ]` returns a sublist.
+- Lists can be modified, extended, and nested.
+- `NULL` removes a component when assigned with `$`.
+- Lists are useful R containers, but clinical data still require validated structures and specifications.
+
+## Next steps
+
+In the next lesson, we will learn about **Matrices in R**, including their rows, columns, indexing, and calculations.
+
+## References
+
+1. R Core Team. [Lists](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/list.html).
+2. R Core Team. [Extract or Replace Parts of an Object](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/Extract.html).
+3. R Core Team. [Apply a Function over a List or Vector](https://<scrubbed-url-domain>/R-manual/R-devel/library/base/html/lapply.html).
+4. R Core Team. [An Introduction to R](https://<scrubbed-url-domain>/doc/manuals/r-release/R-intro.html).
+5. CDISC. [Standards](https://<scrubbed-url-domain>/standards).
