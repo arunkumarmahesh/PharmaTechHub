@@ -1,0 +1,30 @@
+name: Repair blog reference links
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/repair_reference_links.py'
+      - '.github/workflows/repair-blog-references.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Repair known malformed reference links in all blogs
+        run: python scripts/repair_reference_links.py
+      - name: Commit repaired articles
+        run: |
+          if ! git diff --quiet -- blogs; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add blogs
+            git commit -m 'Repair malformed official reference URLs in blog posts'
+            git push
+          fi
+      - name: Validate no placeholder links remain
+        run: python scripts/repair_reference_links.py --check
